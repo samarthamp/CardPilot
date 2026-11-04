@@ -1,0 +1,42 @@
+name: cardpilot
+
+services:
+  neo4j:
+    image: neo4j:2026.10.1-community
+    ports:
+      - "7474:7474"  # browser
+      - "7687:7687"  # bolt
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+      # Sized for this project's graph (~1.2k nodes, ~3k relationships: a few MB on disk), so the
+      # whole stack fits in a 6 GB WSL VM next to the retrieval models (2026-11-22).
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+    mem_limit: 1g
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' > /dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    ports:
+      - "6333:6333"  # REST
+      - "6334:6334"  # gRPC
+    mem_limit: 1g
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  neo4j_data:
+  qdrant_data:

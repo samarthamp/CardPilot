@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Rebuildable data and run artefacts
+# (bank and RBI documents are fetched by `make data`, never committed)
+data/raw/
+data/interim/
+data/processed/
+cache/
+runs/
+evals/results/raw/
+evals/results/e0/cache/
+evals/results/e0/dryrun-*/
+evals/results/smoke/
+evals/results/**/.lock
+*.joblib
+*.duckdb
+*.duckdb.wal
+
+# Notebooks
+.ipynb_checkpoints/
+# EDA notebook with outputs (the stripped copy is committed)
+notebooks/executed/
+
+# Logs and scratch files
+*.log
+nohup.out
+*.pid
+*.tmp
+*.bak
+*.orig
+*.swp
+scratch/
+tmp/
+
+# Editors, OS and AI-assistant working files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+progress.md
+planning/
+memory/

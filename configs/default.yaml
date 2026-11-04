@@ -1,0 +1,145 @@
+# Defaults for every setting. Override any value with an environment variable named
+# CARDPILOT_<SECTION>__<KEY>, e.g. CARDPILOT_LLM__MAX_CONCURRENCY=2 (or put it in .env).
+
+llm:
+  binary: claude            # name on PATH or an absolute path (see cardpilot.llm.claude_cli.resolve_binary)
+  mode: live                # live | replay (replay answers from the cache only; used in CI)
+  max_concurrency: 3        # parallel `claude` processes; 2-4 keeps quota use steady
+  timeout_s: 1200          # per call; an Opus·high extraction over a 120k-token prompt took 585 s
+  cache_path: cache/llm_cache.sqlite
+  ledger_dir: runs/ledger
+  backoff:
+    initial_s: 60           # first wait after a rate-limit error
+    max_s: 1800             # cap on a single wait
+    max_total_s: 7200       # after this much waiting, pause the run cleanly (resume later)
+    # Usage windows ("You've hit your session limit · resets 7:10pm"): sleep until the reset
+    # if it is within max_reset_wait_s, at most max_reset_waits times per call; else pause.
+    wait_for_reset: true
+    max_reset_wait_s: 21600 # 6 h: covers a 5-hour session window, not a weekly limit
+    reset_margin_s: 120
+    max_reset_waits: 2
+
+  # Which model and effort each kind of call uses (decided 2026-11-21; rationale in the
+  # project's model-tier ADR). Explicit model IDs only: aliases such as "haiku" resolve to
+  # whatever the CLI considers current, which is not reproducible. Effort is always explicit
+  # because each model has a different default, and it is part of the cache key.
+  roles:
+    # Ground truth: anything that becomes an answer key or a grade.
+    extractor:         { model: claude-opus-5-5, effort: high }    # card facts
+    kg_extractor:      { model: claude-opus-5-5, effort: medium }  # regulation links
+    generator:         { model: claude-opus-5-5, effort: high }    # golden-set drafting
+    critic:            { model: claude-opus-5-5, effort: high }    # golden-set critique filter
+    paraphraser:       { model: claude-opus-5-5, effort: medium }  # golden-set paraphrases
+    paraphraser_train: { model: claude-opus-5-5, effort: medium }  # router-train paraphrases
+    judge:             { model: claude-opus-5-5, effort: high }    # free-text grading
+    failure_tagger:    { model: claude-opus-5-5, effort: medium }  # pre-tags errors for H4
+    # The copilot under test: identical for every arm. The effort pilot (medium vs high on dev
+    # questions) can raise all four together before E1.
+    router:            { model: claude-opus-5-5, effort: medium }
+    query_gen:         { model: claude-opus-5-5, effort: medium }
+    synthesis:         { model: claude-opus-5-5, effort: medium }
+    agent:             { model: claude-opus-5-5, effort: medium }
+    # Effort pilot: the same model at high effort, swapped in for every copilot role of an arm
+    # with the factories' `model=` override (configs/experiments/pilot_effort.yaml).
+    sut_high:          { model: claude-opus-5-5, effort: high }
+    # E5 model-tier arms (weaker models against the Opus default).
+    mid:               { model: claude-sonnet-5-5, effort: medium }
+    cheap:             { model: claude-haiku-5-5, effort: medium }
+    # Plumbing.
+    smoke:             { model: claude-haiku-5-5 }
+
+# Local models for retrieval, all run on the GPU when there is one. `make models`
+# downloads them and records the exact revisions in data/manifests/models.lock.json.
+retrieval:
+  embedders:                # compared in E0
+    bge-base: BAAI/bge-base-en-v1.5
+    qwen3-0.6b: Qwen/Qwen3-Embedding-0.6B
+  reranker: BAAI/bge-reranker-v2-m3
+  sparse: Qdrant/bm25       # BM25 sparse vectors via fastembed (ONNX, CPU)
+  qdrant_url: http://localhost:6333
+  candidate_pool: 30        # candidates per search before reranking (and per hybrid prefetch)
+  batch_size: 32            # encode batch size (embedders and reranker)
+  max_seq_length: 512       # tokens, for every embedder and the reranker (bge-base caps at 512)
+
+# Synthetic warehouse (`cardpilot data synth`). Deterministic: the same seed and catalog
+# give the same table contents (see data/processed/warehouse.manifest.json).
+synth:
+  seed: 20261121
+  n_users: 500
+  start: 2025-10-01         # 12 months from here include Diwali 2025 (20 Oct) and the wedding season
+  months: 12
+  anomaly_rate: 0.04        # share of statements that carry one injected billing anomaly
+
+# Text-to-SQL over the warehouse. The copilot opens it read-only with external
+# access disabled; labels.duckdb is never opened.
+sql:
+  warehouse_path: data/processed/warehouse.duckdb
+  row_cap: 200              # LIMIT injected (or lowered) to this many rows
+  timeout_s: 10             # per query; DuckDB is interrupted after this
+  max_retries: 1            # regenerate once with the validation/execution error appended
+  as_of: 2026-11-21         # "today" for relative dates ("last quarter") in questions
+
+# Knowledge graph (`cardpilot kg build`). The password is NEO4J_PASSWORD in .env
+# (shared with docker-compose.yml; not CARDPILOT_-prefixed) and is never written anywhere else.
+kg:
+  uri: bolt://localhost:7687
+  user: neo4j
+  database: neo4j
+  connection_timeout_s: 10  # opening a connection
+  query_timeout_s: 60       # per transaction (loads); read queries pass their own, shorter one
+  batch_size: 500           # rows per UNWIND write
+  extraction_dir: data/kg   # LLM-extracted regulation links (committed; rebuild with --no-llm)
+
+# Graph retrieval (`cardpilot graph ask`): Cypher templates and validated Text2Cypher,
+# both through the query_gen role. `mode` is the E3 factor: templates | text2cypher | both
+# (templates first, Text2Cypher only when no template fits or the template path fails).
+graph:
+  mode: both
+  row_cap: 50               # LIMIT injected (or lowered) to this; at most this many rows fetched
+  timeout_s: 10             # per read transaction
+  max_depth: 4              # upper bound required on variable-length relationships
+  max_retries: 1            # regenerate once with the validation/execution error appended
+  max_text_chars: 1500      # longer string values (clause text) are cut in results
+  link_embedding: false     # entity-linker embedding fallback (loads bge-base); dictionary only
+  prompt_version: 1         # graph_templates*.vN and text2cypher*.vN prompt files
+  as_of: 2026-11-21         # "today" for questions without a date
+
+# Experiment arms (`cardpilot ask --arm A1..A8`). Every arm ends in the same synthesis step
+# (prompts synthesis_system.vN + synthesis.vN, role `synthesis`), so identical evidence gives an
+# identical, cache-shared call whichever arm produced it.
+arms:
+  synthesis:
+    prompt_version: 2
+  a1:                       # vector-only RAG
+    vector:
+      strategy: structural
+      embedder: bge-base
+      mode: hybrid
+      rerank: true
+      k: 5                  # passages given to synthesis
+      candidate_pool: 30    # candidates reranked
+  a2:                       # graph-only
+    mode: null              # templates | text2cypher | both; null: the graph.mode above
+    max_rows: 30            # result rows shown to synthesis
+    abstain_on_empty: false # a query matching nothing still goes to synthesis ("none" is an answer)
+  a3:                       # SQL-only
+    max_rows: 50            # result rows shown to synthesis (the rest are summarised as a count)
+    abstain_on_empty: false # a query matching no rows still goes to synthesis ("none" is an answer)
+  a4:                       # all stores, no routing (vector as a1, graph as a2, SQL as a3)
+    evidence_cap: 20        # passages / rows per store given to synthesis
+  routed:                   # routed workflow A5-A8: same graph, different router
+    evidence_cap: 20        # passages / rows per store given to synthesis
+    retry: true             # the grade step's single retry round (relax sub-question / re-route)
+    weak_vector_score: 0.01 # best reranker score below this grades vector evidence "weak" (uncalibrated)
+    router_prompt_version: 1                            # A5: router_system.vN + router.vN
+    learned_model: data/processed/router/learned-bge-base.joblib  # A6 (trained on the router-train split)
+    learned_threshold: null # null: the threshold saved with the model
+    oracle_golden: evals/golden/v1/questions.jsonl      # A8 default (override golden= per experiment)
+    checkpoint_path: runs/checkpoints/chat.sqlite       # demo chat memory only; evaluation never uses it
+  a9:                       # ReAct agent: decide -> act loop over the same store retrievers
+    max_steps: 6            # decide steps; the last one is a forced finish (so <= 5 tool calls)
+    evidence_cap: 20        # passages / rows per tool call given to synthesis (as routed.evidence_cap)
+    prompt_version: 1       # react_system.vN + react_decide.vN + react_retry.vN
+    block_chars: 1500       # decide prompt: tool output shown per block (evidence itself is never cut)
+    step_chars: 6000        # decide prompt: tool output shown per tool call
+    observation_chars: 20000  # decide prompt: all observations; the oldest are compacted to ids first

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      # CPU-only PyTorch: CI has no GPU, and unit tests never load a model.
+      - name: Install dependencies (Python version from .python-version)
+        run: uv sync --locked --extra cpu
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Type-check
+        run: uv run mypy
+
+      # Claude cannot run in CI (subscription login), so the CLI is faked in unit tests.
+      - name: Unit tests
+        run: uv run pytest -m "not integration and not live"

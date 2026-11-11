@@ -1,0 +1,471 @@
+# Source documents for CardPilot. Edit by hand; `cardpilot data fetch` downloads them into data/raw/
+# and records sha256 + fetch time in sources.lock.json. The documents are never committed:
+# RBI's reuse terms are not stated and bank documents carry no reuse licence.
+
+# --- RBI regulations -----------------------------------------------------------------------
+- id: rbi-cc-dc-directions-2025
+  title: "Reserve Bank of India (Commercial Banks – Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025"
+  kind: regulation
+  publisher: Reserve Bank of India
+  url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155
+  format: html
+  version_date: 2025-11-28
+  effective_from: 2025-11-28
+  supersedes: [rbi-cc-dc-master-direction-2022]
+  licence_note: Public regulatory text on rbi.org.in; reuse terms not stated. Fetched by script, not redistributed.
+
+- id: rbi-cc-dc-amendment-2026
+  title: "Reserve Bank of India (Commercial Banks – Credit Cards and Debit Cards: Issuance and Conduct) – Amendment Directions, 2026"
+  kind: regulation
+  publisher: Reserve Bank of India
+  url: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13388&Mode=0
+  format: html
+  version_date: 2026-04-27
+  effective_from: 2027-04-01
+  amends: [rbi-cc-dc-directions-2025]
+  licence_note: Public regulatory text on rbi.org.in; reuse terms not stated. Fetched by script, not redistributed.
+
+# The consolidated 2022 Master Direction (as updated on 7 March 2024). Superseded for commercial
+# banks by the 2025 Directions; kept for "what applied before?" (temporal) questions.
+# Fixed 2026-11-21: the earlier URL (NotificationUser.aspx?Id=12620) is the March 2024 amendment
+# circular, not the Master Direction itself; it is now its own source below.
+- id: rbi-cc-dc-master-direction-2022
+  title: "Master Direction – Credit Card and Debit Card – Issuance and Conduct Directions, 2022 (updated as on 7 March 2024)"
+  kind: regulation
+  publisher: Reserve Bank of India
+  url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300
+  format: html
+  version_date: 2024-03-07
+  effective_from: 2022-07-01
+  licence_note: Public regulatory text on rbi.org.in; reuse terms not stated. Fetched by script, not redistributed.
+
+- id: rbi-cc-dc-md-2022-amendment-2024
+  title: "Amendment to the Master Direction – Credit Card and Debit Card – Issuance and Conduct Directions, 2022 (7 March 2024)"
+  kind: regulation
+  publisher: Reserve Bank of India
+  url: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12620
+  format: html
+  version_date: 2024-03-07
+  effective_from: 2024-03-07
+  amends: [rbi-cc-dc-master-direction-2022]
+  licence_note: Public regulatory text on rbi.org.in; reuse terms not stated. Fetched by script, not redistributed.
+
+- id: rbi-digital-lending-directions
+  title: "Reserve Bank of India – Digital Lending Directions"
+  kind: regulation
+  publisher: Reserve Bank of India
+  url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12848
+  format: html
+  licence_note: Public regulatory text on rbi.org.in; reuse terms not stated. Fetched by script, not redistributed.
+
+- id: rbi-ppi-master-direction
+  title: "Master Directions on Prepaid Payment Instruments (PPIs)"
+  kind: regulation
+  publisher: Reserve Bank of India
+  url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12156
+  format: html
+  licence_note: Public regulatory text on rbi.org.in; reuse terms not stated. Fetched by script, not redistributed.
+
+- id: rbi-kyc-master-direction
+  title: "Master Direction – Know Your Customer (KYC) Direction, 2016 (as updated)"
+  kind: regulation
+  publisher: Reserve Bank of India
+  url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566
+  format: html
+  licence_note: Public regulatory text on rbi.org.in; reuse terms not stated. Fetched by script, not redistributed.
+
+# --- Issuer-wide Most Important Terms and Conditions (MITC) --------------------------------
+- id: icici-mitc
+  title: "ICICI Bank Credit Cards – Most Important Terms and Conditions"
+  kind: mitc
+  publisher: ICICI Bank
+  issuer: icici
+  url: https://www.icici.bank.in/content/dam/managed-assets/docs/personal/cards/MITC_cc.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-mitc
+  title: "Axis Bank Credit Cards – Most Important Terms and Conditions"
+  kind: mitc
+  publisher: Axis Bank
+  issuer: axis
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: sbi-card-mitc
+  title: "SBI Card – Most Important Terms and Conditions"
+  kind: mitc
+  publisher: SBI Cards and Payment Services
+  issuer: sbi-card
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+# --- Issuer fee schedules and card-specific documents (URLs verified 2026-11-08) ----------
+- id: hdfc-mitc
+  title: "HDFC Bank Credit Cards – Most Important Terms and Conditions"
+  kind: mitc
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: []
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/millennia-cards/easy-emi-card/most-important-terms-and-conditions.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-fee-schedule
+  title: "HDFC Bank Credit Cards – Fees and Charges"
+  kind: fee_schedule
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: []
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/indian-oil-hdfc-bank-credit-card/fees-and-charges/fees-and-charges.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-fee-schedule
+  title: "Axis Bank Credit Cards – Schedule of Charges"
+  kind: fee_schedule
+  publisher: Axis Bank
+  issuer: axis
+  cards: []
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: sbi-card-kfs
+  title: "SBI Card – Key Fact Statement"
+  kind: kfs
+  publisher: SBI Cards and Payment Services
+  issuer: sbi-card
+  cards: []
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: icici-amazon-pay-tnc
+  title: "Amazon Pay ICICI Bank Credit Card – Terms and Conditions"
+  kind: card_terms
+  publisher: ICICI Bank
+  issuer: icici
+  cards: [icici-amazon-pay]
+  url: https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/personal/cards/tc-for-amazon-pay-credit-card.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: icici-amazon-pay-page
+  title: "Amazon Pay ICICI Bank Credit Card – product page"
+  kind: product_page
+  publisher: ICICI Bank
+  issuer: icici
+  cards: [icici-amazon-pay]
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: icici-coral-page
+  title: "ICICI Bank Coral Credit Card – product page"
+  kind: product_page
+  publisher: ICICI Bank
+  issuer: icici
+  cards: [icici-coral]
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: icici-sapphiro-page
+  title: "ICICI Bank Sapphiro Credit Card – product page"
+  kind: product_page
+  publisher: ICICI Bank
+  issuer: icici
+  cards: [icici-sapphiro]
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: icici-hpcl-super-saver-page
+  title: "ICICI Bank HPCL Super Saver Credit Card – product page"
+  kind: product_page
+  publisher: ICICI Bank
+  issuer: icici
+  cards: [icici-hpcl-super-saver]
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-millennia-features
+  title: "HDFC Bank Millennia Credit Card – key features"
+  kind: card_terms
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-millennia]
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/hdfc-bank-millennia-credit-card.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-millennia-tnc
+  title: "HDFC Bank Millennia Credit Card – Terms and Conditions (July 2026)"
+  kind: card_terms
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-millennia]
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-regalia-gold-fees-page
+  title: "HDFC Bank Regalia Gold Credit Card – fees and charges page"
+  kind: product_page
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-regalia-gold]
+  url: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card/fees-and-charges
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-regalia-gold-rewards-tnc
+  title: "HDFC Bank Regalia Gold Credit Card – Reward Points Terms and Conditions"
+  kind: reward_terms
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-regalia-gold]
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/regalia-gold-credit-card-reward-points-t-and-cs.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-swiggy-page
+  title: "Swiggy HDFC Bank Credit Card – product page"
+  kind: product_page
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-swiggy]
+  url: https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-swiggy-fees-page
+  title: "Swiggy HDFC Bank Credit Card – fees and charges page"
+  kind: product_page
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-swiggy]
+  url: https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card/fees-and-charges
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-indianoil-tnc
+  title: "IndianOil HDFC Bank Credit Card – Terms and Conditions"
+  kind: card_terms
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-indianoil]
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/indian-oil-hdfc-bank-credit-card/T-and-C-Indian-Oil-Credit-Card.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-ace-tnc
+  title: "Axis Bank ACE Credit Card – Terms and Conditions"
+  kind: card_terms
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-ace]
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/terms-and-conditions-axis-bank-ace-credit-card.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-ace-page
+  title: "Axis Bank ACE Credit Card – product page"
+  kind: product_page
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-ace]
+  url: https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-flipkart-tnc
+  title: "Flipkart Axis Bank Credit Card – Terms and Conditions"
+  kind: card_terms
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-flipkart]
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-flipkart-axis-bank-credit-card.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-flipkart-cashback-tnc
+  title: "Flipkart Axis Bank Credit Card – Cashback Terms and Conditions"
+  kind: reward_terms
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-flipkart]
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-atlas-features
+  title: "Axis Bank Atlas Credit Card – Terms and Conditions of Features"
+  kind: card_terms
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-atlas]
+  url: https://www.axis.bank.in/docs/default-source/atlas-credit-card/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-atlas-tnc
+  title: "Axis Bank Atlas Credit Card – Terms and Conditions"
+  kind: card_terms
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-atlas]
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-atlas-credit-card.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-myzone-tnc
+  title: "Axis Bank MY Zone Credit Card – Terms and Conditions"
+  kind: card_terms
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-myzone]
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-myzone-credit-card.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-myzone-page
+  title: "Axis Bank MY Zone Credit Card – product page"
+  kind: product_page
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-myzone]
+  url: https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: sbi-simplyclick-rewards-tnc
+  title: "SimplyCLICK SBI Card – Reward Points Terms and Conditions"
+  kind: reward_terms
+  publisher: SBI Cards and Payment Services
+  issuer: sbi-card
+  cards: [sbi-simplyclick]
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/value-savings/simplyclick/simplyclick-sbi-card-rp-tnc.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: sbi-cashback-revised-2026
+  title: "Cashback SBI Card – revised cashback terms (from 1 April 2026)"
+  kind: reward_terms
+  publisher: SBI Cards and Payment Services
+  issuer: sbi-card
+  cards: [sbi-cashback]
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: sbi-cashback-tnc
+  title: "Cashback SBI Card – Terms and Conditions booklet"
+  kind: card_terms
+  publisher: SBI Cards and Payment Services
+  issuer: sbi-card
+  cards: [sbi-cashback]
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-tnc-booklet.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: sbi-bpcl-tnc
+  title: "BPCL SBI Card (Visa and RuPay) – Terms and Conditions"
+  kind: card_terms
+  publisher: SBI Cards and Payment Services
+  issuer: sbi-card
+  cards: [sbi-bpcl]
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/BPCL-VISA-Rupay-TnC.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+# --- Added 2026-11-29 after H1: documents the corpus pages link to, needed for facts H1 found
+# missing or supported only outside the corpus. Official bank URLs, linked
+# from the product pages already in the corpus.
+
+- id: axis-ace-tnc-current
+  title: "Axis Bank ACE Credit Card – Terms and Conditions (current, linked from the product page)"
+  kind: card_terms
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-ace]
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-ace-credit-card-tncs.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: axis-lounge-program
+  title: "Axis Bank – Airport Lounge Access Program terms"
+  kind: card_terms
+  publisher: Axis Bank
+  issuer: axis
+  cards: [axis-ace, axis-myzone]
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-regalia-gold-page
+  title: "HDFC Bank Regalia Gold Credit Card – product page"
+  kind: product_page
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-regalia-gold]
+  url: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-indianoil-page
+  title: "IndianOil HDFC Bank Credit Card – product page"
+  kind: product_page
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-indianoil]
+  url: https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-reward-points-page
+  title: "HDFC Bank – credit card reward points (earning and redemption values)"
+  kind: reward_terms
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-regalia-gold]
+  url: https://www.hdfc.bank.in/credit-cards/services/reward-points
+  format: html
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: icici-hpcl-super-saver-tnc
+  title: "ICICI Bank HPCL Super Saver Credit Card – Terms and Conditions (updated)"
+  kind: card_terms
+  publisher: ICICI Bank
+  issuer: icici
+  cards: [icici-hpcl-super-saver]
+  url: https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/hpcl-super-saver-credit-card-tnc-updated.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+
+
+- id: sbi-simplyclick-tnc
+  title: "SimplyCLICK SBI Card – Terms and Conditions and MITC booklet"
+  kind: card_terms
+  publisher: SBI Cards and Payment Services
+  issuer: sbi-card
+  cards: [sbi-simplyclick]
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/simply-click-tnc-MITC-booklet.pdf
+  format: pdf
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.
+
+- id: hdfc-regalia-gold-changes-2026
+  title: "HDFC Bank Regalia Gold Credit Card – product feature changes effective 15 May 2026"
+  kind: card_terms
+  publisher: HDFC Bank
+  issuer: hdfc
+  cards: [hdfc-regalia-gold]
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/common/Credit-Cards/Regalia-Gold-Product-feature-change.pdf
+  format: pdf
+  effective_from: 2026-05-15
+  licence_note: Issuer document without a reuse licence. Fetched by script for research, not redistributed.

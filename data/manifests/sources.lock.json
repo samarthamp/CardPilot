@@ -1,0 +1,370 @@
+{
+  "axis-ace-page": {
+    "sha256": "2b6ec8edfa00a6730e86ffc7a687ceed3498e11e883bb981e33af3d239a71b01",
+    "bytes": 681699,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "fetched_at": "2026-11-08T16:07:12.429336Z",
+    "url": null
+  },
+  "axis-ace-tnc": {
+    "sha256": "e5d0b1be659775c8a7566f629b807f0b6c26e2c0c5490acfa9acdccd330a8937",
+    "bytes": 650414,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/terms-and-conditions-axis-bank-ace-credit-card.pdf",
+    "fetched_at": "2026-11-08T16:07:11.365040Z",
+    "url": null
+  },
+  "axis-ace-tnc-current": {
+    "sha256": "704c24db9a701d7458fe46737d6f11973511e227a40ac1b1ddfaab7ea21aeaa6",
+    "bytes": 283293,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-ace-credit-card-tncs.pdf",
+    "fetched_at": "2026-11-28T22:45:55.000892Z",
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-ace-credit-card-tncs.pdf"
+  },
+  "axis-atlas-features": {
+    "sha256": "ed8b16e737be7549dd625467ca175facbcf7e9d87aacb5fade26f6800f3271b6",
+    "bytes": 289087,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/atlas-credit-card/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf",
+    "fetched_at": "2026-11-08T16:07:15.715099Z",
+    "url": null
+  },
+  "axis-atlas-tnc": {
+    "sha256": "7614c63386cc60d184ce9d8de17153154fc68d0d9040243c6bade097c62b3c5d",
+    "bytes": 76355,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-atlas-credit-card.pdf",
+    "fetched_at": "2026-11-08T16:07:16.754661Z",
+    "url": null
+  },
+  "axis-fee-schedule": {
+    "sha256": "9e389659609262cbc5065f1b77414f6bee1afd414110d43d7c57b451798cb7dd",
+    "bytes": 346426,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf",
+    "fetched_at": "2026-11-08T16:06:54.277083Z",
+    "url": null
+  },
+  "axis-flipkart-cashback-tnc": {
+    "sha256": "8b14a1ddc056de6ac686e4bd6fe9004d1d8b57b0249e3c9eb44230718f2d0d4a",
+    "bytes": 432580,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf",
+    "fetched_at": "2026-11-08T16:07:14.644310Z",
+    "url": null
+  },
+  "axis-flipkart-tnc": {
+    "sha256": "6d3708e3de1cc8698ae594eef0989ddd26f5d16a7de036affa79146b61d7ac2c",
+    "bytes": 613633,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-flipkart-axis-bank-credit-card.pdf",
+    "fetched_at": "2026-11-08T16:07:13.552614Z",
+    "url": null
+  },
+  "axis-lounge-program": {
+    "sha256": "4e8240f10b28f1b9360382edc93fe8348ba38fc7db85008b61c7c8f1d338712f",
+    "bytes": 607911,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf",
+    "fetched_at": "2026-11-28T22:45:56.237253Z",
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf"
+  },
+  "axis-mitc": {
+    "sha256": "a04b3b38a49cbeed8cea9f6f92ccbc09a79ecc8bdd6a0643f5e7776fd8eb7e0b",
+    "bytes": 672800,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "fetched_at": "2026-11-08T16:06:48.905234Z",
+    "url": null
+  },
+  "axis-myzone-page": {
+    "sha256": "6c2742a3d4f04cc77d1bc644b90e24778e5cafc217f63658b0b8530ffdb80eb2",
+    "bytes": 827971,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+    "fetched_at": "2026-11-08T16:07:18.839316Z",
+    "url": null
+  },
+  "axis-myzone-tnc": {
+    "sha256": "12853aff0708d8d8fac46db8e0bcb6d59ebcf13580187f3b79379da23849e7eb",
+    "bytes": 80423,
+    "content_type": "application/pdf",
+    "final_url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-myzone-credit-card.pdf",
+    "fetched_at": "2026-11-08T16:07:17.794080Z",
+    "url": null
+  },
+  "hdfc-fee-schedule": {
+    "sha256": "f4686dd80cd18a6136345572a70342783aa529b3059bf9bb9146fa07d4b7730b",
+    "bytes": 826453,
+    "content_type": "application/pdf",
+    "final_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/indian-oil-hdfc-bank-credit-card/fees-and-charges/fees-and-charges.pdf",
+    "fetched_at": "2026-11-08T16:06:53.126499Z",
+    "url": null
+  },
+  "hdfc-indianoil-page": {
+    "sha256": "065115b07c81b86c478d362ab6f21dbec3951e530de5d73463ef8fece0bb79a5",
+    "bytes": 1245321,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "fetched_at": "2026-11-28T22:45:59.444041Z",
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card"
+  },
+  "hdfc-indianoil-tnc": {
+    "sha256": "947295e9ea08d1898bcaf032834c0c0b7c08ac269195d965d21a5a1245eec378",
+    "bytes": 946491,
+    "content_type": "application/pdf",
+    "final_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/indian-oil-hdfc-bank-credit-card/T-and-C-Indian-Oil-Credit-Card.pdf",
+    "fetched_at": "2026-11-08T16:07:10.138641Z",
+    "url": null
+  },
+  "hdfc-millennia-features": {
+    "sha256": "b37a309bc5614f50c04ba588e18ceb62b31d8ac7accfe3ad839c321c8a3eabe3",
+    "bytes": 456002,
+    "content_type": "application/pdf",
+    "final_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/hdfc-bank-millennia-credit-card.pdf",
+    "fetched_at": "2026-11-08T16:07:03.533302Z",
+    "url": null
+  },
+  "hdfc-millennia-tnc": {
+    "sha256": "ce5f2a1bfb3fb3fda52c214c1c49df243c60b24b1a5c0cdb1db62bde26de4d76",
+    "bytes": 353797,
+    "content_type": "application/pdf",
+    "final_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf",
+    "fetched_at": "2026-11-08T16:07:04.621895Z",
+    "url": null
+  },
+  "hdfc-mitc": {
+    "sha256": "e88a3c20aea9e3195bdb86c39d84e452d662149082eca6ff0cbc037a76da3620",
+    "bytes": 529888,
+    "content_type": "application/pdf",
+    "final_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/millennia-cards/easy-emi-card/most-important-terms-and-conditions.pdf",
+    "fetched_at": "2026-11-08T16:06:51.977250Z",
+    "url": null
+  },
+  "hdfc-regalia-gold-changes-2026": {
+    "sha256": "21a9173ef275488f230d835f9d1eccbaf27dce119f75bb5f643d324535b893cc",
+    "bytes": 139188,
+    "content_type": "application/pdf",
+    "final_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/common/Credit-Cards/Regalia-Gold-Product-feature-change.pdf",
+    "fetched_at": "2026-11-28T23:00:34.042962Z",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/common/Credit-Cards/Regalia-Gold-Product-feature-change.pdf"
+  },
+  "hdfc-regalia-gold-fees-page": {
+    "sha256": "b0a6de6c375517e12f48ecde90e6af6fc4e00ab7360606b0166e921d40bc475b",
+    "bytes": 1106231,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card/fees-and-charges",
+    "fetched_at": "2026-11-08T16:07:05.659695Z",
+    "url": null
+  },
+  "hdfc-regalia-gold-page": {
+    "sha256": "c5cf437feef2e7c4b24dfeb01ff4c1981b7c3293e8bc6501a92370f949252ab5",
+    "bytes": 1298029,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "fetched_at": "2026-11-28T22:45:57.333472Z",
+    "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
+  },
+  "hdfc-regalia-gold-rewards-tnc": {
+    "sha256": "5586294b59cd369eb9012e4b93f4f066dc0ca5a5208d4484a2b32ee9067ed9db",
+    "bytes": 227946,
+    "content_type": "application/pdf",
+    "final_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/regalia-gold-credit-card-reward-points-t-and-cs.pdf",
+    "fetched_at": "2026-11-08T16:07:06.782890Z",
+    "url": null
+  },
+  "hdfc-reward-points-page": {
+    "sha256": "050a0389291c208b66782a3862ef3cc951b67744a78ad09ac1675488cb184402",
+    "bytes": 1098643,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.hdfc.bank.in/credit-cards/services/reward-points",
+    "fetched_at": "2026-11-28T22:46:00.481250Z",
+    "url": "https://www.hdfc.bank.in/credit-cards/services/reward-points"
+  },
+  "hdfc-swiggy-fees-page": {
+    "sha256": "f332b03d104d76d38980973de1c3971fe17a1dde5da8bc378171a33346a202b5",
+    "bytes": 1094394,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card/fees-and-charges",
+    "fetched_at": "2026-11-08T16:07:08.944416Z",
+    "url": null
+  },
+  "hdfc-swiggy-page": {
+    "sha256": "34ce53d646dd1be3761aea5a05f828e61accabeec59b88e0cb61c1d1e1fa107c",
+    "bytes": 1236991,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "fetched_at": "2026-11-08T16:07:07.908750Z",
+    "url": null
+  },
+  "icici-amazon-pay-page": {
+    "sha256": "dbc9cb19247d28c3816e756c2d9d0e72114c4d9b1aa8df65e092d6073d1a356b",
+    "bytes": 536931,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+    "fetched_at": "2026-11-08T16:06:59.262023Z",
+    "url": null
+  },
+  "icici-amazon-pay-tnc": {
+    "sha256": "e4841fddd1e1326407efccbc1318fb4a162e61d7a628b4adcf2b76c1976771bb",
+    "bytes": 476452,
+    "content_type": "application/pdf",
+    "final_url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/personal/cards/tc-for-amazon-pay-credit-card.pdf",
+    "fetched_at": "2026-11-08T16:06:56.810962Z",
+    "url": null
+  },
+  "icici-coral-page": {
+    "sha256": "63822e1f4d99fb49e0ee5dfd3563c55d44ce355670ab5147ea05c4063044dad1",
+    "bytes": 517555,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "fetched_at": "2026-11-08T16:07:00.301159Z",
+    "url": null
+  },
+  "icici-hpcl-super-saver-page": {
+    "sha256": "c3c3f759ac97dc4b89a015783226f0932f244be28b360749c708f1acbd57a2fb",
+    "bytes": 560569,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+    "fetched_at": "2026-11-08T16:07:02.382439Z",
+    "url": null
+  },
+  "icici-hpcl-super-saver-tnc": {
+    "sha256": "f698c8f6eadebd9ef0845772d3b6c1504f8541295f5a51270213db00e4415687",
+    "bytes": 456183,
+    "content_type": "application/pdf",
+    "final_url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/hpcl-super-saver-credit-card-tnc-updated.pdf",
+    "fetched_at": "2026-11-28T22:46:02.380347Z",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/hpcl-super-saver-credit-card-tnc-updated.pdf"
+  },
+  "icici-mitc": {
+    "sha256": "5b4254448a7f699886019714cd55260b210976bed7a603e9fdb15b69d3843eaa",
+    "bytes": 476577,
+    "content_type": "application/pdf",
+    "final_url": "https://www.icici.bank.in/content/dam/managed-assets/docs/personal/cards/MITC_cc.pdf",
+    "fetched_at": "2026-11-08T16:06:47.699692Z",
+    "url": null
+  },
+  "icici-sapphiro-page": {
+    "sha256": "493f0181cab90debc8ae8a963e531ab23ed3a7e614d4a43a189698504948fda0",
+    "bytes": 533959,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
+    "fetched_at": "2026-11-08T16:07:01.341537Z",
+    "url": null
+  },
+  "rbi-cc-dc-amendment-2026": {
+    "sha256": "fc1a443a441b5dccfa398058d48f945850517981caa663a9eff299e578f65056",
+    "bytes": 113176,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13388&Mode=0",
+    "fetched_at": "2026-11-08T16:06:41.923375Z",
+    "url": null
+  },
+  "rbi-cc-dc-directions-2025": {
+    "sha256": "d3f83d6db968e575bb7ffd839fce9e1018e8d3bb9ce68b48de8b2b2ecaae44d5",
+    "bytes": 251039,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155",
+    "fetched_at": "2026-11-08T16:06:40.486046Z",
+    "url": null
+  },
+  "rbi-cc-dc-master-direction-2022": {
+    "sha256": "b2f9bbffdd5ffe1e602188b141ee1c0dc7b7b8b1e9795fe15c1eff35138c3cbb",
+    "bytes": 293237,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+    "fetched_at": "2026-11-21T14:07:10.089514Z",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300"
+  },
+  "rbi-cc-dc-md-2022-amendment-2024": {
+    "sha256": "003b6708c3515872ef968891288fe9c23d89e13cb97fb354291af24007f905cc",
+    "bytes": 137146,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12620",
+    "fetched_at": "2026-11-21T14:07:11.758897Z",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12620"
+  },
+  "rbi-digital-lending-directions": {
+    "sha256": "47b096bc51b906fb984fd539cd12a07be7f3a0e4cc7eee7d6fa4170e746a61cc",
+    "bytes": 206275,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12848",
+    "fetched_at": "2026-11-08T16:06:44.790586Z",
+    "url": null
+  },
+  "rbi-kyc-master-direction": {
+    "sha256": "9f1e1c7ca71dd4ee98225b0c8eb2b8af9d90abfc199cd7e39bbd001957ef1167",
+    "bytes": 938596,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
+    "fetched_at": "2026-11-21T14:07:17.046643Z",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566"
+  },
+  "rbi-ppi-master-direction": {
+    "sha256": "4525201133ebc56768f1fc6b90370f9e3a2f27905e9bdeacd7ee5eca68d843ea",
+    "bytes": 339192,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12156",
+    "fetched_at": "2026-11-08T16:06:46.276325Z",
+    "url": null
+  },
+  "sbi-bpcl-tnc": {
+    "sha256": "c8e469e6fddc1edd0971a9b8c0501896ee1e180acbd70c0c96b6cd099420613d",
+    "bytes": 2424014,
+    "content_type": "application/pdf",
+    "final_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/BPCL-VISA-Rupay-TnC.pdf",
+    "fetched_at": "2026-11-08T16:07:26.097837Z",
+    "url": null
+  },
+  "sbi-card-kfs": {
+    "sha256": "50e5043e7e27ebeb2145d2819497461e7a630b959260cac592ac0a1103124d9c",
+    "bytes": 254907,
+    "content_type": "application/pdf",
+    "final_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf",
+    "fetched_at": "2026-11-08T16:06:55.420756Z",
+    "url": null
+  },
+  "sbi-card-mitc": {
+    "sha256": "333c50c54b6752e81070bfebb7b32591a3b957530513e7152de9573aca9be87b",
+    "bytes": 1655898,
+    "content_type": "application/pdf",
+    "final_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+    "fetched_at": "2026-11-08T16:06:50.492109Z",
+    "url": null
+  },
+  "sbi-cashback-revised-2026": {
+    "sha256": "de77386615216fd0c712d8fef974745da0418d1c68f329cd2940211598b4c0cf",
+    "bytes": 261079,
+    "content_type": "application/pdf",
+    "final_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+    "fetched_at": "2026-11-08T16:07:21.206072Z",
+    "url": null
+  },
+  "sbi-cashback-tnc": {
+    "sha256": "6765ca9df5c59aa548b2e098f590000fa49945690c025322b0741b8bf8502974",
+    "bytes": 1356639,
+    "content_type": "application/pdf",
+    "final_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-tnc-booklet.pdf",
+    "fetched_at": "2026-11-08T16:07:23.127483Z",
+    "url": null
+  },
+  "sbi-simplyclick-rewards-tnc": {
+    "sha256": "158e40672589a6742be2e333247554c39b232544574e2323bf1b75fff4dc4774",
+    "bytes": 159135,
+    "content_type": "application/pdf",
+    "final_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/value-savings/simplyclick/simplyclick-sbi-card-rp-tnc.pdf",
+    "fetched_at": "2026-11-08T16:07:20.008020Z",
+    "url": null
+  },
+  "sbi-simplyclick-tnc": {
+    "sha256": "dc60bb3321f88faf12231aa34d82bfed5a624595d5f88705d7f329531d973a8e",
+    "bytes": 1497811,
+    "content_type": "application/pdf",
+    "final_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/simply-click-tnc-MITC-booklet.pdf",
+    "fetched_at": "2026-11-28T22:48:02.233838Z",
+    "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/simply-click-tnc-MITC-booklet.pdf"
+  }
+}

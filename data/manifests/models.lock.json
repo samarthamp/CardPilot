@@ -1,0 +1,18 @@
+{
+  "BAAI/bge-base-en-v1.5": {
+    "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "fetched_at": "2026-11-21T17:09:20.419985+00:00"
+  },
+  "BAAI/bge-reranker-v2-m3": {
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "fetched_at": "2026-11-21T17:25:58.648675+00:00"
+  },
+  "Qdrant/bm25": {
+    "revision": "22b8d2af71a76161e18dd432d2cee0eefa66e412",
+    "fetched_at": "2026-11-21T17:26:07.164546+00:00"
+  },
+  "Qwen/Qwen3-Embedding-0.6B": {
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "fetched_at": "2026-11-21T17:16:18.639624+00:00"
+  }
+}

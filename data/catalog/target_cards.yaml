@@ -1,0 +1,19 @@
+# The cards in the catalog. Facts about each card are extracted from the manifest documents
+# whose `cards` list names it, plus its issuer's MITC / fee schedule / key fact statement.
+# `segment` is our own label, used to make the synthetic users' card portfolios realistic.
+
+- {card_id: icici-amazon-pay,       name: Amazon Pay ICICI Bank Credit Card,      issuer: icici,    segment: cobrand-shopping}
+- {card_id: icici-coral,            name: ICICI Bank Coral Credit Card,           issuer: icici,    segment: entry}
+- {card_id: icici-sapphiro,         name: ICICI Bank Sapphiro Credit Card,        issuer: icici,    segment: premium-travel}
+- {card_id: icici-hpcl-super-saver, name: ICICI Bank HPCL Super Saver Credit Card, issuer: icici,   segment: fuel}
+- {card_id: hdfc-millennia,         name: HDFC Bank Millennia Credit Card,        issuer: hdfc,     segment: cashback}
+- {card_id: hdfc-regalia-gold,      name: HDFC Bank Regalia Gold Credit Card,     issuer: hdfc,     segment: premium-travel}
+- {card_id: hdfc-swiggy,            name: Swiggy HDFC Bank Credit Card,           issuer: hdfc,     segment: cobrand-food}
+- {card_id: hdfc-indianoil,         name: IndianOil HDFC Bank Credit Card,        issuer: hdfc,     segment: fuel}
+- {card_id: axis-ace,               name: Axis Bank ACE Credit Card,              issuer: axis,     segment: cashback}
+- {card_id: axis-flipkart,          name: Flipkart Axis Bank Credit Card,         issuer: axis,     segment: cobrand-shopping}
+- {card_id: axis-atlas,             name: Axis Bank Atlas Credit Card,            issuer: axis,     segment: premium-travel}
+- {card_id: axis-myzone,            name: Axis Bank MY Zone Credit Card,          issuer: axis,     segment: entry}
+- {card_id: sbi-simplyclick,        name: SimplyCLICK SBI Card,                   issuer: sbi-card, segment: entry-online}
+- {card_id: sbi-cashback,           name: Cashback SBI Card,                      issuer: sbi-card, segment: cashback}
+- {card_id: sbi-bpcl,               name: BPCL SBI Card,                          issuer: sbi-card, segment: fuel}

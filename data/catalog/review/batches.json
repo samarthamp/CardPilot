@@ -1,0 +1,222 @@
+[
+ {
+  "batch_id": "axis-atlas-1",
+  "card_id": "axis-atlas",
+  "item_ids": [
+   "axis-atlas:add_on_card_fee_inr:a1a12fbf16",
+   "axis-atlas:annual_fee_inr:052157094c",
+   "axis-atlas:cash_advance_fee:53c1211e4b",
+   "axis-atlas:forex_markup_pct:49dc2f3e54",
+   "axis-atlas:interest_free_period_days:06f8d81af3",
+   "axis-atlas:joining_fee_inr:84f7d9fa25",
+   "axis-atlas:late_payment_fee_slabs:35eb3897c5"
+  ]
+ },
+ {
+  "batch_id": "axis-atlas-2",
+  "card_id": "axis-atlas",
+  "item_ids": [
+   "axis-atlas:milestone_benefit:17b0d97c74",
+   "axis-atlas:milestone_benefit:191ebe5328",
+   "axis-atlas:milestone_benefit:f12ae9952a",
+   "axis-atlas:reward_exclusion:28db06c31d",
+   "axis-atlas:reward_exclusion:4d5fbba936",
+   "axis-atlas:reward_exclusion:65a62bf4e3",
+   "axis-atlas:reward_exclusion:938ddee678"
+  ]
+ },
+ {
+  "batch_id": "axis-atlas-3",
+  "card_id": "axis-atlas",
+  "item_ids": [
+   "axis-atlas:reward_exclusion:b957a4f5de",
+   "axis-atlas:reward_exclusion:c97570ac24",
+   "axis-atlas:reward_exclusion:cff73bd3b6",
+   "axis-atlas:reward_exclusion:e07bf75986",
+   "axis-atlas:reward_point_value_inr:8601e887b9",
+   "axis-atlas:reward_rule:eaa9aea585",
+   "axis-atlas:welcome_benefit:1d9d2b5cfb"
+  ]
+ },
+ {
+  "batch_id": "axis-flipkart-1",
+  "card_id": "axis-flipkart",
+  "item_ids": [
+   "axis-flipkart:add_on_card_fee_inr:e8a7d118d3",
+   "axis-flipkart:annual_fee_inr:1fb2cc055b",
+   "axis-flipkart:annual_fee_waiver:6d444c14e8",
+   "axis-flipkart:cash_advance_fee:a6d25c76f2",
+   "axis-flipkart:finance_charge_monthly_pct:66749b7fbf",
+   "axis-flipkart:forex_markup_pct:38b9ab1dd9",
+   "axis-flipkart:interest_free_period_days:2dbca0c789",
+   "axis-flipkart:joining_fee_inr:99b8ccb86e"
+  ]
+ },
+ {
+  "batch_id": "axis-flipkart-2",
+  "card_id": "axis-flipkart",
+  "item_ids": [
+   "axis-flipkart:late_payment_fee_slabs:9cd5789ec8",
+   "axis-flipkart:reward_exclusion:00acdbfc66",
+   "axis-flipkart:reward_exclusion:146460396c",
+   "axis-flipkart:reward_exclusion:2e9dc619d5",
+   "axis-flipkart:reward_exclusion:3380dc3272",
+   "axis-flipkart:reward_exclusion:ab4cf0e3bd",
+   "axis-flipkart:reward_exclusion:b95fea9f40",
+   "axis-flipkart:reward_exclusion:be4606bc86"
+  ]
+ },
+ {
+  "batch_id": "axis-flipkart-3",
+  "card_id": "axis-flipkart",
+  "item_ids": [
+   "axis-flipkart:reward_exclusion:ecdee5b5d2",
+   "axis-flipkart:reward_rule:007e1ff9f5",
+   "axis-flipkart:reward_rule:3691b04fa3",
+   "axis-flipkart:reward_rule:87a5590d20",
+   "axis-flipkart:reward_rule:990a2bddeb",
+   "axis-flipkart:reward_rule:e62782800f",
+   "axis-flipkart:welcome_benefit:0e1e88af20"
+  ]
+ },
+ {
+  "batch_id": "axis-myzone-1",
+  "card_id": "axis-myzone",
+  "item_ids": [
+   "axis-myzone:add_on_card_fee_inr:201b7afb32",
+   "axis-myzone:annual_fee_inr:065e117c24",
+   "axis-myzone:cash_advance_fee:6c488c5b09",
+   "axis-myzone:finance_charge_monthly_pct:1f23fd18e9",
+   "axis-myzone:forex_markup_pct:7269decd73",
+   "axis-myzone:fuel_surcharge_waiver:16b43e4ecf",
+   "axis-myzone:interest_free_period_days:9c90f63c73",
+   "axis-myzone:joining_fee_inr:9b0f43c8f7"
+  ]
+ },
+ {
+  "batch_id": "axis-myzone-2",
+  "card_id": "axis-myzone",
+  "item_ids": [
+   "axis-myzone:late_payment_fee_slabs:1a973a9702",
+   "axis-myzone:milestone_benefit:ca717c4838",
+   "axis-myzone:network:39c3aa9fc4",
+   "axis-myzone:reward_exclusion:4773fdec87",
+   "axis-myzone:reward_exclusion:67c9f0af02",
+   "axis-myzone:reward_exclusion:7cfb9c5131",
+   "axis-myzone:reward_exclusion:9de653354d",
+   "axis-myzone:reward_exclusion:b291cb865f"
+  ]
+ },
+ {
+  "batch_id": "axis-myzone-3",
+  "card_id": "axis-myzone",
+  "item_ids": [
+   "axis-myzone:reward_exclusion:c022c39596",
+   "axis-myzone:reward_exclusion:d1586b08df",
+   "axis-myzone:reward_exclusion:d480a5c2f4",
+   "axis-myzone:reward_exclusion:d96415f49d",
+   "axis-myzone:reward_exclusion:f0ef695c8c",
+   "axis-myzone:reward_exclusion:fde8e10c01",
+   "axis-myzone:welcome_benefit:bdfa4bde2e"
+  ]
+ },
+ {
+  "batch_id": "sbi-bpcl-1",
+  "card_id": "sbi-bpcl",
+  "item_ids": [
+   "sbi-bpcl:min_amount_due:c30fcafa6d",
+   "sbi-bpcl:add_on_card_fee_inr:0bf5714f77",
+   "sbi-bpcl:annual_fee_inr:40305165b8",
+   "sbi-bpcl:annual_fee_waiver:f49ce43cfc",
+   "sbi-bpcl:cash_advance_fee:162da96525",
+   "sbi-bpcl:finance_charge_monthly_pct:33b6931412",
+   "sbi-bpcl:forex_markup_pct:f457370845",
+   "sbi-bpcl:fuel_surcharge_waiver:16f1c21d41",
+   "sbi-bpcl:interest_free_period_days:73f32291a3"
+  ]
+ },
+ {
+  "batch_id": "sbi-bpcl-2",
+  "card_id": "sbi-bpcl",
+  "item_ids": [
+   "sbi-bpcl:joining_fee_inr:bc0ad6630f",
+   "sbi-bpcl:late_payment_fee_slabs:9e91a53899",
+   "sbi-bpcl:network:3187355bb8",
+   "sbi-bpcl:reward_exclusion:07b5ab96cd",
+   "sbi-bpcl:reward_exclusion:5ea9dda894",
+   "sbi-bpcl:reward_exclusion:c01b5f2399",
+   "sbi-bpcl:reward_exclusion:ec5ebfb570",
+   "sbi-bpcl:reward_redemption_fee_inr:c41ad66d1f",
+   "sbi-bpcl:reward_rule:115ed9d605"
+  ]
+ },
+ {
+  "batch_id": "sbi-cashback-1",
+  "card_id": "sbi-cashback",
+  "item_ids": [
+   "sbi-cashback:add_on_card_fee_inr:7906185429",
+   "sbi-cashback:annual_fee_inr:da9fbc67fc",
+   "sbi-cashback:annual_fee_waiver:68a51a2a2e",
+   "sbi-cashback:cash_advance_fee:0cf74cabcd",
+   "sbi-cashback:finance_charge_monthly_pct:6a7f80b2be",
+   "sbi-cashback:forex_markup_pct:ba6865643d",
+   "sbi-cashback:interest_free_period_days:335e5dc8eb",
+   "sbi-cashback:joining_fee_inr:50692940dd"
+  ]
+ },
+ {
+  "batch_id": "sbi-cashback-2",
+  "card_id": "sbi-cashback",
+  "item_ids": [
+   "sbi-cashback:late_payment_fee_slabs:c81d407704",
+   "sbi-cashback:min_amount_due:080b9cffa8",
+   "sbi-cashback:network:46820c4412",
+   "sbi-cashback:reward_exclusion:2a023f3d64",
+   "sbi-cashback:reward_exclusion:4159f3c5fc",
+   "sbi-cashback:reward_exclusion:6ee2c85e85",
+   "sbi-cashback:reward_exclusion:7db28c5cb1"
+  ]
+ },
+ {
+  "batch_id": "sbi-cashback-3",
+  "card_id": "sbi-cashback",
+  "item_ids": [
+   "sbi-cashback:reward_exclusion:8b95567ece",
+   "sbi-cashback:reward_exclusion:9a3351e85a",
+   "sbi-cashback:reward_exclusion:a4da24c697",
+   "sbi-cashback:reward_exclusion:e3cd1d2142",
+   "sbi-cashback:reward_exclusion:ecb5bc0abd",
+   "sbi-cashback:reward_rule:13180c3fdb",
+   "sbi-cashback:reward_rule:6c19686362"
+  ]
+ },
+ {
+  "batch_id": "sbi-simplyclick-1",
+  "card_id": "sbi-simplyclick",
+  "item_ids": [
+   "sbi-simplyclick:add_on_card_fee_inr:99d55cc067",
+   "sbi-simplyclick:annual_fee_inr:9a2c80c561",
+   "sbi-simplyclick:annual_fee_waiver:b3c9a25b5c",
+   "sbi-simplyclick:cash_advance_fee:fd62a68968",
+   "sbi-simplyclick:finance_charge_monthly_pct:1d3712e5b4",
+   "sbi-simplyclick:forex_markup_pct:11551f5370",
+   "sbi-simplyclick:interest_free_period_days:1cebbc9915",
+   "sbi-simplyclick:joining_fee_inr:d8e3966ee9",
+   "sbi-simplyclick:late_payment_fee_slabs:b1b77a12c5"
+  ]
+ },
+ {
+  "batch_id": "sbi-simplyclick-2",
+  "card_id": "sbi-simplyclick",
+  "item_ids": [
+   "sbi-simplyclick:min_amount_due:4ad4e73cba",
+   "sbi-simplyclick:reward_exclusion:0e72815f8f",
+   "sbi-simplyclick:reward_exclusion:55ae852c49",
+   "sbi-simplyclick:reward_exclusion:8adad96769",
+   "sbi-simplyclick:reward_exclusion:b5b953ec3b",
+   "sbi-simplyclick:reward_exclusion:c6a28cc61a",
+   "sbi-simplyclick:reward_redemption_fee_inr:31feff0084",
+   "sbi-simplyclick:reward_rule:c8278551f8"
+  ]
+ }
+]

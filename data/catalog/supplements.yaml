@@ -1,0 +1,52 @@
+# Targeted extractions after H1 (2026-11-29). H1 found facts missing from the catalog, or supported
+# only by documents outside the corpus; those documents were added to data/manifests/sources.yaml.
+# Each request extracts only the listed fields ("all" = every field) from the listed pages
+# ("<source_id>" or "<source_id>:<page>[-<page>]"), told which facts the catalog already has (with
+# H1 decisions applied), so it returns only new or conflicting facts. Run: cardpilot catalog supplement
+# (LIVE, cached). The results are verified like H1 facts (decisions in catalog_review.jsonl).
+
+- card_id: axis-ace
+  fields: [reward_rule, reward_exclusion, domestic_lounge_access, international_lounge_access]
+  sources: [axis-ace-tnc-current, axis-lounge-program]
+  why: >-
+    H1 edits added a Rs 500 combined cashback cap taken from the current ACE T&C, then outside
+    the corpus; check the newly added documents for anything else the catalog lacks.
+
+- card_id: axis-myzone
+  fields: [reward_point_value_inr, domestic_lounge_access, international_lounge_access]
+  sources: ["axis-mitc:45", axis-lounge-program]
+  why: >-
+    No point value in the catalog; the Axis MITC values points at INR 0.20 for negative balances.
+    The lounge programme terms were added to the corpus.
+
+- card_id: hdfc-regalia-gold
+  fields: [all]
+  sources: [hdfc-regalia-gold-page, hdfc-reward-points-page]
+  why: >-
+    No base earn rule and no point value in the original corpus; the product page states both.
+
+- card_id: hdfc-indianoil
+  fields: [all]
+  sources: [hdfc-indianoil-page]
+  why: >-
+    The fuel surcharge waiver was not in the original corpus; the product page states it.
+
+- card_id: icici-hpcl-super-saver
+  fields: [all]
+  sources: [icici-hpcl-super-saver-tnc]
+  why: >-
+    No point value; the updated card T&C (new to the corpus) gives the 5% benefit as 20 points
+    per Rs 100.
+
+- card_id: icici-amazon-pay
+  fields: [reward_point_value_inr]
+  sources: ["icici-amazon-pay-tnc:15-16"]
+  why: >-
+    No point value; the T&C states the earn rates as percentages credited as Amazon Pay balance.
+
+- card_id: sbi-simplyclick
+  fields: [all]
+  sources: [sbi-simplyclick-tnc]
+  why: >-
+    No point value; the card's T&C and MITC booklet (new to the corpus) values points at
+    Rs 0.25 per Reward Point.

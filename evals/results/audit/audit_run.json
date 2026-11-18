@@ -1,0 +1,68 @@
+{
+  "findings": 424,
+  "per_rule": {
+    "duplicate_charge": {
+      "checked": 116140,
+      "findings": 61,
+      "skipped": {}
+    },
+    "late_fee_despite_on_time_payment": {
+      "checked": 267,
+      "findings": 62,
+      "skipped": {}
+    },
+    "wrong_late_fee_slab": {
+      "checked": 205,
+      "findings": 57,
+      "skipped": {}
+    },
+    "forex_markup_on_domestic": {
+      "checked": 2460,
+      "findings": 62,
+      "skipped": {}
+    },
+    "annual_fee_despite_waiver": {
+      "checked": 531,
+      "findings": 60,
+      "skipped": {
+        "not checkable: missing card fact": 98,
+        "undecidable: spend history before the warehouse window": 469,
+        "undecidable: waiver met only before netting refunds": 2
+      }
+    },
+    "interest_despite_full_payment": {
+      "checked": 2105,
+      "findings": 61,
+      "skipped": {}
+    },
+    "wrong_gst_on_fee": {
+      "checked": 5545,
+      "findings": 61,
+      "skipped": {}
+    }
+  },
+  "coverage": {
+    "card_rule_pairs": 105,
+    "checkable": 102,
+    "checkable_share": 0.9714,
+    "relying_on_unverified_facts": 0,
+    "not_checkable": [
+      {
+        "card_id": "axis-atlas",
+        "anomaly_type": "annual_fee_despite_waiver",
+        "reason": "the catalog has no annual_fee_waiver fact for this card"
+      },
+      {
+        "card_id": "axis-myzone",
+        "anomaly_type": "annual_fee_despite_waiver",
+        "reason": "the catalog has no annual_fee_waiver fact for this card"
+      },
+      {
+        "card_id": "icici-amazon-pay",
+        "anomaly_type": "annual_fee_despite_waiver",
+        "reason": "the catalog has no annual_fee_waiver fact for this card"
+      }
+    ]
+  },
+  "runtime_s": 0.69
+}

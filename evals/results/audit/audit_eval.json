@@ -1,0 +1,99 @@
+{
+  "match": "same statement_id and anomaly_type (line_id agreement reported separately)",
+  "per_type": {
+    "duplicate_charge": {
+      "labels": 61,
+      "findings": 61,
+      "tp": 61,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "line_agreement": 1.0
+    },
+    "late_fee_despite_on_time_payment": {
+      "labels": 62,
+      "findings": 62,
+      "tp": 62,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "line_agreement": 1.0
+    },
+    "wrong_late_fee_slab": {
+      "labels": 57,
+      "findings": 57,
+      "tp": 57,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "line_agreement": 1.0
+    },
+    "forex_markup_on_domestic": {
+      "labels": 62,
+      "findings": 62,
+      "tp": 62,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "line_agreement": 1.0
+    },
+    "annual_fee_despite_waiver": {
+      "labels": 60,
+      "findings": 60,
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "line_agreement": 1.0
+    },
+    "interest_despite_full_payment": {
+      "labels": 61,
+      "findings": 61,
+      "tp": 61,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "line_agreement": 1.0
+    },
+    "wrong_gst_on_fee": {
+      "labels": 61,
+      "findings": 61,
+      "tp": 61,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "line_agreement": 1.0
+    }
+  },
+  "overall": {
+    "labels": 424,
+    "findings": 424,
+    "tp": 424,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "line_agreement": 1.0,
+    "findings_on_clean_statements": 0,
+    "macro_f1": 1.0
+  },
+  "unknown_types": [],
+  "false_positives": [],
+  "false_negatives": [],
+  "stale_findings_table": false
+}

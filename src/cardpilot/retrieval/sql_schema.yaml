@@ -1,0 +1,131 @@
+# Hand-written half of the text-to-SQL schema card. `cardpilot.retrieval.sql` adds the
+# column types, keys and sample values from the live warehouse, so the card always matches it.
+#
+# `scope` says how the retriever restricts a table to the one user it serves (enforced in code,
+# never by the prompt): `user_id` filters on the column, `user_card_id` and `statement_id` keep
+# rows of that user's cards or statements, `global` tables (the product catalog, merchants) are
+# shared. Only tables listed here (and present in the warehouse) can be queried; labels.duckdb is
+# never opened.
+#
+# Changing this file changes the system prompt, hence every query_gen cache key.
+
+version: 1
+
+tables:
+  users:
+    scope: user_id
+    about: The cardholder (only the current user's row is visible).
+    columns:
+      persona: spending persona
+      monthly_income_inr: monthly income
+      joined_on: date the user joined
+  cards:
+    scope: global
+    about: Card product catalog, one row per card product (fee and reward rules are not here).
+    samples: [card_id]
+    columns:
+      issuer: issuing bank (lowercase)
+      segment: product segment
+  user_cards:
+    scope: user_id
+    about: The user's cards (1-3). Join to cards on card_id for the product name.
+    columns:
+      last4: last four digits of the card number
+      opened_on: card opening date
+      credit_limit_inr: credit limit
+      billing_day: day of month the statement is generated
+      payment_due_days: days from statement date to due date
+      payment_habit: simulated repayment behaviour
+  merchants:
+    scope: global
+    about: >-
+      Merchants. The brand is the part of name before " - " (split_part(name, ' - ', 1)):
+      'Swiggy - Instamart' is brand Swiggy. city is NULL for online merchants.
+    samples: [category]
+    columns:
+      category: spend category
+      mcc: merchant category code
+  transactions:
+    scope: user_card_id
+    about: >-
+      Card transactions: purchases (amount > 0) and refunds (amount < 0). Fees, interest,
+      GST, payments and cashback are NOT here (see statement_lines).
+    samples: [channel, original_currency]
+    columns:
+      txn_at: transaction timestamp
+      descriptor: text printed on the statement
+      amount_inr: billed INR amount (positive purchase, negative refund)
+      original_currency: currency of the original amount (INR for domestic)
+      is_international: international (foreign-currency) purchase
+      statement_id: the statement that bills this transaction
+  statements:
+    scope: user_card_id
+    about: One monthly statement per card per billing cycle.
+    columns:
+      period_start: first day of the billing period
+      period_end: last day of the billing period (= statement_date)
+      opening_balance_inr: previous statement's total due
+      purchases_inr: sum of purchase lines (gross, before refunds)
+      payments_inr: payments received in the period (positive number)
+      credits_inr: refunds + cashback + fuel-surcharge waivers (positive number)
+      fees_inr: joining, annual, late, forex-markup and fuel-surcharge fees (excl. GST)
+      interest_inr: finance charges
+      gst_inr: GST on fees and interest
+      total_due_inr: >-
+        opening + purchases + fees + interest + gst - payments - credits
+      minimum_due_inr: minimum amount due
+      reward_points: reward points or miles EARNED on this statement (not a running balance)
+  statement_lines:
+    scope: statement_id
+    about: >-
+      Every line of every statement. Debits positive, credits negative (refund, payment,
+      cashback and fuel_surcharge_waiver lines are negative).
+    samples: [line_type]
+    columns:
+      txn_id: the transaction for purchase/refund lines, else NULL
+      posted_on: date the line was posted
+      related_line_id: >-
+        gst -> its fee line; forex_markup and fuel_surcharge -> the purchase line;
+        fuel_surcharge_waiver -> the surcharge line
+  payments:
+    scope: user_card_id
+    about: Card bill payments by the user (amount positive).
+    samples: [method]
+    columns:
+      statement_id: the statement this payment is for
+      paid_on: payment date (compare with statements.due_date for late payment)
+  audit_findings:
+    scope: user_card_id
+    about: >-
+      Suspected billing errors found by the statement-audit engine (a batch job over every
+      statement). One row per suspicious charge; use it for "was I overcharged / is this fee
+      correct" questions.
+    samples: [anomaly_type]
+    columns:
+      line_id: the statement line that looks wrong
+      charged_inr: amount billed
+      expected_inr: amount the card's fee rules and RBI rules imply
+      difference_inr: charged minus expected
+      rule_id: card fact relied on, e.g. <card_id>:late_payment_fee_slabs
+      clause_id: governing RBI paragraph, e.g. rbi-cc-dc-directions-2025#23(5) (may be null)
+      explanation: plain-English reason, suitable to show the cardholder
+
+conventions:
+  - Money is INR, DECIMAL(12,2). Debits are positive, credits negative.
+  - >-
+    The data covers 2025-10-01 to 2026-09-30. Complete months are Oct 2025 - Aug 2026;
+    Sep 2026 is partial (about half the usual volume), so leave it out of averages and
+    monthly comparisons unless the question names it. There is no data after Sep 2026.
+  - >-
+    "Spend" means card spend net of refunds: SUM(transactions.amount_inr), by txn_at.
+    Use only amount_inr > 0 when the question asks for gross purchases.
+  - >-
+    A merchant's brand is split_part(merchants.name, ' - ', 1). Match brands and merchant
+    names case-insensitively (ILIKE).
+  - >-
+    Charges paid (late fee, annual fee, interest, forex markup, ...) are statement_lines by
+    line_type; their GST is a separate gst line pointing at the fee line via related_line_id.
+    statements.reward_points is earned on that statement; sum it for totals.
+  - >-
+    Cashback earned on a statement is credited as one cashback line on the next statement.
+  - Quarters are calendar quarters (Q1 = Jan-Mar) unless the question says otherwise.

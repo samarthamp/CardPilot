@@ -1,0 +1,150 @@
+# FEW-SHOT BANK for text-to-SQL: NEVER USE THESE QUESTIONS IN THE GOLDEN SET.
+#
+# Every question here is shown to the query_gen model in its system prompt, so a golden-set
+# (or probe, or router-training) question that matches one of them, or paraphrases it, leaks
+# the answer's SQL into the prompt. The golden-set builder must check its questions against
+# this file and drop near-duplicates.
+#
+# Hand-written; each query runs as written against the user-scoped views (the retriever has
+# already restricted every user table to the current user, so no query filters on user_id).
+# Changing this file changes the system prompt, hence every query_gen cache key.
+
+version: 1
+
+examples:
+  - question: Show my net card spend for each complete month.
+    sql: |-
+      SELECT date_trunc('month', txn_at)::DATE AS month,
+             SUM(amount_inr) AS net_spend_inr
+      FROM transactions
+      WHERE txn_at >= DATE '2025-10-01' AND txn_at < DATE '2026-09-01'
+      GROUP BY 1
+      ORDER BY 1
+
+  - question: What are my top 5 merchant brands by spend on dining?
+    sql: |-
+      SELECT split_part(m.name, ' - ', 1) AS brand,
+             SUM(t.amount_inr) AS spend_inr,
+             COUNT(*) FILTER (WHERE t.amount_inr > 0) AS purchases
+      FROM transactions t
+      JOIN merchants m USING (merchant_id)
+      WHERE m.category = 'dining'
+      GROUP BY 1
+      ORDER BY spend_inr DESC
+      LIMIT 5
+
+  - question: How much did I spend on each of my cards in December 2025, by category?
+    sql: |-
+      SELECT c.name AS card, m.category, SUM(t.amount_inr) AS spend_inr
+      FROM transactions t
+      JOIN user_cards uc USING (user_card_id)
+      JOIN cards c USING (card_id)
+      JOIN merchants m USING (merchant_id)
+      WHERE t.txn_at >= DATE '2025-12-01' AND t.txn_at < DATE '2026-01-01'
+      GROUP BY 1, 2
+      ORDER BY 1, 3 DESC
+
+  - question: What is the total due and the due date on the latest statement of each card?
+    sql: |-
+      SELECT c.name AS card, s.statement_id, s.statement_date, s.due_date,
+             s.total_due_inr, s.minimum_due_inr
+      FROM statements s
+      JOIN user_cards uc USING (user_card_id)
+      JOIN cards c USING (card_id)
+      QUALIFY ROW_NUMBER() OVER (PARTITION BY s.user_card_id ORDER BY s.statement_date DESC) = 1
+      ORDER BY card
+
+  - question: How many reward points did I earn on each card on statements dated January to June 2026?
+    sql: |-
+      SELECT c.name AS card, SUM(s.reward_points) AS points_earned
+      FROM statements s
+      JOIN user_cards uc USING (user_card_id)
+      JOIN cards c USING (card_id)
+      WHERE s.statement_date BETWEEN DATE '2026-01-01' AND DATE '2026-06-30'
+      GROUP BY 1
+      ORDER BY 2 DESC
+
+  - question: List my international purchases above ₹10,000.
+    sql: |-
+      SELECT t.txn_id, t.txn_at, m.name AS merchant, t.original_currency,
+             t.original_amount, t.amount_inr
+      FROM transactions t
+      JOIN merchants m USING (merchant_id)
+      WHERE t.is_international AND t.amount_inr > 10000
+      ORDER BY t.txn_at
+
+  - question: How much have I paid in forex markup, including the GST on it?
+    sql: |-
+      SELECT SUM(f.amount_inr) AS markup_inr,
+             COALESCE(SUM(g.amount_inr), 0) AS gst_inr,
+             SUM(f.amount_inr) + COALESCE(SUM(g.amount_inr), 0) AS total_inr
+      FROM statement_lines f
+      LEFT JOIN statement_lines g
+        ON g.related_line_id = f.line_id AND g.line_type = 'gst'
+      WHERE f.line_type = 'forex_markup'
+
+  - question: Which of my statements were paid after their due date, and by how many days?
+    sql: |-
+      SELECT s.statement_id, c.name AS card, s.due_date, p.payment_id, p.paid_on,
+             p.paid_on - s.due_date AS days_late, p.amount_inr
+      FROM payments p
+      JOIN statements s USING (statement_id)
+      JOIN user_cards uc ON uc.user_card_id = s.user_card_id
+      JOIN cards c USING (card_id)
+      WHERE p.paid_on > s.due_date
+      ORDER BY s.due_date
+
+  - question: What is my average monthly grocery spend?
+    sql: |-
+      -- Average over the 11 complete months (Oct 2025 - Aug 2026), counting months with no spend.
+      SELECT SUM(t.amount_inr) / 11 AS avg_monthly_grocery_inr
+      FROM transactions t
+      JOIN merchants m USING (merchant_id)
+      WHERE m.category = 'grocery'
+        AND t.txn_at >= DATE '2025-10-01' AND t.txn_at < DATE '2026-09-01'
+
+  - question: How much cashback has been credited to my cards?
+    sql: |-
+      SELECT c.name AS card, -SUM(l.amount_inr) AS cashback_inr
+      FROM statement_lines l
+      JOIN statements s USING (statement_id)
+      JOIN user_cards uc ON uc.user_card_id = s.user_card_id
+      JOIN cards c USING (card_id)
+      WHERE l.line_type = 'cashback'
+      GROUP BY 1
+      ORDER BY 2 DESC
+
+  - question: How much of my credit limit did my latest statement use on each card?
+    sql: |-
+      SELECT c.name AS card, s.statement_date, s.total_due_inr, uc.credit_limit_inr,
+             ROUND(100 * s.total_due_inr / uc.credit_limit_inr, 1) AS utilisation_pct
+      FROM statements s
+      JOIN user_cards uc USING (user_card_id)
+      JOIN cards c USING (card_id)
+      QUALIFY ROW_NUMBER() OVER (PARTITION BY s.user_card_id ORDER BY s.statement_date DESC) = 1
+
+  - question: Which merchants refunded me, and how much?
+    sql: |-
+      SELECT m.name AS merchant, COUNT(*) AS refunds, -SUM(t.amount_inr) AS refunded_inr
+      FROM transactions t
+      JOIN merchants m USING (merchant_id)
+      WHERE t.amount_inr < 0
+      GROUP BY 1
+      ORDER BY 3 DESC
+
+  - question: Do I spend more on entertainment on weekends or on weekdays?
+    sql: |-
+      SELECT CASE WHEN isodow(t.txn_at) IN (6, 7) THEN 'weekend' ELSE 'weekday' END AS day_type,
+             COUNT(*) AS purchases, SUM(t.amount_inr) AS spend_inr
+      FROM transactions t
+      JOIN merchants m USING (merchant_id)
+      WHERE m.category = 'entertainment'
+      GROUP BY 1
+
+  - question: What did fuel surcharges cost me after waivers?
+    sql: |-
+      SELECT SUM(amount_inr) FILTER (WHERE line_type = 'fuel_surcharge') AS surcharge_inr,
+             -SUM(amount_inr) FILTER (WHERE line_type = 'fuel_surcharge_waiver') AS waived_inr,
+             SUM(amount_inr) AS net_inr
+      FROM statement_lines
+      WHERE line_type IN ('fuel_surcharge', 'fuel_surcharge_waiver')

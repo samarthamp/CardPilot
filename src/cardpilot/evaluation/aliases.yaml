@@ -1,0 +1,136 @@
+# Surface forms that deterministic scoring treats as the same answer.
+#
+# Gold `value`s for cards and spend categories are catalog ids (`hdfc-swiggy`, `grocery`); a
+# system usually answers with a display name ("Swiggy HDFC Bank Credit Card", "groceries").
+# `cardpilot.evaluation.aliases.build_alias_map` turns this file into a `metrics.AliasMap`, which maps
+# every form (after `metrics.normalize_text`: case, punctuation, `_`/`-` and `&` don't matter) to
+# its catalog id. Gold and prediction both go through it.
+#
+# What the code adds by itself, so it is not repeated here:
+# * cards: the catalog name (data/catalog/target_cards.yaml) and the short name
+#   (evaluation/golden/templated.SHORT_NAMES). Every card form below and those two are expanded:
+#   a trailing "Card" / "Credit Card" and any "Bank" are dropped, then each form is emitted
+#   bare, with " card" and with " credit card", and (HDFC / ICICI / Axis) with "<issuer> Bank".
+#   So "HDFC Millenia" also gives "HDFC Bank Millenia Credit Card".
+# * categories: each form is also emitted with " spends", " spend", " spending" and
+#   " category". The id itself (`food_delivery` = "food delivery") is always accepted.
+#
+# Rules:
+# * An alias claimed by two ids is an error (AliasMap raises), and so is an alias that is in
+#   `reserved`. Resolve a clash here, explicitly, never by order.
+# * Categories stay conservative: plurals, spellings and plain synonyms only. Never a merchant
+#   ("Swiggy" is not food_delivery), never a narrower or wider bucket ("electricity" is not
+#   utilities, "shopping" is not online_shopping, "food" is none of dining / food_delivery /
+#   grocery).
+# * Issuers and networks are left out: no v1 gold value is an issuer or a network.
+
+cards:
+  # `names`: forms that name the card by themselves (expanded as above).
+  # `card_only`: brand words that are also a merchant or a generic word; accepted only with
+  # " card" / " credit card" after them ("Swiggy card", never bare "Swiggy").
+  icici-amazon-pay:
+    names: [ICICI Amazon Pay, Amazon Pay ICICI, Amazon ICICI, ICICI Amazon, AmazonPay ICICI]
+    card_only: [Amazon Pay, Amazon, AmazonPay]
+  icici-coral:
+    names: [Coral]
+    card_only: []
+  icici-sapphiro:
+    names: [Sapphiro, Saphiro, ICICI Saphiro]
+    card_only: []
+  icici-hpcl-super-saver:
+    names: [HPCL Super Saver, ICICI HPCL, HPCL ICICI, ICICI HPCL Supersaver, HPCL Supersaver]
+    card_only: [HPCL, Super Saver]
+  hdfc-millennia:
+    names: [Millennia, Millenia, HDFC Millenia]
+    card_only: []
+  hdfc-regalia-gold:
+    # Bare "Regalia" / "HDFC Regalia" is a different (older) HDFC card: see `reserved`.
+    names: [Regalia Gold]
+    card_only: []
+  hdfc-swiggy:
+    names: [HDFC Swiggy]
+    card_only: [Swiggy]
+  hdfc-indianoil:
+    names: [HDFC IndianOil, Indian Oil HDFC, HDFC Indian Oil, IOCL HDFC, HDFC IOCL]
+    card_only: [IndianOil, Indian Oil]
+  axis-ace:
+    names: [ACE]
+    card_only: []
+  axis-flipkart:
+    names: [Axis Flipkart]
+    card_only: [Flipkart]
+  axis-atlas:
+    names: [Atlas]
+    card_only: []
+  axis-myzone:
+    names: [MY Zone, MyZone, Axis MyZone]
+    card_only: []
+  sbi-simplyclick:
+    names:
+      - SimplyCLICK
+      - Simply Click
+      - Simply CLICK
+      - SBI SimplyCLICK
+      - SBI Simply Click
+      - Simply Click SBI
+      - SBI Card SimplyCLICK
+    card_only: []
+  sbi-cashback:
+    # Bare "Cashback" is a generic word (many cards are cashback cards): see `reserved`.
+    names: [SBI Cashback, SBI Card Cashback]
+    card_only: []
+  sbi-bpcl:
+    names: [SBI BPCL, SBI Card BPCL]
+    card_only: [BPCL]
+
+categories:
+  # catalog/schema.CATEGORIES id: [display names, plurals, plain synonyms]
+  dining: [dining out, restaurant, restaurants, eating out, dine out]
+  food_delivery: [online food delivery, food ordering, online food ordering, food delivery apps]
+  grocery: [groceries, supermarket, supermarkets, grocery stores, groceries and supermarkets]
+  online_shopping: [online, e-commerce, ecommerce, shopping online, online purchases, online spends]
+  partner_merchant: [partner merchants, partner brands, co-brand partners, co-brand partner]
+  travel: [travel bookings]
+  airline: [airlines, flights, flight bookings, air travel, air tickets]
+  hotel: [hotels, hotel bookings, hotel stays]
+  fuel: [petrol, petrol pumps, fuel stations, petrol and diesel]
+  utilities: [utility, utility bills, utility bill payments, utility payments]
+  telecom: [telecommunication, telecommunications, telecom bills, mobile recharge, mobile recharges]
+  entertainment: []
+  insurance: [insurance premium, insurance premiums]
+  rent: [rent payments, rent payment, house rent, rental payments]
+  wallet: [wallets, wallet loads, wallet load, wallet top-ups, wallet reloads, e-wallets, digital wallets]
+  government: [government payments, government services, govt, govt payments]
+  education: [education fees, school fees, tuition fees]
+  emi: [emis, emi transactions, emi conversions]
+  jewellery: [jewelry]
+  international: [international transactions, foreign currency, forex, overseas]
+  all_other: [other, others, everything else]
+
+# Forms that must stay themselves: they look like a card or category alias but name something
+# else. Listing them here makes a future alias that claims one fail loudly.
+reserved:
+  # Merchants and brands (co-brand partners and the v1 merchant gold values): the merchant is
+  # not the card, nor a category.
+  - Swiggy
+  - Zomato
+  - Flipkart
+  - Amazon
+  - Amazon Pay
+  - IndianOil
+  - Indian Oil
+  - IOCL
+  - HPCL
+  - BPCL
+  - Uber
+  - Ola
+  - Google Pay
+  # A different HDFC card (Regalia, not Regalia Gold).
+  - Regalia
+  - HDFC Regalia
+  # Generic words.
+  - Cashback
+  - Super Saver
+  - shopping
+  - food
+  - bills

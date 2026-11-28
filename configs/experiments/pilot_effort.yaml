@@ -1,0 +1,23 @@
+# Effort pilot: the copilot at Opus medium (default roles) vs Opus high, on the held-out dev
+# set (evals/golden/v1/dev.jsonl, 30 items, disjoint from v1 and router-train). A5 exercises the
+# router, query generation and synthesis roles; A5-high swaps all of them to the 'sut_high' role.
+# Run:        uv run cardpilot eval run configs/experiments/pilot_effort.yaml      (re-running resumes)
+# Judge:      uv run cardpilot eval judge pilot_effort
+# Summarise:  uv run cardpilot eval summarize pilot_effort
+name: pilot_effort
+description: Effort pilot. Opus medium vs high for the copilot roles, on the dev set (not v1).
+golden: evals/golden/v1/dev.jsonl
+golden_sha256: aa2eac545db4b58cfb571ad7638f02d0e7c80e5032b533fadfa09f569f34c0aa
+arms:
+  - id: A5
+    factory: cardpilot.agent.pipelines:make_a5
+  - id: A5-high
+    factory: cardpilot.agent.pipelines:make_a5
+    overrides: {model: sut_high}
+filters:
+  types: null
+  qids: null
+  limit: null
+concurrency: 2
+comparisons:
+  - [A5, A5-high]

@@ -1,0 +1,36 @@
+# E1 (headline): architecture × question type. Every arm on all of golden set v1.
+# A1–A5, A8, A9 (A6 and A7 are compared in E2, which reuses A5/A8 from the cache).
+# Copilot roles at Opus medium (effort pilot, 2026-11-29). Estimate: ~$0.54 notional per question
+# across these 7 arms (~$160 for ~300 questions), ~6.6k calls, ~5 h at concurrency 2; a usage-window
+# pause makes the client sleep until the reset, and re-running resumes.
+#
+# BEFORE RUNNING: freeze v1 and set golden_sha256 to the frozen file's hash
+#   uv run python -c "from cardpilot.evaluation.schema import golden_file_sha256 as h; from pathlib import Path; print(h(Path('evals/golden/v1/questions.jsonl')))"
+# Run:        uv run cardpilot eval run configs/experiments/e1.yaml      (resumable; overnight)
+# Judge:      uv run cardpilot eval judge e1
+# Summarise:  uv run cardpilot eval summarize e1
+name: e1
+description: E1 headline. Architecture × question type on golden set v1 (A1–A5, A8, A9).
+golden: evals/golden/v1/questions.jsonl
+golden_sha256: 7bbe72cda3e7ec1e1987b05b0e5d9ae71d8d756b3ad530d7b1457e8d770ecbed
+arms:
+  - A1   # vector-only RAG
+  - A2   # graph-only (templates, Text2Cypher fallback)
+  - A3   # SQL-only (text-to-SQL)
+  - A4   # all three stores, no routing
+  - A5   # LLM router (the product default)
+  - id: A8   # oracle router: the golden item's gold stores (upper bound for routing)
+    overrides: {golden: evals/golden/v1/questions.jsonl}
+  - A9   # ReAct agent
+filters:
+  types: null
+  qids: null
+  limit: null
+concurrency: 2
+comparisons:   # exact McNemar, Holm-adjusted across this list
+  - [A1, A2]   # RQ1: store against store
+  - [A1, A3]
+  - [A2, A3]
+  - [A4, A5]   # routing vs querying every store
+  - [A5, A9]   # RQ2: does agent autonomy pay for itself?
+  - [A5, A8]   # routing headroom (oracle)

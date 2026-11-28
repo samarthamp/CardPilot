@@ -1,0 +1,29 @@
+# Smoke experiment: the runner end to end on a tiny test-only golden set (8 items, T1–T6).
+# Run:        uv run cardpilot eval run configs/experiments/smoke.yaml      (re-running resumes)
+# Summarise:  uv run cardpilot eval summarize smoke
+#
+# Schema (cardpilot.evaluation.runner.ExperimentConfig); relative paths resolve against the repo root.
+name: smoke                      # results go to evals/results/raw/smoke/ and evals/results/smoke/
+description: Runner smoke test on the fixture golden set (not a benchmark result).
+golden: tests/fixtures/golden_smoke.jsonl
+# Freeze hash (cardpilot.evaluation.schema.golden_file_sha256). The runner refuses to run when the
+# file's hash differs, or when this is missing, unless --allow-unfrozen is passed.
+golden_sha256: b83658e0abb3dc6740bd60c703f7f7956d13e5396b56f572581ae1f356c07c57
+# Each arm: a bare id (factory from the registry, else cardpilot.agent.pipelines:make_<id>) or
+# {id, factory: "package.module:callable", overrides: {kwargs for the factory}}.
+# NOTE: make_a1 / make_a3 are provided by cardpilot.agent.pipelines (the A1/A3 pipeline task);
+# they must exist before this experiment can run.
+arms:
+  - id: A1
+    factory: cardpilot.agent.pipelines:make_a1
+  - id: A3
+    factory: cardpilot.agent.pipelines:make_a3
+filters:                         # all optional: types [T1..T6], qids [...], limit N (qid order)
+  types: null
+  qids: null
+  limit: null
+concurrency: 2                   # 1–4 worker threads; arm pipelines must be thread-safe above 1
+# output_dir: evals/results/raw/smoke    # default
+# summary_dir: evals/results/smoke       # default
+comparisons:                     # planned pairs: exact McNemar, Holm-adjusted across the list
+  - [A1, A3]

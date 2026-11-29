@@ -1,0 +1,295 @@
+{
+ "router_train_split": {
+  "dev": {
+   "by_template": {
+    "T1:untemplated": 4,
+    "t2-best-category.d": 2,
+    "t2-compare.d": 1,
+    "t2-exclusion.d": 1,
+    "t2-fee-and-benefit.d": 1,
+    "t2-fee-cap.d": 1,
+    "t2-issuer.d": 1,
+    "t2-merchant-rule.d": 1,
+    "t3-avg-monthly.d": 1,
+    "t3-brand-spend.d": 1,
+    "t3-card-cat-spend.d": 1,
+    "t3-cat-spend.d": 1,
+    "t3-count.d": 1,
+    "t3-largest.d": 1,
+    "t3-share.d": 1,
+    "t3-top-category.d": 1,
+    "t5-annual-fee-verdict.d": 2,
+    "t5-forex-verdict.d": 2,
+    "t5-whatif-amount.d": 2,
+    "t5-whatif-best.d": 1,
+    "t6-nonexistent-card.d": 1,
+    "t6-out-of-domain.d": 1,
+    "t6-uncovered-card.d": 1
+   },
+   "counts": {
+    "by_label": {
+     "graph": 15,
+     "none": 3,
+     "sql": 15,
+     "vector": 6
+    },
+    "by_label_set": {
+     "graph": 8,
+     "none": 3,
+     "sql": 8,
+     "sql+graph": 5,
+     "sql+graph+vector": 2,
+     "vector": 4
+    },
+    "by_type": {
+     "T1": 4,
+     "T2": 8,
+     "T3": 8,
+     "T5": 7,
+     "T6": 3
+    },
+    "total": 30
+   },
+   "file": "dev.jsonl",
+   "flags": {},
+   "reject_reasons": {
+    "T1:None:None": 2,
+    "T2:None:None": 10,
+    "T2:critic:AMBIGUOUS": 1,
+    "T2:dedupe:DUPLICATE": 4,
+    "T3:None:None": 8,
+    "T5:None:None": 13,
+    "T6:None:None": 1
+   },
+   "rejected": 39,
+   "sha256": "aa2eac545db4b58cfb571ad7638f02d0e7c80e5032b533fadfa09f569f34c0aa",
+   "users": 15
+  },
+  "ledger": {
+   "by_role": {
+    "critic": 8,
+    "paraphraser_train": 40
+   },
+   "cache_creation_tokens": 281350,
+   "cache_read_tokens": 76969,
+   "errors": 0,
+   "input_tokens": 96,
+   "live_calls": 48,
+   "notional_usd": 5.3496,
+   "output_tokens": 154149,
+   "requests": 173
+  },
+  "ledger_runs": [
+   "golden-rt-20261129-093222",
+   "golden-rt-20261129-112820",
+   "golden-rt-20261129-113308",
+   "golden-rt-20261129-114312",
+   "golden-rt-20261129-115219"
+  ],
+  "overlap_counts": {
+   "dev_vs_router_train": {
+    "chunk_ids": 0,
+    "near_duplicates": 0,
+    "template_ids": 0
+   },
+   "dev_vs_v1": {
+    "chunk_ids": 0,
+    "near_duplicates": 0,
+    "template_ids": 0
+   },
+   "router_train_vs_dev": {
+    "chunk_ids": 0,
+    "near_duplicates": 0,
+    "template_ids": 0
+   },
+   "router_train_vs_v1": {
+    "chunk_ids": 0,
+    "near_duplicates": 0,
+    "template_ids": 0
+   }
+  },
+  "prompts": {
+   "golden_router_train_paraphraser": "golden_router_train_paraphraser.v1@c4b523ce",
+   "golden_router_train_paraphraser_system": "golden_router_train_paraphraser_system.v1@10c93d4c",
+   "golden_router_train_t1": "golden_router_train_t1.v1@390e887a",
+   "golden_router_train_t1_system": "golden_router_train_t1_system.v1@ed91489e",
+   "golden_router_train_t4": "golden_router_train_t4.v1@63d7ec89",
+   "golden_router_train_t4_system": "golden_router_train_t4_system.v1@3c106fc0",
+   "golden_router_train_t6": "golden_router_train_t6.v1@1184806f",
+   "golden_router_train_t6_system": "golden_router_train_t6_system.v1@a61368df"
+  },
+  "roles": [
+   "critic",
+   "paraphraser_train"
+  ],
+  "router_train": {
+   "by_template": {
+    "T1:untemplated": 154,
+    "T4:untemplated": 72,
+    "t2-benefit.c": 3,
+    "t2-best-category.c": 7,
+    "t2-best-merchant.c": 21,
+    "t2-compare.c": 47,
+    "t2-fee-and-benefit.c": 40,
+    "t2-fee-cap.c": 18,
+    "t2-issuer.c": 14,
+    "t2-merchant-rule.c": 7,
+    "t3-avg-monthly.c": 13,
+    "t3-brand-spend.c": 13,
+    "t3-card-cat-spend.c": 12,
+    "t3-cat-spend.c": 12,
+    "t3-compare.c": 12,
+    "t3-count.c": 12,
+    "t3-fee-total.c": 12,
+    "t3-gross.c": 12,
+    "t3-international.c": 12,
+    "t3-largest.c": 12,
+    "t3-share.c": 12,
+    "t3-top-category.c": 12,
+    "t5-annual-fee-verdict.c": 28,
+    "t5-forex-verdict.c": 31,
+    "t5-interest-verdict.c": 30,
+    "t5-late-fee-amount.c": 16,
+    "t5-late-fee-verdict.c": 21,
+    "t5-whatif-amount.c": 14,
+    "t5-whatif-best.c": 17,
+    "t6-future-event.c": 18,
+    "t6-nonexistent-card.c": 28,
+    "t6-out-of-domain.c": 28,
+    "t6-uncovered-card.c": 20,
+    "t6-unstated-fact.c": 20
+   },
+   "counts": {
+    "by_label": {
+     "graph": 366,
+     "none": 114,
+     "sql": 303,
+     "vector": 343
+    },
+    "by_label_set": {
+     "graph": 157,
+     "graph+vector": 52,
+     "none": 114,
+     "sql": 146,
+     "sql+graph": 40,
+     "sql+graph+vector": 117,
+     "vector": 174
+    },
+    "by_type": {
+     "T1": 154,
+     "T2": 157,
+     "T3": 146,
+     "T4": 72,
+     "T5": 157,
+     "T6": 114
+    },
+    "total": 800
+   },
+   "file": "router_train.jsonl",
+   "flags": {
+    "leaky_ngram": 5,
+    "paraphrase_collision": 6,
+    "quote_in_several_chunks": 9
+   },
+   "notes": {
+    "T1_leaky_flagged_kept": 5,
+    "T2_surplus": 18,
+    "T3_surplus": 23,
+    "T5_surplus": 5,
+    "t4_skipped_seeds": [
+     "7(a): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0012']",
+     "7(b): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0012']",
+     "7(c): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0012']",
+     "8(c): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0013', 'rbi-cc-dc-directions-2025:structural:0024']",
+     "10(a): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0017', 'rbi-cc-dc-directions-2025:structural:0030']",
+     "10(b): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0017']",
+     "10(c): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0017']",
+     "10(d): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0017', 'rbi-cc-dc-directions-2025:structural:0032']",
+     "10(e): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0017', 'rbi-cc-dc-directions-2025:structural:0032']",
+     "10(g): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0033']",
+     "10(h): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0034']",
+     "11(b): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0038']",
+     "12(a): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0020', 'rbi-cc-dc-directions-2025:structural:0039']",
+     "13(a): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0040']",
+     "13(b): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0040']",
+     "13(c): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0041']",
+     "23(b): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0032']",
+     "23(f): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0033', 'rbi-cc-dc-directions-2025:structural:0059']",
+     "23(g): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0033', 'rbi-cc-dc-directions-2025:structural:0060']",
+     "23(i): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0033']",
+     "24(d): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0065']",
+     "24(e): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0065']",
+     "24(f): chunks used elsewhere ['rbi-cc-dc-directions-2025:structural:0065']",
+     "26(a): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0038']",
+     "26(b): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0038', 'rbi-cc-dc-directions-2025:structural:0069']",
+     "27(a): chunks used elsewhere ['rbi-cc-dc-master-direction-2022:structural:0039', 'rbi-cc-dc-directions-2025:structural:0071']"
+    ]
+   },
+   "reject_reasons": {
+    "T1:dedupe:DUPLICATE": 1,
+    "T1:postcheck:DUPLICATE": 19,
+    "T2:dedupe:DUPLICATE": 13,
+    "T3:dedupe:DUPLICATE": 4,
+    "T5:dedupe:DUPLICATE": 14,
+    "T6:dedupe:DUPLICATE": 3,
+    "T6:postcheck:WRONG_ANSWER": 78
+   },
+   "rejected": 132,
+   "sha256": "de6b871f0dc9455f55b68776d632e2bc8fe4f248f08be11ae151eb9c05ef0bf3",
+   "withheld_chunk_items": 116
+  },
+  "run_id": "golden-rt-20261129-115219",
+  "v1_reference": {
+   "chunk_ids": 185,
+   "items": 315
+  },
+  "withheld_shared_chunk_ids": [
+   "axis-ace-page:structural:0001",
+   "axis-fee-schedule:structural:0005",
+   "axis-fee-schedule:structural:0007",
+   "axis-mitc:structural:0002",
+   "axis-mitc:structural:0005",
+   "axis-mitc:structural:0010",
+   "axis-mitc:structural:0023",
+   "axis-myzone-page:structural:0001",
+   "axis-myzone-page:structural:0002",
+   "hdfc-fee-schedule:structural:0013",
+   "hdfc-fee-schedule:structural:0014",
+   "hdfc-fee-schedule:structural:0020",
+   "hdfc-fee-schedule:structural:0061",
+   "hdfc-fee-schedule:structural:0065",
+   "hdfc-millennia-features:structural:0005",
+   "hdfc-regalia-gold-fees-page:structural:0001",
+   "icici-mitc:structural:0010",
+   "icici-mitc:structural:0020",
+   "icici-mitc:structural:0023",
+   "icici-mitc:structural:0024",
+   "rbi-cc-dc-directions-2025:structural:0028",
+   "sbi-card-mitc:structural:0002",
+   "sbi-card-mitc:structural:0003",
+   "sbi-card-mitc:structural:0034"
+  ]
+ },
+ "freeze": {
+  "counts": {
+   "T1": 58,
+   "T2": 59,
+   "T3": 55,
+   "T4": 27,
+   "T5": 59,
+   "T6": 43
+  },
+  "total": 301,
+  "h2_decisions": 85,
+  "fixes": [
+   {
+    "qid": "t1-c795c5fa",
+    "why": "Gold was a set of free-form field names ('Name', 'Email ID', 'Telephone number', 'Address'); exact set matching would mark 'phone number' wrong, so the judge scores it against the reference answer instead."
+   }
+  ],
+  "audit_rescues_not_added": [],
+  "sha256": "7bbe72cda3e7ec1e1987b05b0e5d9ae71d8d756b3ad530d7b1457e8d770ecbed",
+  "file": "evals/golden/v1/questions.jsonl",
+  "frozen_at": "2026-11-29 14:04:31 EET"
+ }
+}

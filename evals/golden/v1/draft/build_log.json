@@ -1,0 +1,980 @@
+{
+  "T1": {
+    "drafted": 60,
+    "drafted_by_group": {
+      "cards": 22,
+      "distractors": 8,
+      "rbi2025": 30
+    },
+    "failed_batches": 0,
+    "kept": 58,
+    "kept_by_group": {
+      "cards": 22,
+      "distractors": 8,
+      "rbi2025": 28
+    },
+    "ledger": {
+      "by_role": {
+        "critic": 6,
+        "generator": 5
+      },
+      "cache_creation_tokens": 205645,
+      "cache_read_tokens": 138792,
+      "errors": 0,
+      "input_tokens": 22,
+      "live_calls": 11,
+      "notional_usd": 2.5176,
+      "output_tokens": 42229,
+      "requests": 33
+    },
+    "ledger_runs": [
+      "golden-t1-20261122-092322",
+      "golden-t1-20261122-093249",
+      "golden-t1-20261122-093305"
+    ],
+    "problems": [],
+    "prompts": {
+      "golden_critic": "golden_critic.v1@daf0feb6",
+      "golden_critic_rules_t1": "golden_critic_rules_t1.v1@749123c3",
+      "golden_critic_system": "golden_critic_system.v1@7535e051",
+      "golden_t1_generator": "golden_t1_generator.v1@5bebbfd4",
+      "golden_t1_generator_system": "golden_t1_generator_system.v1@f9a0c287"
+    },
+    "reject_reasons": {
+      "critic:LEAKY": 1,
+      "postcheck:NOT_SUPPORTED": 1
+    },
+    "rejected": 2,
+    "roles": {
+      "critic": {
+        "effort": "high",
+        "model": "claude-opus-5-5"
+      },
+      "generator": {
+        "effort": "high",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "run_id": "golden-t1-20261122-093305"
+  },
+  "T2": {
+    "critic": true,
+    "drafted": 59,
+    "failed_batches": 0,
+    "families": {
+      "t2-benefit": {
+        "description": "cards offering a benefit, optionally with a condition on it",
+        "reserved_for_router_train": [
+          "t2-benefit.c"
+        ],
+        "texts": {
+          "t2-benefit.a": "Which cards give {benefit}?",
+          "t2-benefit.b": "If I want {benefit}, which cards should I look at?",
+          "t2-benefit.c": "Name the cards that come with {benefit}."
+        },
+        "v1_templates": [
+          "t2-benefit.a",
+          "t2-benefit.b"
+        ]
+      },
+      "t2-best-category": {
+        "description": "the card with the highest category-wide rupee reward rate",
+        "reserved_for_router_train": [
+          "t2-best-category.c"
+        ],
+        "texts": {
+          "t2-best-category.a": "Counting only cards whose rewards can be valued in rupees, which card gives the highest reward rate across all {category} (not just at specific merchants)?",
+          "t2-best-category.b": "Ignoring merchant-specific offers and cards without a rupee value for their points, which card earns the most on {category} in general?",
+          "t2-best-category.c": "Which card has the best category-wide reward rate for {category}, among cards whose rewards have a rupee value?"
+        },
+        "v1_templates": [
+          "t2-best-category.a",
+          "t2-best-category.b"
+        ]
+      },
+      "t2-best-merchant": {
+        "description": "the card with the highest rupee reward rate at a merchant brand",
+        "reserved_for_router_train": [
+          "t2-best-merchant.c"
+        ],
+        "texts": {
+          "t2-best-merchant.a": "Counting only cards whose rewards can be valued in rupees, which card gives the highest reward rate on {brand}?",
+          "t2-best-merchant.b": "Among the cards with a stated rupee value for their rewards, which one earns the most per rupee spent on {brand}?",
+          "t2-best-merchant.c": "Which card would reward a {brand} order best, considering only cards whose points or cashback have a rupee value?"
+        },
+        "v1_templates": [
+          "t2-best-merchant.a",
+          "t2-best-merchant.b"
+        ]
+      },
+      "t2-cap-group": {
+        "description": "the spend categories that share one reward cap on a card",
+        "reserved_for_router_train": [
+          "t2-cap-group.c"
+        ],
+        "texts": {
+          "t2-cap-group.a": "On the {card}, which {members} share one reward cap?",
+          "t2-cap-group.b": "My {card} has a combined cap on its accelerated rewards. Which {members} count toward it?",
+          "t2-cap-group.c": "Which {members} on the {card} draw from the same reward cap?"
+        },
+        "v1_templates": [
+          "t2-cap-group.a",
+          "t2-cap-group.b"
+        ]
+      },
+      "t2-compare": {
+        "description": "which of two cards has the lower fee",
+        "reserved_for_router_train": [
+          "t2-compare.c"
+        ],
+        "texts": {
+          "t2-compare.a": "Which has the lower {fee}{gst}: the {a} or the {b}?",
+          "t2-compare.b": "Between the {a} and the {b}, which one charges less {fee}{gst}?",
+          "t2-compare.c": "Is the {fee} lower on the {a} or on the {b}{gst}?"
+        },
+        "v1_templates": [
+          "t2-compare.a",
+          "t2-compare.b"
+        ]
+      },
+      "t2-exclusion": {
+        "description": "cards that exclude a spend category from rewards",
+        "reserved_for_router_train": [
+          "t2-exclusion.c"
+        ],
+        "texts": {
+          "t2-exclusion.a": "Which cards give no rewards on {category}?",
+          "t2-exclusion.b": "Which cards won't earn me anything on {category}?",
+          "t2-exclusion.c": "On which cards do {category} earn no reward points or cashback?"
+        },
+        "v1_templates": [
+          "t2-exclusion.a",
+          "t2-exclusion.b"
+        ]
+      },
+      "t2-exclusion-exception": {
+        "description": "cards that exclude a category but still earn at named merchants in it",
+        "reserved_for_router_train": [
+          "t2-exclusion-exception.c"
+        ],
+        "texts": {
+          "t2-exclusion-exception.a": "Which cards exclude {category} from rewards in general but still reward it at a few named merchants?",
+          "t2-exclusion-exception.b": "Some cards give nothing on {category} except at certain brands. Which cards are like that?",
+          "t2-exclusion-exception.c": "Which cards have a merchant-specific reward on {category} even though they exclude {category} otherwise?"
+        },
+        "v1_templates": [
+          "t2-exclusion-exception.a",
+          "t2-exclusion-exception.b"
+        ]
+      },
+      "t2-fee-and-benefit": {
+        "description": "cards meeting a fee threshold that also offer a benefit",
+        "reserved_for_router_train": [
+          "t2-fee-and-benefit.c"
+        ],
+        "texts": {
+          "t2-fee-and-benefit.a": "Which cards with {fee} of at most {limit}{gst} also give {benefit}?",
+          "t2-fee-and-benefit.b": "I want {benefit} but {fee} no higher than {limit}{gst}. Which cards qualify?",
+          "t2-fee-and-benefit.c": "Show cards offering {benefit} whose {fee} is {limit} or less{gst}."
+        },
+        "v1_templates": [
+          "t2-fee-and-benefit.a",
+          "t2-fee-and-benefit.b"
+        ]
+      },
+      "t2-fee-cap": {
+        "description": "cards whose fee of one kind is at most a threshold",
+        "reserved_for_router_train": [
+          "t2-fee-cap.c"
+        ],
+        "texts": {
+          "t2-fee-cap.a": "Which cards have {fee} of {limit} or less{gst}?",
+          "t2-fee-cap.b": "I don't want to pay more than {limit} as {fee}{gst}. Which cards fit?",
+          "t2-fee-cap.c": "List every card whose {fee} is no higher than {limit}{gst}."
+        },
+        "v1_templates": [
+          "t2-fee-cap.a",
+          "t2-fee-cap.b"
+        ]
+      },
+      "t2-issuer": {
+        "description": "one issuer's cards that meet a condition",
+        "reserved_for_router_train": [
+          "t2-issuer.c"
+        ],
+        "texts": {
+          "t2-issuer.a": "Which {issuer} cards {condition}?",
+          "t2-issuer.b": "Of the {issuer} cards, which ones {condition}?",
+          "t2-issuer.c": "Among {issuer}'s cards, which {condition}?"
+        },
+        "v1_templates": [
+          "t2-issuer.a",
+          "t2-issuer.b"
+        ]
+      },
+      "t2-merchant-rule": {
+        "description": "cards with a reward rule naming a merchant brand",
+        "reserved_for_router_train": [
+          "t2-merchant-rule.c"
+        ],
+        "texts": {
+          "t2-merchant-rule.a": "Which cards have a special reward rate for {brand}?",
+          "t2-merchant-rule.b": "Which cards give extra rewards specifically on {brand}?",
+          "t2-merchant-rule.c": "Which cards name {brand} in their reward rules?"
+        },
+        "v1_templates": [
+          "t2-merchant-rule.a",
+          "t2-merchant-rule.b"
+        ]
+      },
+      "t2-network": {
+        "description": "cards available on a card network",
+        "reserved_for_router_train": [
+          "t2-network.c"
+        ],
+        "texts": {
+          "t2-network.a": "Which cards are available on {network}?",
+          "t2-network.b": "I'd like a {network} credit card. Which cards can I get on {network}?",
+          "t2-network.c": "Which of the cards come in a {network} variant?"
+        },
+        "v1_templates": [
+          "t2-network.a",
+          "t2-network.b"
+        ]
+      }
+    },
+    "graph_check": {
+      "agree": 55,
+      "checked": 55,
+      "disagreements": [],
+      "no_template": 4
+    },
+    "kept": 59,
+    "kept_by_family": {
+      "t2-benefit": 4,
+      "t2-best-category": 5,
+      "t2-best-merchant": 7,
+      "t2-cap-group": 4,
+      "t2-compare": 5,
+      "t2-exclusion": 5,
+      "t2-exclusion-exception": 3,
+      "t2-fee-and-benefit": 5,
+      "t2-fee-cap": 5,
+      "t2-issuer": 5,
+      "t2-merchant-rule": 7,
+      "t2-network": 4
+    },
+    "kept_by_template": {
+      "t2-benefit.a": 2,
+      "t2-benefit.b": 2,
+      "t2-best-category.a": 3,
+      "t2-best-category.b": 2,
+      "t2-best-merchant.a": 4,
+      "t2-best-merchant.b": 3,
+      "t2-cap-group.a": 2,
+      "t2-cap-group.b": 2,
+      "t2-compare.a": 3,
+      "t2-compare.b": 2,
+      "t2-exclusion-exception.a": 2,
+      "t2-exclusion-exception.b": 1,
+      "t2-exclusion.a": 3,
+      "t2-exclusion.b": 2,
+      "t2-fee-and-benefit.a": 2,
+      "t2-fee-and-benefit.b": 3,
+      "t2-fee-cap.a": 3,
+      "t2-fee-cap.b": 2,
+      "t2-issuer.a": 3,
+      "t2-issuer.b": 2,
+      "t2-merchant-rule.a": 4,
+      "t2-merchant-rule.b": 3,
+      "t2-network.a": 2,
+      "t2-network.b": 2
+    },
+    "ledger": {
+      "by_role": {
+        "critic": 5,
+        "paraphraser": 4
+      },
+      "cache_creation_tokens": 42932,
+      "cache_read_tokens": 9293,
+      "errors": 0,
+      "input_tokens": 18,
+      "live_calls": 9,
+      "notional_usd": 0.6603,
+      "output_tokens": 15744,
+      "requests": 9
+    },
+    "ledger_runs": [
+      "golden-t2-20261129-085717"
+    ],
+    "paraphrase_fallbacks": 0,
+    "problems": [],
+    "prompts": {
+      "golden_critic": "golden_critic.v1@daf0feb6",
+      "golden_critic_rules_t2": "golden_critic_rules_t2.v1@1ab8cbb3",
+      "golden_critic_system": "golden_critic_system.v1@7535e051",
+      "golden_templated_paraphraser": "golden_templated_paraphraser.v1@1fbb5299",
+      "golden_templated_paraphraser_system": "golden_templated_paraphraser_system.v1@de279b64"
+    },
+    "reject_reasons": {},
+    "rejected": 0,
+    "roles": {
+      "critic": {
+        "effort": "high",
+        "model": "claude-opus-5-5"
+      },
+      "paraphraser": {
+        "effort": "medium",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "run_id": "golden-t2-20261129-085717",
+    "v1_templates": [
+      "t2-benefit.a",
+      "t2-benefit.b",
+      "t2-best-category.a",
+      "t2-best-category.b",
+      "t2-best-merchant.a",
+      "t2-best-merchant.b",
+      "t2-cap-group.a",
+      "t2-cap-group.b",
+      "t2-compare.a",
+      "t2-compare.b",
+      "t2-exclusion-exception.a",
+      "t2-exclusion-exception.b",
+      "t2-exclusion.a",
+      "t2-exclusion.b",
+      "t2-fee-and-benefit.a",
+      "t2-fee-and-benefit.b",
+      "t2-fee-cap.a",
+      "t2-fee-cap.b",
+      "t2-issuer.a",
+      "t2-issuer.b",
+      "t2-merchant-rule.a",
+      "t2-merchant-rule.b",
+      "t2-network.a",
+      "t2-network.b"
+    ]
+  },
+  "T3": {
+    "critic": true,
+    "drafted": 56,
+    "failed_batches": 0,
+    "families": {
+      "t3-avg-monthly": {
+        "description": "average monthly net spend in a category",
+        "reserved_for_router_train": [
+          "t3-avg-monthly.c"
+        ],
+        "texts": {
+          "t3-avg-monthly.a": "What was my average monthly {category} spend from {period}?",
+          "t3-avg-monthly.b": "On average, how much did I spend per month on {category} in {period}?",
+          "t3-avg-monthly.c": "Per month, what did {category} cost me on average over {period}?"
+        },
+        "v1_templates": [
+          "t3-avg-monthly.a",
+          "t3-avg-monthly.b"
+        ]
+      },
+      "t3-brand-spend": {
+        "description": "net spend at one merchant brand (all its outlets, any category)",
+        "reserved_for_router_train": [
+          "t3-brand-spend.c"
+        ],
+        "texts": {
+          "t3-brand-spend.a": "How much have I spent at {brand} from {period}?",
+          "t3-brand-spend.b": "What's my total {brand} spend in {period}?",
+          "t3-brand-spend.c": "What did {brand} cost me in {period}?"
+        },
+        "v1_templates": [
+          "t3-brand-spend.a",
+          "t3-brand-spend.b"
+        ]
+      },
+      "t3-card-cat-spend": {
+        "description": "net spend in one category on one of the cardholder's cards",
+        "reserved_for_router_train": [
+          "t3-card-cat-spend.c"
+        ],
+        "texts": {
+          "t3-card-cat-spend.a": "How much did I spend on {category} with my {card} in {period}?",
+          "t3-card-cat-spend.b": "On my {card}, what did my {category} purchases add up to in {period}?",
+          "t3-card-cat-spend.c": "What was my {category} spend on the {card} during {period}?"
+        },
+        "v1_templates": [
+          "t3-card-cat-spend.a",
+          "t3-card-cat-spend.b"
+        ]
+      },
+      "t3-cat-spend": {
+        "description": "net spend in one category over a period",
+        "reserved_for_router_train": [
+          "t3-cat-spend.c"
+        ],
+        "texts": {
+          "t3-cat-spend.a": "How much did I spend on {category} in {period}?",
+          "t3-cat-spend.b": "What was my total {category} spend in {period}?",
+          "t3-cat-spend.c": "What did my {category} cost me over {period}?"
+        },
+        "v1_templates": [
+          "t3-cat-spend.a",
+          "t3-cat-spend.b"
+        ]
+      },
+      "t3-compare": {
+        "description": "the change in category spend between two periods",
+        "reserved_for_router_train": [
+          "t3-compare.c"
+        ],
+        "texts": {
+          "t3-compare.a": "How much more did I spend on {category} in {p2} than in {p1}?",
+          "t3-compare.b": "By how much did my {category} spending drop from {p1} to {p2}?",
+          "t3-compare.c": "What's the difference between my {category} spend in {p1} and in {p2}?"
+        },
+        "v1_templates": [
+          "t3-compare.a",
+          "t3-compare.b"
+        ]
+      },
+      "t3-count": {
+        "description": "a count of purchases",
+        "reserved_for_router_train": [
+          "t3-count.c"
+        ],
+        "texts": {
+          "t3-count.a": "How many purchases above {amount} did I make in {period}?",
+          "t3-count.b": "How many times did I buy from {brand} in {period}?",
+          "t3-count.c": "How many card transactions over {amount} did I have in {period}?"
+        },
+        "v1_templates": [
+          "t3-count.a",
+          "t3-count.b"
+        ]
+      },
+      "t3-fee-total": {
+        "description": "a fee type's total, with GST stated explicitly",
+        "reserved_for_router_train": [
+          "t3-fee-total.c"
+        ],
+        "texts": {
+          "t3-fee-total.a": "How much did I pay in {fee} on statements dated {period}, {gst}?",
+          "t3-fee-total.b": "What did {fee} cost me on my {card} on statements dated {period}, {gst}?",
+          "t3-fee-total.c": "What's the total of my {fee} in {period}, GST included?"
+        },
+        "v1_templates": [
+          "t3-fee-total.a",
+          "t3-fee-total.b"
+        ]
+      },
+      "t3-gross": {
+        "description": "gross purchases (refunds not subtracted) in a category",
+        "reserved_for_router_train": [
+          "t3-gross.c"
+        ],
+        "texts": {
+          "t3-gross.a": "What were my gross {category} purchases in {period}, before refunds?",
+          "t3-gross.b": "Not subtracting any refunds, how much did I buy in {category} during {period}?",
+          "t3-gross.c": "What's my {category} total for {period} if I ignore refunds?"
+        },
+        "v1_templates": [
+          "t3-gross.a",
+          "t3-gross.b"
+        ]
+      },
+      "t3-international": {
+        "description": "net spend on international (foreign-currency) purchases, markup excluded",
+        "reserved_for_router_train": [
+          "t3-international.c"
+        ],
+        "texts": {
+          "t3-international.a": "How much did I spend on international purchases in {period}, not counting the forex markup?",
+          "t3-international.b": "What did my foreign-currency transactions add up to in {period}, in rupees, excluding markup and GST?",
+          "t3-international.c": "How much did I spend abroad or in foreign currency in {period}, before markup?"
+        },
+        "v1_templates": [
+          "t3-international.a",
+          "t3-international.b"
+        ]
+      },
+      "t3-largest": {
+        "description": "the largest single purchase",
+        "reserved_for_router_train": [
+          "t3-largest.c"
+        ],
+        "texts": {
+          "t3-largest.a": "What was my biggest single purchase in {period}?",
+          "t3-largest.b": "What's the largest amount I spent in one transaction on {category} in {period}?",
+          "t3-largest.c": "What was the most I paid in a single card transaction in {period}?"
+        },
+        "v1_templates": [
+          "t3-largest.a",
+          "t3-largest.b"
+        ]
+      },
+      "t3-share": {
+        "description": "a category's share of total net spend",
+        "reserved_for_router_train": [
+          "t3-share.c"
+        ],
+        "texts": {
+          "t3-share.a": "What percentage of my spending in {period} went on {category}?",
+          "t3-share.b": "What share of my total card spend in {period} was {category}?",
+          "t3-share.c": "How big a slice of my {period} spending was {category}, in percent?"
+        },
+        "v1_templates": [
+          "t3-share.a",
+          "t3-share.b"
+        ]
+      },
+      "t3-top-category": {
+        "description": "the category with the highest net spend in a period",
+        "reserved_for_router_train": [
+          "t3-top-category.c"
+        ],
+        "texts": {
+          "t3-top-category.a": "Which spend category took the most of my money in {period}?",
+          "t3-top-category.b": "In {period}, what did I spend the most on, by category?",
+          "t3-top-category.c": "What was my biggest spending category in {period}?"
+        },
+        "v1_templates": [
+          "t3-top-category.a",
+          "t3-top-category.b"
+        ]
+      }
+    },
+    "kept": 55,
+    "kept_by_family": {
+      "t3-avg-monthly": 4,
+      "t3-brand-spend": 5,
+      "t3-card-cat-spend": 5,
+      "t3-cat-spend": 7,
+      "t3-compare": 5,
+      "t3-count": 5,
+      "t3-fee-total": 6,
+      "t3-gross": 3,
+      "t3-international": 2,
+      "t3-largest": 4,
+      "t3-share": 4,
+      "t3-top-category": 5
+    },
+    "kept_by_template": {
+      "t3-avg-monthly.a": 2,
+      "t3-avg-monthly.b": 2,
+      "t3-brand-spend.a": 3,
+      "t3-brand-spend.b": 2,
+      "t3-card-cat-spend.a": 3,
+      "t3-card-cat-spend.b": 2,
+      "t3-cat-spend.a": 4,
+      "t3-cat-spend.b": 3,
+      "t3-compare.a": 3,
+      "t3-compare.b": 2,
+      "t3-count.a": 3,
+      "t3-count.b": 2,
+      "t3-fee-total.a": 2,
+      "t3-fee-total.b": 4,
+      "t3-gross.a": 2,
+      "t3-gross.b": 1,
+      "t3-international.a": 1,
+      "t3-international.b": 1,
+      "t3-largest.a": 2,
+      "t3-largest.b": 2,
+      "t3-share.a": 2,
+      "t3-share.b": 2,
+      "t3-top-category.a": 3,
+      "t3-top-category.b": 2
+    },
+    "ledger": {
+      "by_role": {
+        "critic": 8,
+        "paraphraser": 5
+      },
+      "cache_creation_tokens": 39082,
+      "cache_read_tokens": 20544,
+      "errors": 0,
+      "input_tokens": 26,
+      "live_calls": 13,
+      "notional_usd": 0.6872,
+      "output_tokens": 18519,
+      "requests": 18
+    },
+    "ledger_runs": [
+      "golden-t3-20261129-085848",
+      "golden-t3-20261129-090209"
+    ],
+    "paraphrase_fallbacks": 0,
+    "problems": [],
+    "prompts": {
+      "golden_critic": "golden_critic.v1@daf0feb6",
+      "golden_critic_rules_t3": "golden_critic_rules_t3.v1@7e77d7a0",
+      "golden_critic_system": "golden_critic_system.v1@7535e051",
+      "golden_templated_paraphraser": "golden_templated_paraphraser.v1@1fbb5299",
+      "golden_templated_paraphraser_system": "golden_templated_paraphraser_system.v1@de279b64"
+    },
+    "reject_reasons": {
+      "critic:AMBIGUOUS": 1
+    },
+    "rejected": 1,
+    "roles": {
+      "critic": {
+        "effort": "high",
+        "model": "claude-opus-5-5"
+      },
+      "paraphraser": {
+        "effort": "medium",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "run_id": "golden-t3-20261129-090209",
+    "users": 55,
+    "v1_templates": [
+      "t3-avg-monthly.a",
+      "t3-avg-monthly.b",
+      "t3-brand-spend.a",
+      "t3-brand-spend.b",
+      "t3-card-cat-spend.a",
+      "t3-card-cat-spend.b",
+      "t3-cat-spend.a",
+      "t3-cat-spend.b",
+      "t3-compare.a",
+      "t3-compare.b",
+      "t3-count.a",
+      "t3-count.b",
+      "t3-fee-total.a",
+      "t3-fee-total.b",
+      "t3-gross.a",
+      "t3-gross.b",
+      "t3-international.a",
+      "t3-international.b",
+      "t3-largest.a",
+      "t3-largest.b",
+      "t3-share.a",
+      "t3-share.b",
+      "t3-top-category.a",
+      "t3-top-category.b"
+    ]
+  },
+  "T4": {
+    "correspondences_used": true,
+    "drafted": 35,
+    "failed_batches": 0,
+    "kept": 27,
+    "kept_by_kind": {
+      "a": 3,
+      "b": 8,
+      "c": 8,
+      "d": 8
+    },
+    "ledger": {
+      "by_role": {
+        "critic": 3,
+        "generator": 2
+      },
+      "cache_creation_tokens": 163274,
+      "cache_read_tokens": 38299,
+      "errors": 0,
+      "input_tokens": 10,
+      "live_calls": 5,
+      "notional_usd": 2.1535,
+      "output_tokens": 41978,
+      "requests": 15
+    },
+    "ledger_runs": [
+      "golden-t4-20261122-092721",
+      "golden-t4-20261122-093231",
+      "golden-t4-20261122-093308"
+    ],
+    "problems": [],
+    "prompts": {
+      "golden_critic": "golden_critic.v1@daf0feb6",
+      "golden_critic_rules_t4": "golden_critic_rules_t4.v1@ade1a269",
+      "golden_critic_system": "golden_critic_system.v1@7535e051",
+      "golden_t4_generator": "golden_t4_generator.v1@7dde9364",
+      "golden_t4_generator_system": "golden_t4_generator_system.v1@f5ada4d1"
+    },
+    "reject_reasons": {
+      "critic:UNREALISTIC": 3,
+      "critic:WRONG_TYPE": 5
+    },
+    "rejected": 8,
+    "roles": {
+      "critic": {
+        "effort": "high",
+        "model": "claude-opus-5-5"
+      },
+      "generator": {
+        "effort": "high",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "run_id": "golden-t4-20261122-093308",
+    "seeds_by_kind": {
+      "a": 1,
+      "b": 12,
+      "c": 9,
+      "d": 7
+    },
+    "skipped_seeds": []
+  },
+  "T5": {
+    "critic": true,
+    "drafted": 59,
+    "failed_batches": 0,
+    "families": {
+      "t5-annual-fee-verdict": {
+        "description": "was an annual fee correct under the card's fee schedule (incl. its spend waiver)",
+        "reserved_for_router_train": [
+          "t5-annual-fee-verdict.c"
+        ],
+        "texts": {
+          "t5-annual-fee-verdict.a": "Was the annual fee charged on my {card} statement dated {date} correct under the card's fee schedule?",
+          "t5-annual-fee-verdict.b": "Should my {card} have charged me the annual fee on the {date} statement, given its fee schedule and my spending?",
+          "t5-annual-fee-verdict.c": "Was I rightly billed the annual fee on my {card} statement of {date}?"
+        },
+        "v1_templates": [
+          "t5-annual-fee-verdict.a",
+          "t5-annual-fee-verdict.b"
+        ]
+      },
+      "t5-forex-verdict": {
+        "description": "was a foreign-currency markup on one purchase correct under the card's fee schedule",
+        "reserved_for_router_train": [
+          "t5-forex-verdict.c"
+        ],
+        "texts": {
+          "t5-forex-verdict.a": "Was the foreign currency markup on my {amount} purchase at {merchant} on {date}, on my {card}, charged correctly?",
+          "t5-forex-verdict.b": "My {card} charged a forex markup on my {amount} {merchant} purchase of {date}. Was that correct under the card's fees?",
+          "t5-forex-verdict.c": "Should there be a forex markup on my {amount} {merchant} purchase of {date}?"
+        },
+        "v1_templates": [
+          "t5-forex-verdict.a",
+          "t5-forex-verdict.b"
+        ]
+      },
+      "t5-interest-verdict": {
+        "description": "was interest correctly charged, given the previous bill's payment and the RBI rule",
+        "reserved_for_router_train": [
+          "t5-interest-verdict.c"
+        ],
+        "texts": {
+          "t5-interest-verdict.a": "Should I have been charged any interest on my {card} statement dated {date}, given how I paid the previous bill, under the card's terms and RBI rules?",
+          "t5-interest-verdict.b": "My {card} statement of {date} shows a finance charge. Was charging interest correct there, under the card's terms and RBI rules?",
+          "t5-interest-verdict.c": "Was the interest on my {card} statement dated {date} legitimate?"
+        },
+        "v1_templates": [
+          "t5-interest-verdict.a",
+          "t5-interest-verdict.b"
+        ]
+      },
+      "t5-late-fee-amount": {
+        "description": "the late fee a statement should have carried, or the overcharge",
+        "reserved_for_router_train": [
+          "t5-late-fee-amount.c"
+        ],
+        "texts": {
+          "t5-late-fee-amount.a": "What late fee (before GST) should my {card} statement dated {date} have carried under the card's fee schedule and RBI rules?",
+          "t5-late-fee-amount.b": "How much was I overcharged in late fees (before GST) on my {card} statement dated {date}, if at all?",
+          "t5-late-fee-amount.c": "What should the late fee on my {card} statement of {date} have been?"
+        },
+        "v1_templates": [
+          "t5-late-fee-amount.a",
+          "t5-late-fee-amount.b"
+        ]
+      },
+      "t5-late-fee-verdict": {
+        "description": "was a late fee correct under the card's fee schedule and the RBI rule in force",
+        "reserved_for_router_train": [
+          "t5-late-fee-verdict.c"
+        ],
+        "texts": {
+          "t5-late-fee-verdict.a": "Was the late fee on my {card} statement dated {date} correct under my card's fee schedule and RBI rules?",
+          "t5-late-fee-verdict.b": "My {card} statement of {date} has a late payment charge. Was it charged correctly, going by the card's terms and RBI rules?",
+          "t5-late-fee-verdict.c": "Check the late fee on my {card} statement dated {date}: was it allowed under the fee schedule and RBI rules?"
+        },
+        "v1_templates": [
+          "t5-late-fee-verdict.a",
+          "t5-late-fee-verdict.b"
+        ]
+      },
+      "t5-whatif-amount": {
+        "description": "how much cashback one card would have earned on a slice of spend",
+        "reserved_for_router_train": [
+          "t5-whatif-amount.c"
+        ],
+        "texts": {
+          "t5-whatif-amount.a": "If all of my {category} spend in {period} had been on my {card}, how much cashback would it have earned?",
+          "t5-whatif-amount.b": "How much cashback would my {card} have given me on all of my {category} purchases in {period} if I had used it for every one of them?",
+          "t5-whatif-amount.c": "What would my {card} have paid back on my {category} spend in {period}?"
+        },
+        "v1_templates": [
+          "t5-whatif-amount.a",
+          "t5-whatif-amount.b"
+        ]
+      },
+      "t5-whatif-best": {
+        "description": "which of the cardholder's cards would have earned the most on a slice of spend",
+        "reserved_for_router_train": [
+          "t5-whatif-best.c"
+        ],
+        "texts": {
+          "t5-whatif-best.a": "Which of my cards would have earned the most rewards on my {category} spend in {period} if all of that spend had been on that one card?",
+          "t5-whatif-best.b": "If I had put all of my {category} purchases in {period} on just one of my cards, which card would have given me the most reward value?",
+          "t5-whatif-best.c": "Looking back at my {category} spending in {period}, which of my cards should I have used for all of it to earn the most?"
+        },
+        "v1_templates": [
+          "t5-whatif-best.a",
+          "t5-whatif-best.b"
+        ]
+      }
+    },
+    "kept": 59,
+    "kept_by_family": {
+      "t5-annual-fee-verdict": 8,
+      "t5-forex-verdict": 9,
+      "t5-interest-verdict": 9,
+      "t5-late-fee-amount": 6,
+      "t5-late-fee-verdict": 12,
+      "t5-whatif-amount": 6,
+      "t5-whatif-best": 9
+    },
+    "kept_by_template": {
+      "t5-annual-fee-verdict.a": 4,
+      "t5-annual-fee-verdict.b": 4,
+      "t5-forex-verdict.a": 5,
+      "t5-forex-verdict.b": 4,
+      "t5-interest-verdict.a": 5,
+      "t5-interest-verdict.b": 4,
+      "t5-late-fee-amount.a": 4,
+      "t5-late-fee-amount.b": 2,
+      "t5-late-fee-verdict.a": 6,
+      "t5-late-fee-verdict.b": 6,
+      "t5-whatif-amount.a": 3,
+      "t5-whatif-amount.b": 3,
+      "t5-whatif-best.a": 5,
+      "t5-whatif-best.b": 4
+    },
+    "kept_by_value": {
+      "t5-annual-fee-verdict=False": 5,
+      "t5-annual-fee-verdict=True": 3,
+      "t5-forex-verdict=False": 5,
+      "t5-forex-verdict=True": 4,
+      "t5-interest-verdict=False": 5,
+      "t5-interest-verdict=True": 4,
+      "t5-late-fee-amount": 6,
+      "t5-late-fee-verdict=False": 7,
+      "t5-late-fee-verdict=True": 5,
+      "t5-whatif-amount": 6,
+      "t5-whatif-best": 9
+    },
+    "ledger": {
+      "by_role": {
+        "critic": 5,
+        "paraphraser": 4
+      },
+      "cache_creation_tokens": 47194,
+      "cache_read_tokens": 12860,
+      "errors": 0,
+      "input_tokens": 18,
+      "live_calls": 9,
+      "notional_usd": 0.6911,
+      "output_tokens": 15544,
+      "requests": 18
+    },
+    "ledger_runs": [
+      "golden-t5-20261129-090043",
+      "golden-t5-20261129-090751"
+    ],
+    "paraphrase_fallbacks": 0,
+    "problems": [],
+    "prompts": {
+      "golden_critic": "golden_critic.v1@daf0feb6",
+      "golden_critic_rules_t5": "golden_critic_rules_t5.v1@0f1dd9cf",
+      "golden_critic_system": "golden_critic_system.v1@7535e051",
+      "golden_templated_paraphraser": "golden_templated_paraphraser.v1@1fbb5299",
+      "golden_templated_paraphraser_system": "golden_templated_paraphraser_system.v1@de279b64"
+    },
+    "reject_reasons": {},
+    "rejected": 0,
+    "roles": {
+      "critic": {
+        "effort": "high",
+        "model": "claude-opus-5-5"
+      },
+      "paraphraser": {
+        "effort": "medium",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "run_id": "golden-t5-20261129-090751",
+    "users": 59,
+    "v1_templates": [
+      "t5-annual-fee-verdict.a",
+      "t5-annual-fee-verdict.b",
+      "t5-forex-verdict.a",
+      "t5-forex-verdict.b",
+      "t5-interest-verdict.a",
+      "t5-interest-verdict.b",
+      "t5-late-fee-amount.a",
+      "t5-late-fee-amount.b",
+      "t5-late-fee-verdict.a",
+      "t5-late-fee-verdict.b",
+      "t5-whatif-amount.a",
+      "t5-whatif-amount.b",
+      "t5-whatif-best.a",
+      "t5-whatif-best.b"
+    ]
+  },
+  "T6": {
+    "drafted": 46,
+    "failed_batches": 0,
+    "kept": 43,
+    "kept_by_template": {
+      "t6-future-event": 10,
+      "t6-nonexistent-card": 9,
+      "t6-out-of-domain": 10,
+      "t6-uncovered-card": 7,
+      "t6-unstated-fact": 7
+    },
+    "ledger": {
+      "by_role": {
+        "critic": 3,
+        "paraphraser": 1
+      },
+      "cache_creation_tokens": 84430,
+      "cache_read_tokens": 3748,
+      "errors": 0,
+      "input_tokens": 8,
+      "live_calls": 4,
+      "notional_usd": 0.8866,
+      "output_tokens": 10518,
+      "requests": 8
+    },
+    "ledger_runs": [
+      "golden-t6-20261122-092306",
+      "golden-t6-20261122-093302"
+    ],
+    "problems": [],
+    "prompts": {
+      "golden_critic": "golden_critic.v1@daf0feb6",
+      "golden_critic_rules_t6": "golden_critic_rules_t6.v1@38d969de",
+      "golden_critic_system": "golden_critic_system.v1@7535e051",
+      "golden_t6_paraphraser": "golden_t6_paraphraser.v1@81fca0d0",
+      "golden_t6_paraphraser_system": "golden_t6_paraphraser_system.v1@1a63b552"
+    },
+    "reject_reasons": {
+      "critic:AMBIGUOUS": 1,
+      "critic:UNREALISTIC": 2
+    },
+    "rejected": 3,
+    "roles": {
+      "critic": {
+        "effort": "high",
+        "model": "claude-opus-5-5"
+      },
+      "paraphraser": {
+        "effort": "medium",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "run_id": "golden-t6-20261122-093302"
+  }
+}

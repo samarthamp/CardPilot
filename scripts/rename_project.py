@@ -57,7 +57,11 @@ def iter_text_files(roots: Sequence[Path]) -> Iterator[Path]:
 
 
 def rewrite(text: str, old: str, old_display: str, new: str, display: str) -> str:
-    return text.replace(old.upper(), new.upper()).replace(old_display, display).replace(old, new)
+    text = text.replace(old.upper(), new.upper()).replace(old_display, display)
+    # uv.lock encodes conflicting extras/groups as `extra-<len(name)>-<name>-<extra>`, so the
+    # length prefix must change with the name, or `uv sync --locked` rejects the lock file.
+    text = re.sub(rf"\b(extra|group)-{len(old)}-{re.escape(old)}-", rf"\1-{len(new)}-{new}-", text)
+    return text.replace(old, new)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

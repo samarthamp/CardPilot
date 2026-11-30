@@ -43,6 +43,16 @@ def test_rename_rewrites_every_form_and_moves_the_package(tmp_path: Path) -> Non
     assert (tmp_path / ".venv" / "site.py").read_text() == rename.DEFAULT_OLD  # skipped folder
 
 
+def test_uv_lock_conflict_markers_get_the_new_length() -> None:
+    rename = _load()
+    old = rename.DEFAULT_OLD
+    line = f"marker = \"extra == 'extra-{len(old)}-{old}-cpu'\", group-{len(old)}-{old}-dev"
+
+    out = rename.rewrite(line, old, rename.DEFAULT_OLD_DISPLAY, "acmecorp", "AcmeCorp")
+
+    assert out == "marker = \"extra == 'extra-8-acmecorp-cpu'\", group-8-acmecorp-dev"
+
+
 def test_dry_run_changes_nothing(tmp_path: Path) -> None:
     rename = _load()
     _make_tree(tmp_path, rename.DEFAULT_OLD, rename.DEFAULT_OLD_DISPLAY)

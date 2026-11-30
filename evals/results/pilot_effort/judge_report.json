@@ -1,0 +1,109 @@
+{
+  "exp": "pilot_effort",
+  "generated_at": "2026-11-29T10:10:01+00:00",
+  "policy": "first",
+  "label_to_accuracy": "c = correct; p, i = not correct; partial credit c=1, p=0.5, i=0",
+  "n_judgments": 18,
+  "n_stale_judgments": 0,
+  "replicates": [
+    0
+  ],
+  "prompt_ids": [
+    "judge_system.v1+judge_batch.v1"
+  ],
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "cli_versions": [
+    "2.1.326"
+  ],
+  "arms": {
+    "A5": {
+      "judge_scored": {
+        "n_pending": 2,
+        "by_type": {
+          "T1": {
+            "n": 2,
+            "c": 2,
+            "p": 0,
+            "i": 0,
+            "accuracy": 1.0,
+            "partial_credit": 1.0
+          }
+        },
+        "overall": {
+          "n": 2,
+          "c": 2,
+          "p": 0,
+          "i": 0,
+          "accuracy": 1.0,
+          "partial_credit": 1.0
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 7,
+        "n_core_correct": 7,
+        "explanations": {
+          "n": 7,
+          "c": 5,
+          "p": 1,
+          "i": 1,
+          "accuracy": 0.714286,
+          "partial_credit": 0.785714
+        },
+        "core_accuracy": 1.0,
+        "strict_accuracy": 0.714286
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    },
+    "A5-high": {
+      "judge_scored": {
+        "n_pending": 2,
+        "by_type": {
+          "T1": {
+            "n": 2,
+            "c": 2,
+            "p": 0,
+            "i": 0,
+            "accuracy": 1.0,
+            "partial_credit": 1.0
+          }
+        },
+        "overall": {
+          "n": 2,
+          "c": 2,
+          "p": 0,
+          "i": 0,
+          "accuracy": 1.0,
+          "partial_credit": 1.0
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 7,
+        "n_core_correct": 7,
+        "explanations": {
+          "n": 7,
+          "c": 5,
+          "p": 1,
+          "i": 1,
+          "accuracy": 0.714286,
+          "partial_credit": 0.785714
+        },
+        "core_accuracy": 1.0,
+        "strict_accuracy": 0.714286
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    }
+  },
+  "test_retest": []
+}

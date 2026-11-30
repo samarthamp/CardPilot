@@ -1,0 +1,363 @@
+{
+  "exp": "e1",
+  "generated_at": "2026-11-29T17:10:42+00:00",
+  "policy": "first",
+  "label_to_accuracy": "c = correct; p, i = not correct; partial credit c=1, p=0.5, i=0",
+  "n_judgments": 310,
+  "n_stale_judgments": 0,
+  "replicates": [
+    0
+  ],
+  "prompt_ids": [
+    "judge_system.v1+judge_batch.v1"
+  ],
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "cli_versions": [
+    "2.1.326"
+  ],
+  "arms": {
+    "A1": {
+      "judge_scored": {
+        "n_pending": 15,
+        "by_type": {
+          "T1": {
+            "n": 12,
+            "c": 10,
+            "p": 1,
+            "i": 1,
+            "accuracy": 0.833333,
+            "partial_credit": 0.875
+          },
+          "T4": {
+            "n": 3,
+            "c": 1,
+            "p": 1,
+            "i": 1,
+            "accuracy": 0.333333,
+            "partial_credit": 0.5
+          }
+        },
+        "overall": {
+          "n": 15,
+          "c": 11,
+          "p": 2,
+          "i": 2,
+          "accuracy": 0.733333,
+          "partial_credit": 0.8
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 59,
+        "n_core_correct": 0,
+        "explanations": {
+          "n": 0,
+          "c": 0,
+          "p": 0,
+          "i": 0,
+          "accuracy": null,
+          "partial_credit": null
+        },
+        "core_accuracy": 0.0,
+        "strict_accuracy": 0.0
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    },
+    "A2": {
+      "judge_scored": {
+        "n_pending": 13,
+        "by_type": {
+          "T1": {
+            "n": 10,
+            "c": 10,
+            "p": 0,
+            "i": 0,
+            "accuracy": 1.0,
+            "partial_credit": 1.0
+          },
+          "T4": {
+            "n": 3,
+            "c": 2,
+            "p": 1,
+            "i": 0,
+            "accuracy": 0.666667,
+            "partial_credit": 0.833333
+          }
+        },
+        "overall": {
+          "n": 13,
+          "c": 12,
+          "p": 1,
+          "i": 0,
+          "accuracy": 0.923077,
+          "partial_credit": 0.961538
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 59,
+        "n_core_correct": 0,
+        "explanations": {
+          "n": 0,
+          "c": 0,
+          "p": 0,
+          "i": 0,
+          "accuracy": null,
+          "partial_credit": null
+        },
+        "core_accuracy": 0.0,
+        "strict_accuracy": 0.0
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    },
+    "A3": {
+      "judge_scored": {
+        "n_pending": 0,
+        "by_type": {},
+        "overall": {
+          "n": 0,
+          "c": 0,
+          "p": 0,
+          "i": 0,
+          "accuracy": null,
+          "partial_credit": null
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 59,
+        "n_core_correct": 41,
+        "explanations": {
+          "n": 41,
+          "c": 26,
+          "p": 14,
+          "i": 1,
+          "accuracy": 0.634146,
+          "partial_credit": 0.804878
+        },
+        "core_accuracy": 0.694915,
+        "strict_accuracy": 0.440678
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    },
+    "A4": {
+      "judge_scored": {
+        "n_pending": 15,
+        "by_type": {
+          "T1": {
+            "n": 12,
+            "c": 12,
+            "p": 0,
+            "i": 0,
+            "accuracy": 1.0,
+            "partial_credit": 1.0
+          },
+          "T4": {
+            "n": 3,
+            "c": 3,
+            "p": 0,
+            "i": 0,
+            "accuracy": 1.0,
+            "partial_credit": 1.0
+          }
+        },
+        "overall": {
+          "n": 15,
+          "c": 15,
+          "p": 0,
+          "i": 0,
+          "accuracy": 1.0,
+          "partial_credit": 1.0
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 59,
+        "n_core_correct": 44,
+        "explanations": {
+          "n": 44,
+          "c": 33,
+          "p": 11,
+          "i": 0,
+          "accuracy": 0.75,
+          "partial_credit": 0.875
+        },
+        "core_accuracy": 0.745763,
+        "strict_accuracy": 0.559322
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    },
+    "A5": {
+      "judge_scored": {
+        "n_pending": 15,
+        "by_type": {
+          "T1": {
+            "n": 12,
+            "c": 11,
+            "p": 0,
+            "i": 1,
+            "accuracy": 0.916667,
+            "partial_credit": 0.916667
+          },
+          "T4": {
+            "n": 3,
+            "c": 3,
+            "p": 0,
+            "i": 0,
+            "accuracy": 1.0,
+            "partial_credit": 1.0
+          }
+        },
+        "overall": {
+          "n": 15,
+          "c": 14,
+          "p": 0,
+          "i": 1,
+          "accuracy": 0.933333,
+          "partial_credit": 0.933333
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 59,
+        "n_core_correct": 41,
+        "explanations": {
+          "n": 41,
+          "c": 31,
+          "p": 8,
+          "i": 2,
+          "accuracy": 0.756098,
+          "partial_credit": 0.853659
+        },
+        "core_accuracy": 0.694915,
+        "strict_accuracy": 0.525424
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    },
+    "A8": {
+      "judge_scored": {
+        "n_pending": 15,
+        "by_type": {
+          "T1": {
+            "n": 12,
+            "c": 10,
+            "p": 1,
+            "i": 1,
+            "accuracy": 0.833333,
+            "partial_credit": 0.875
+          },
+          "T4": {
+            "n": 3,
+            "c": 3,
+            "p": 0,
+            "i": 0,
+            "accuracy": 1.0,
+            "partial_credit": 1.0
+          }
+        },
+        "overall": {
+          "n": 15,
+          "c": 13,
+          "p": 1,
+          "i": 1,
+          "accuracy": 0.866667,
+          "partial_credit": 0.9
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 59,
+        "n_core_correct": 43,
+        "explanations": {
+          "n": 43,
+          "c": 33,
+          "p": 10,
+          "i": 0,
+          "accuracy": 0.767442,
+          "partial_credit": 0.883721
+        },
+        "core_accuracy": 0.728814,
+        "strict_accuracy": 0.559322
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    },
+    "A9": {
+      "judge_scored": {
+        "n_pending": 15,
+        "by_type": {
+          "T1": {
+            "n": 12,
+            "c": 11,
+            "p": 0,
+            "i": 1,
+            "accuracy": 0.916667,
+            "partial_credit": 0.916667
+          },
+          "T4": {
+            "n": 3,
+            "c": 3,
+            "p": 0,
+            "i": 0,
+            "accuracy": 1.0,
+            "partial_credit": 1.0
+          }
+        },
+        "overall": {
+          "n": 15,
+          "c": 14,
+          "p": 0,
+          "i": 1,
+          "accuracy": 0.933333,
+          "partial_credit": 0.933333
+        },
+        "n_unjudged": 0
+      },
+      "t5_explanation": {
+        "n_decided": 59,
+        "n_core_correct": 53,
+        "explanations": {
+          "n": 53,
+          "c": 43,
+          "p": 9,
+          "i": 1,
+          "accuracy": 0.811321,
+          "partial_credit": 0.896226
+        },
+        "core_accuracy": 0.898305,
+        "strict_accuracy": 0.728814
+      },
+      "vs_deterministic": {
+        "n": 0,
+        "agree": 0,
+        "percent_agreement": null
+      }
+    }
+  },
+  "test_retest": []
+}

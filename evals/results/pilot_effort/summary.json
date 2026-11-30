@@ -1,0 +1,455 @@
+{
+  "exp": "pilot_effort",
+  "generated_at": "2026-11-29T10:10:18+00:00",
+  "golden": {
+    "path": "evals/golden/v1/dev.jsonl",
+    "sha256": "aa2eac545db4b58cfb571ad7638f02d0e7c80e5032b533fadfa09f569f34c0aa",
+    "frozen_sha256": "aa2eac545db4b58cfb571ad7638f02d0e7c80e5032b533fadfa09f569f34c0aa",
+    "n_items_selected": 30,
+    "n_by_type": {
+      "T1": 4,
+      "T2": 8,
+      "T3": 8,
+      "T4": 0,
+      "T5": 7,
+      "T6": 3
+    }
+  },
+  "confidence": 0.95,
+  "scoring": {
+    "aliases": "catalog",
+    "n_aliases": 778,
+    "aliases_sha256": "4b02f888a01b7386a71e310b35e675c95b0a4b5b5616d022333c19495af9fc4b"
+  },
+  "accuracy_denominator": "decided items (pending and missing excluded; errors = wrong)",
+  "arms": {
+    "A5": {
+      "arm": "A5",
+      "n_items": 30,
+      "n_records": 30,
+      "n_missing": 0,
+      "n_errors": 0,
+      "n_pending": 0,
+      "n_scored": 30,
+      "n_correct": 30,
+      "accuracy": {
+        "successes": 30,
+        "n": 30,
+        "estimate": 1.0,
+        "low": 0.886487,
+        "high": 1.0
+      },
+      "accuracy_cluster_robust": {
+        "template": {
+          "estimate": 1.0,
+          "se": 0.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 30,
+          "n_clusters": 26,
+          "naive_se": 0.0,
+          "design_effect": null
+        },
+        "source": {
+          "estimate": 1.0,
+          "se": 0.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 30,
+          "n_clusters": 29,
+          "naive_se": 0.0,
+          "design_effect": null
+        }
+      },
+      "by_type": {
+        "T1": {
+          "n_items": 4,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 4,
+          "n_correct": 4,
+          "accuracy": {
+            "successes": 4,
+            "n": 4,
+            "estimate": 1.0,
+            "low": 0.510109,
+            "high": 1.0
+          }
+        },
+        "T2": {
+          "n_items": 8,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 8,
+          "n_correct": 8,
+          "accuracy": {
+            "successes": 8,
+            "n": 8,
+            "estimate": 1.0,
+            "low": 0.675592,
+            "high": 1.0
+          }
+        },
+        "T3": {
+          "n_items": 8,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 8,
+          "n_correct": 8,
+          "accuracy": {
+            "successes": 8,
+            "n": 8,
+            "estimate": 1.0,
+            "low": 0.675592,
+            "high": 1.0
+          }
+        },
+        "T5": {
+          "n_items": 7,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 7,
+          "n_correct": 7,
+          "accuracy": {
+            "successes": 7,
+            "n": 7,
+            "estimate": 1.0,
+            "low": 0.64567,
+            "high": 1.0
+          }
+        },
+        "T6": {
+          "n_items": 3,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 3,
+          "n_correct": 3,
+          "accuracy": {
+            "successes": 3,
+            "n": 3,
+            "estimate": 1.0,
+            "low": 0.438503,
+            "high": 1.0
+          }
+        }
+      },
+      "abstention": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_abstained": 3,
+        "n_unanswerable": 3
+      },
+      "routing": {
+        "n": 30,
+        "exact_set_accuracy": 0.6,
+        "per_store": {
+          "vector": {
+            "tp": 6,
+            "fp": 9,
+            "fn": 0,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.571429
+          },
+          "graph": {
+            "tp": 15,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.833333,
+            "recall": 1.0,
+            "f1": 0.909091
+          },
+          "sql": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "retrieval_means": {
+        "hit@1": 0.148148,
+        "hit@10": 0.666667,
+        "hit@5": 0.333333,
+        "mrr": 0.28526,
+        "ndcg@1": 0.148148,
+        "ndcg@10": 0.317684,
+        "ndcg@5": 0.199525,
+        "precision@1": 0.148148,
+        "precision@10": 0.122222,
+        "precision@5": 0.074074,
+        "recall@1": 0.088889,
+        "recall@10": 0.511728,
+        "recall@5": 0.249383
+      },
+      "citation_precision_mean": 0.302418,
+      "system": {
+        "n": 30,
+        "n_errors": 0,
+        "n_correct": 30,
+        "n_pending": 0,
+        "mean_llm_calls": 3.033333,
+        "mean_tokens_in": 6.066667,
+        "mean_tokens_out": 1373.4,
+        "mean_cache_read": 13531.5,
+        "mean_cache_write": 6429.0,
+        "mean_notional_usd": 0.081631,
+        "total_notional_usd": 2.448917,
+        "cost_per_correct_usd": 0.081631,
+        "latency_total_p50": 13104.00298,
+        "latency_total_p95": 28174.69363,
+        "latency_retrieval_p50": 158.780746,
+        "latency_retrieval_p95": 1138.56903,
+        "latency_llm_p50": 13088.996531,
+        "latency_llm_p95": 26221.394977
+      },
+      "pending_qids": [],
+      "error_qids": [],
+      "n_records_outside_selection": 0
+    },
+    "A5-high": {
+      "arm": "A5-high",
+      "n_items": 30,
+      "n_records": 30,
+      "n_missing": 0,
+      "n_errors": 0,
+      "n_pending": 0,
+      "n_scored": 30,
+      "n_correct": 30,
+      "accuracy": {
+        "successes": 30,
+        "n": 30,
+        "estimate": 1.0,
+        "low": 0.886487,
+        "high": 1.0
+      },
+      "accuracy_cluster_robust": {
+        "template": {
+          "estimate": 1.0,
+          "se": 0.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 30,
+          "n_clusters": 26,
+          "naive_se": 0.0,
+          "design_effect": null
+        },
+        "source": {
+          "estimate": 1.0,
+          "se": 0.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 30,
+          "n_clusters": 29,
+          "naive_se": 0.0,
+          "design_effect": null
+        }
+      },
+      "by_type": {
+        "T1": {
+          "n_items": 4,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 4,
+          "n_correct": 4,
+          "accuracy": {
+            "successes": 4,
+            "n": 4,
+            "estimate": 1.0,
+            "low": 0.510109,
+            "high": 1.0
+          }
+        },
+        "T2": {
+          "n_items": 8,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 8,
+          "n_correct": 8,
+          "accuracy": {
+            "successes": 8,
+            "n": 8,
+            "estimate": 1.0,
+            "low": 0.675592,
+            "high": 1.0
+          }
+        },
+        "T3": {
+          "n_items": 8,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 8,
+          "n_correct": 8,
+          "accuracy": {
+            "successes": 8,
+            "n": 8,
+            "estimate": 1.0,
+            "low": 0.675592,
+            "high": 1.0
+          }
+        },
+        "T5": {
+          "n_items": 7,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 7,
+          "n_correct": 7,
+          "accuracy": {
+            "successes": 7,
+            "n": 7,
+            "estimate": 1.0,
+            "low": 0.64567,
+            "high": 1.0
+          }
+        },
+        "T6": {
+          "n_items": 3,
+          "n_missing": 0,
+          "n_pending": 0,
+          "n_errors": 0,
+          "n_scored": 3,
+          "n_correct": 3,
+          "accuracy": {
+            "successes": 3,
+            "n": 3,
+            "estimate": 1.0,
+            "low": 0.438503,
+            "high": 1.0
+          }
+        }
+      },
+      "abstention": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_abstained": 3,
+        "n_unanswerable": 3
+      },
+      "routing": {
+        "n": 30,
+        "exact_set_accuracy": 0.666667,
+        "per_store": {
+          "vector": {
+            "tp": 6,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667
+          },
+          "graph": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.789474,
+            "recall": 1.0,
+            "f1": 0.882353
+          },
+          "sql": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "retrieval_means": {
+        "hit@1": 0.148148,
+        "hit@10": 0.666667,
+        "hit@5": 0.444444,
+        "mrr": 0.31877,
+        "ndcg@1": 0.148148,
+        "ndcg@10": 0.347255,
+        "ndcg@5": 0.262178,
+        "precision@1": 0.148148,
+        "precision@10": 0.125926,
+        "precision@5": 0.111111,
+        "recall@1": 0.088889,
+        "recall@10": 0.524074,
+        "recall@5": 0.348148
+      },
+      "citation_precision_mean": 0.301477,
+      "system": {
+        "n": 30,
+        "n_errors": 0,
+        "n_correct": 30,
+        "n_pending": 0,
+        "mean_llm_calls": 3.1,
+        "mean_tokens_in": 6.2,
+        "mean_tokens_out": 1559.366667,
+        "mean_cache_read": 14783.533333,
+        "mean_cache_write": 5501.2,
+        "mean_notional_usd": 0.078178,
+        "total_notional_usd": 2.345353,
+        "cost_per_correct_usd": 0.078178,
+        "latency_total_p50": 14683.195029,
+        "latency_total_p95": 32958.850085,
+        "latency_retrieval_p50": 25.781169,
+        "latency_retrieval_p95": 989.516302,
+        "latency_llm_p50": 14666.652207,
+        "latency_llm_p95": 30784.175082
+      },
+      "pending_qids": [],
+      "error_qids": [],
+      "n_records_outside_selection": 0
+    }
+  },
+  "comparisons": [
+    {
+      "a": "A5",
+      "b": "A5-high",
+      "n_paired": 30,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "accuracy_diff": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "notional_usd_diff": {
+        "estimate": 0.003452,
+        "low": -0.006092,
+        "high": 0.011398
+      },
+      "latency_total_ms_diff": {
+        "estimate": -1336.58985,
+        "low": -3460.208997,
+        "high": 142.099542
+      }
+    }
+  ],
+  "runs": {
+    "n_runs": 1,
+    "golden_sha256s": [
+      "aa2eac545db4b58cfb571ad7638f02d0e7c80e5032b533fadfa09f569f34c0aa"
+    ],
+    "package_sha256s": [
+      "64d5a592ed901462970ccfe76f72c23dc7b663747b1994710d7787493096535c"
+    ],
+    "cli_versions": [
+      "2.1.326"
+    ],
+    "first_started_at": "2026-11-29T10:00:51+00:00",
+    "last_started_at": "2026-11-29T10:00:51+00:00"
+  }
+}

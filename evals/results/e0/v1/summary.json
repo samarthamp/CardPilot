@@ -1,0 +1,5914 @@
+{
+  "exp": "E0",
+  "meta": {
+    "tag": "v1",
+    "pilot": false,
+    "frozen": true,
+    "golden_files": [
+      "evals/golden/v1/questions.jsonl"
+    ],
+    "golden_sha256": "7bbe72cda3e7ec1e1987b05b0e5d9ae71d8d756b3ad530d7b1457e8d770ecbed",
+    "expected_sha256": "7bbe72cda3e7ec1e1987b05b0e5d9ae71d8d756b3ad530d7b1457e8d770ecbed",
+    "fingerprints": {
+      "structural": {
+        "chunks_sha256": "1d3fc7b848871ec0e6d8bd8d28d2ab29e6802614b1319c4a959489f8fe86bd1b",
+        "points": 1308
+      },
+      "fixed": {
+        "chunks_sha256": "5c11a3430f14daa97d8f4a862cfc1be871727e25fa34ce36b259ef2cc4e21101",
+        "points": 1273
+      }
+    },
+    "models": {
+      "structural/any/bm25": {
+        "sparse": "Qdrant/bm25@22b8d2af71a76161e18dd432d2cee0eefa66e412"
+      },
+      "structural/bge-base/dense": {
+        "dense": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+        "query_prompt": "Represent this sentence for searching relevant passages: ",
+        "max_seq_length": 512
+      },
+      "structural/qwen3-0.6b/dense": {
+        "dense": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "max_seq_length": 512
+      },
+      "structural/bge-base/hybrid": {
+        "sparse": "Qdrant/bm25@22b8d2af71a76161e18dd432d2cee0eefa66e412",
+        "dense": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+        "query_prompt": "Represent this sentence for searching relevant passages: ",
+        "max_seq_length": 512
+      },
+      "structural/qwen3-0.6b/hybrid": {
+        "sparse": "Qdrant/bm25@22b8d2af71a76161e18dd432d2cee0eefa66e412",
+        "dense": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "max_seq_length": 512
+      },
+      "fixed/any/bm25": {
+        "sparse": "Qdrant/bm25@22b8d2af71a76161e18dd432d2cee0eefa66e412"
+      },
+      "fixed/bge-base/dense": {
+        "dense": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+        "query_prompt": "Represent this sentence for searching relevant passages: ",
+        "max_seq_length": 512
+      },
+      "fixed/qwen3-0.6b/dense": {
+        "dense": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "max_seq_length": 512
+      },
+      "fixed/bge-base/hybrid": {
+        "sparse": "Qdrant/bm25@22b8d2af71a76161e18dd432d2cee0eefa66e412",
+        "dense": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+        "query_prompt": "Represent this sentence for searching relevant passages: ",
+        "max_seq_length": 512
+      },
+      "fixed/qwen3-0.6b/hybrid": {
+        "sparse": "Qdrant/bm25@22b8d2af71a76161e18dd432d2cee0eefa66e412",
+        "dense": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "max_seq_length": 512
+      }
+    },
+    "reranker": {
+      "reranker": "BAAI/bge-reranker-v2-m3@953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "max_length": 512
+    },
+    "retrieval": {
+      "searches_run": 0,
+      "searches_cached": 850,
+      "reranks_run": 0,
+      "reranks_cached": 850
+    },
+    "peak_memory": {
+      "rss_mib": 370.3,
+      "vram_mib": null
+    },
+    "wall_s": 0.8,
+    "code_sha256": "b054dfe6b20fb5b3c23e5d8f2ff719ae0c3c033f74603dc847d1e5b263ce8ff3",
+    "created": "2026-11-29T12:04:50+00:00"
+  },
+  "design": {
+    "configs": [
+      {
+        "label": "structural/any/bm25",
+        "strategy": "structural",
+        "embedder": "any",
+        "mode": "bm25",
+        "rerank": false
+      },
+      {
+        "label": "structural/any/bm25+rerank",
+        "strategy": "structural",
+        "embedder": "any",
+        "mode": "bm25",
+        "rerank": true
+      },
+      {
+        "label": "structural/bge-base/dense",
+        "strategy": "structural",
+        "embedder": "bge-base",
+        "mode": "dense",
+        "rerank": false
+      },
+      {
+        "label": "structural/bge-base/dense+rerank",
+        "strategy": "structural",
+        "embedder": "bge-base",
+        "mode": "dense",
+        "rerank": true
+      },
+      {
+        "label": "structural/qwen3-0.6b/dense",
+        "strategy": "structural",
+        "embedder": "qwen3-0.6b",
+        "mode": "dense",
+        "rerank": false
+      },
+      {
+        "label": "structural/qwen3-0.6b/dense+rerank",
+        "strategy": "structural",
+        "embedder": "qwen3-0.6b",
+        "mode": "dense",
+        "rerank": true
+      },
+      {
+        "label": "structural/bge-base/hybrid",
+        "strategy": "structural",
+        "embedder": "bge-base",
+        "mode": "hybrid",
+        "rerank": false
+      },
+      {
+        "label": "structural/bge-base/hybrid+rerank",
+        "strategy": "structural",
+        "embedder": "bge-base",
+        "mode": "hybrid",
+        "rerank": true
+      },
+      {
+        "label": "structural/qwen3-0.6b/hybrid",
+        "strategy": "structural",
+        "embedder": "qwen3-0.6b",
+        "mode": "hybrid",
+        "rerank": false
+      },
+      {
+        "label": "structural/qwen3-0.6b/hybrid+rerank",
+        "strategy": "structural",
+        "embedder": "qwen3-0.6b",
+        "mode": "hybrid",
+        "rerank": true
+      },
+      {
+        "label": "fixed/any/bm25",
+        "strategy": "fixed",
+        "embedder": "any",
+        "mode": "bm25",
+        "rerank": false
+      },
+      {
+        "label": "fixed/any/bm25+rerank",
+        "strategy": "fixed",
+        "embedder": "any",
+        "mode": "bm25",
+        "rerank": true
+      },
+      {
+        "label": "fixed/bge-base/dense",
+        "strategy": "fixed",
+        "embedder": "bge-base",
+        "mode": "dense",
+        "rerank": false
+      },
+      {
+        "label": "fixed/bge-base/dense+rerank",
+        "strategy": "fixed",
+        "embedder": "bge-base",
+        "mode": "dense",
+        "rerank": true
+      },
+      {
+        "label": "fixed/qwen3-0.6b/dense",
+        "strategy": "fixed",
+        "embedder": "qwen3-0.6b",
+        "mode": "dense",
+        "rerank": false
+      },
+      {
+        "label": "fixed/qwen3-0.6b/dense+rerank",
+        "strategy": "fixed",
+        "embedder": "qwen3-0.6b",
+        "mode": "dense",
+        "rerank": true
+      },
+      {
+        "label": "fixed/bge-base/hybrid",
+        "strategy": "fixed",
+        "embedder": "bge-base",
+        "mode": "hybrid",
+        "rerank": false
+      },
+      {
+        "label": "fixed/bge-base/hybrid+rerank",
+        "strategy": "fixed",
+        "embedder": "bge-base",
+        "mode": "hybrid",
+        "rerank": true
+      },
+      {
+        "label": "fixed/qwen3-0.6b/hybrid",
+        "strategy": "fixed",
+        "embedder": "qwen3-0.6b",
+        "mode": "hybrid",
+        "rerank": false
+      },
+      {
+        "label": "fixed/qwen3-0.6b/hybrid+rerank",
+        "strategy": "fixed",
+        "embedder": "qwen3-0.6b",
+        "mode": "hybrid",
+        "rerank": true
+      }
+    ],
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "candidate_pool": 30,
+    "mcnemar_metric": "hit@5",
+    "bootstrap": {
+      "n_resamples": 10000,
+      "seed": 0
+    },
+    "cluster_by": "source document (GoldenItem.cluster_key('source'))",
+    "bm25_note": "BM25 does not depend on the embedder: computed once per chunker",
+    "holm_family": "every planned comparison within a slice"
+  },
+  "relevance": {
+    "rule": "a chunk is relevant iff its squashed text (lower case, letters and digits only) contains the item's support quote; if no chunk of that chunker does, a chunk of the item's sources holding a contiguous piece ≥ 60% of the quote (and ≥ 20 characters) is relevant (spanning rule). Relevance mode in-force (default): for T1 and other current-rule items the chunk's document must be one of the item's own sources or be in force on the item's as-of date (meta.as_of_date, else 2026-11-21), because a copy of the answer in a superseded regulation is not a correct source for a question about today's rules, while a copy in another current document is; T4 items, whose quotes are version-specific, accept a copy in any document",
+    "span_min_fraction": 0.6,
+    "span_min_chars": 20,
+    "mode": "in-force",
+    "default_as_of": "2026-11-21",
+    "excluded_copies": {
+      "T1": 63,
+      "T4": 0
+    },
+    "items_with_excluded_copies": {
+      "T1": 25,
+      "T4": 0
+    },
+    "excluded_no_quote": {
+      "T1": 0,
+      "T4": 0
+    },
+    "excluded_no_quote_qids": [],
+    "outside_sources": 19,
+    "T1": {
+      "usable": 58,
+      "quotes": 58,
+      "span_rule": {
+        "structural": 0,
+        "fixed": 0
+      },
+      "unreachable": {
+        "structural": 0,
+        "fixed": 0
+      }
+    },
+    "T4": {
+      "usable": 27,
+      "quotes": 47,
+      "span_rule": {
+        "structural": 0,
+        "fixed": 0
+      },
+      "unreachable": {
+        "structural": 0,
+        "fixed": 0
+      }
+    }
+  },
+  "slices": {
+    "T1": {
+      "n": 58,
+      "n_clusters": 21,
+      "configs": {
+        "structural/any/bm25": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.1896551724137931,
+            "low": 0.10934251661120267,
+            "high": 0.30852373870499217
+          },
+          "recall@1": 0.1896551724137931,
+          "precision@1": 0.1896551724137931,
+          "hit@3": {
+            "estimate": 0.3103448275862069,
+            "low": 0.20622095622819092,
+            "high": 0.4380306442428171
+          },
+          "recall@3": 0.3103448275862069,
+          "precision@3": 0.11494252873563217,
+          "hit@5": {
+            "estimate": 0.46551724137931033,
+            "low": 0.3433202232528626,
+            "high": 0.5919982495600479
+          },
+          "recall@5": 0.46551724137931033,
+          "precision@5": 0.1,
+          "hit@10": {
+            "estimate": 0.5,
+            "low": 0.37538273014224427,
+            "high": 0.6246172698577558
+          },
+          "recall@10": 0.5,
+          "precision@10": 0.055172413793103454,
+          "mrr": {
+            "estimate": 0.2826149425287357,
+            "low": 0.1899317528735633,
+            "high": 0.38304956896551723
+          },
+          "ndcg@10": {
+            "estimate": 0.33517256635040626,
+            "low": 0.23887874713988216,
+            "high": 0.43597022087849463
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.33517256635040626,
+            "low": 0.20101653978260012,
+            "high": 0.4693285929182124,
+            "se": 0.0643136996209826,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.46551724137931033,
+            "low": 0.2927242230866252,
+            "high": 0.6383102596719954,
+            "se": 0.08283607199309759,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 0.1269229978788644,
+              "p95": 0.20427501294761896
+            },
+            "search": {
+              "p50": 50.14977901009843,
+              "p95": 434.6326869854238
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 50.23377400357276,
+              "p95": 434.75960998330265
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/any/bm25+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.4482758620689655,
+            "low": 0.32749854047781224,
+            "high": 0.5754791687415536
+          },
+          "recall@1": 0.4482758620689655,
+          "precision@1": 0.4482758620689655,
+          "hit@3": {
+            "estimate": 0.6379310344827587,
+            "low": 0.509275237048117,
+            "high": 0.7494508717002409
+          },
+          "recall@3": 0.6379310344827587,
+          "precision@3": 0.23563218390804597,
+          "hit@5": {
+            "estimate": 0.6551724137931034,
+            "low": 0.5266777656614042,
+            "high": 0.7643891066804983
+          },
+          "recall@5": 0.6551724137931034,
+          "precision@5": 0.1482758620689655,
+          "hit@10": {
+            "estimate": 0.6551724137931034,
+            "low": 0.5266777656614042,
+            "high": 0.7643891066804983
+          },
+          "recall@10": 0.6551724137931034,
+          "precision@10": 0.07413793103448275,
+          "mrr": {
+            "estimate": 0.5387931034482759,
+            "low": 0.4238505747126437,
+            "high": 0.6523347701149421
+          },
+          "ndcg@10": {
+            "estimate": 0.5685881825283631,
+            "low": 0.4542618074667862,
+            "high": 0.681722652181844
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.5685881825283631,
+            "low": 0.45389799351012905,
+            "high": 0.6832783715465971,
+            "se": 0.05498187859838194,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.6551724137931034,
+            "low": 0.5351781786290166,
+            "high": 0.7751666489571902,
+            "se": 0.05752461066437522,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 0.1269229978788644,
+              "p95": 0.20427501294761896
+            },
+            "search": {
+              "p50": 50.14977901009843,
+              "p95": 434.6326869854238
+            },
+            "rerank": {
+              "p50": 596.2161670031492,
+              "p95": 756.5744610037655
+            },
+            "total": {
+              "p50": 644.553845981136,
+              "p95": 1055.2421970351133
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/bge-base/dense": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.3793103448275862,
+            "low": 0.2656427267728758,
+            "high": 0.5079719280723111
+          },
+          "recall@1": 0.3793103448275862,
+          "precision@1": 0.3793103448275862,
+          "hit@3": {
+            "estimate": 0.5172413793103449,
+            "low": 0.3916226178340948,
+            "high": 0.6407181457594501
+          },
+          "recall@3": 0.5172413793103449,
+          "precision@3": 0.1839080459770115,
+          "hit@5": {
+            "estimate": 0.6379310344827587,
+            "low": 0.509275237048117,
+            "high": 0.7494508717002409
+          },
+          "recall@5": 0.6379310344827587,
+          "precision@5": 0.13448275862068967,
+          "hit@10": {
+            "estimate": 0.7413793103448276,
+            "low": 0.6162261423525959,
+            "high": 0.8365445479570304
+          },
+          "recall@10": 0.7413793103448276,
+          "precision@10": 0.08275862068965517,
+          "mrr": {
+            "estimate": 0.49178297755883965,
+            "low": 0.3829980842911878,
+            "high": 0.5991680350301037
+          },
+          "ndcg@10": {
+            "estimate": 0.5514072889639592,
+            "low": 0.44748595949684333,
+            "high": 0.653280836927555
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.5514072889639592,
+            "low": 0.3858757588397481,
+            "high": 0.7169388190881703,
+            "se": 0.07935495242794323,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.6379310344827587,
+            "low": 0.40135665897179584,
+            "high": 0.8745054099937215,
+            "se": 0.11341252207513419,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 13.214670005254447,
+              "p95": 25.629614014178514
+            },
+            "search": {
+              "p50": 5.7150700013153255,
+              "p95": 11.086536018410698
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 18.956056010210887,
+              "p95": 37.32266201404855
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/bge-base/dense+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.5,
+            "low": 0.37538273014224427,
+            "high": 0.6246172698577558
+          },
+          "recall@1": 0.5,
+          "precision@1": 0.5,
+          "hit@3": {
+            "estimate": 0.8103448275862069,
+            "low": 0.6914762612950077,
+            "high": 0.8906574833887974
+          },
+          "recall@3": 0.8103448275862069,
+          "precision@3": 0.30459770114942525,
+          "hit@5": {
+            "estimate": 0.8448275862068966,
+            "low": 0.730660191401075,
+            "high": 0.9161550804698196
+          },
+          "recall@5": 0.8448275862068966,
+          "precision@5": 0.1931034482758621,
+          "hit@10": {
+            "estimate": 0.8793103448275862,
+            "low": 0.7712064595403911,
+            "high": 0.9402903395175928
+          },
+          "recall@10": 0.8793103448275862,
+          "precision@10": 0.10172413793103449,
+          "mrr": {
+            "estimate": 0.6531609195402299,
+            "low": 0.5548778735632184,
+            "high": 0.75
+          },
+          "ndcg@10": {
+            "estimate": 0.7097394512959102,
+            "low": 0.6187080183669493,
+            "high": 0.7963591485340674
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.7097394512959102,
+            "low": 0.5990700810467193,
+            "high": 0.8204088215451011,
+            "se": 0.053054319045834,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8448275862068966,
+            "low": 0.7024333671190272,
+            "high": 0.987221805294766,
+            "se": 0.06826304615956232,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 13.214670005254447,
+              "p95": 25.629614014178514
+            },
+            "search": {
+              "p50": 5.7150700013153255,
+              "p95": 11.086536018410698
+            },
+            "rerank": {
+              "p50": 570.6984780263156,
+              "p95": 605.6934719963465
+            },
+            "total": {
+              "p50": 592.377185006626,
+              "p95": 627.4223850341514
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/qwen3-0.6b/dense": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.41379310344827586,
+            "low": 0.2962802637408331,
+            "high": 0.5420159182914432
+          },
+          "recall@1": 0.41379310344827586,
+          "precision@1": 0.41379310344827586,
+          "hit@3": {
+            "estimate": 0.6206896551724138,
+            "low": 0.49202807192768905,
+            "high": 0.7343572732271242
+          },
+          "recall@3": 0.6206896551724138,
+          "precision@3": 0.20689655172413793,
+          "hit@5": {
+            "estimate": 0.6551724137931034,
+            "low": 0.5266777656614042,
+            "high": 0.7643891066804983
+          },
+          "recall@5": 0.6551724137931034,
+          "precision@5": 0.13448275862068967,
+          "hit@10": {
+            "estimate": 0.8793103448275862,
+            "low": 0.7712064595403911,
+            "high": 0.9402903395175928
+          },
+          "recall@10": 0.8793103448275862,
+          "precision@10": 0.09482758620689655,
+          "mrr": {
+            "estimate": 0.5414135194307609,
+            "low": 0.43736196633825947,
+            "high": 0.6464022304324029
+          },
+          "ndcg@10": {
+            "estimate": 0.620635010222756,
+            "low": 0.5281563353486944,
+            "high": 0.7122116878390657
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.620635010222756,
+            "low": 0.483254855319788,
+            "high": 0.7580151651257241,
+            "se": 0.06585932993362678,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.6551724137931034,
+            "low": 0.4810410945530966,
+            "high": 0.8293037330331102,
+            "se": 0.08347764648908207,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 71.09063200186938,
+              "p95": 169.57468399778008
+            },
+            "search": {
+              "p50": 11.625815008301288,
+              "p95": 313.6575090175029
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 91.44186301273294,
+              "p95": 437.67661103629507
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/qwen3-0.6b/dense+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.5689655172413793,
+            "low": 0.4411810456996275,
+            "high": 0.6881820086745516
+          },
+          "recall@1": 0.5689655172413793,
+          "precision@1": 0.5689655172413793,
+          "hit@3": {
+            "estimate": 0.8275862068965517,
+            "low": 0.7109174349067378,
+            "high": 0.903557073370612
+          },
+          "recall@3": 0.8275862068965517,
+          "precision@3": 0.3103448275862069,
+          "hit@5": {
+            "estimate": 0.8620689655172413,
+            "low": 0.7507409056616206,
+            "high": 0.9284151298028187
+          },
+          "recall@5": 0.8620689655172413,
+          "precision@5": 0.19655172413793104,
+          "hit@10": {
+            "estimate": 0.9137931034482759,
+            "low": 0.8135637093712648,
+            "high": 0.9626146168738089
+          },
+          "recall@10": 0.9137931034482759,
+          "precision@10": 0.10344827586206896,
+          "mrr": {
+            "estimate": 0.7024630541871922,
+            "low": 0.605951354679803,
+            "high": 0.7941369047619048
+          },
+          "ndcg@10": {
+            "estimate": 0.7548307888308977,
+            "low": 0.6685501640643933,
+            "high": 0.8350077057303912
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.7548307888308977,
+            "low": 0.6902090105672032,
+            "high": 0.8194525670945922,
+            "se": 0.03097934354909058,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8620689655172413,
+            "low": 0.7826875233828732,
+            "high": 0.9414504076516095,
+            "se": 0.038055049448932524,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 71.09063200186938,
+              "p95": 169.57468399778008
+            },
+            "search": {
+              "p50": 11.625815008301288,
+              "p95": 313.6575090175029
+            },
+            "rerank": {
+              "p50": 581.9583949923981,
+              "p95": 607.443090993911
+            },
+            "total": {
+              "p50": 673.1600209895987,
+              "p95": 1036.120713048149
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/bge-base/hybrid": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.3103448275862069,
+            "low": 0.20622095622819092,
+            "high": 0.4380306442428171
+          },
+          "recall@1": 0.3103448275862069,
+          "precision@1": 0.3103448275862069,
+          "hit@3": {
+            "estimate": 0.5172413793103449,
+            "low": 0.3916226178340948,
+            "high": 0.6407181457594501
+          },
+          "recall@3": 0.5172413793103449,
+          "precision@3": 0.1896551724137931,
+          "hit@5": {
+            "estimate": 0.6724137931034483,
+            "low": 0.544240546784708,
+            "high": 0.7791670891507392
+          },
+          "recall@5": 0.6724137931034483,
+          "precision@5": 0.1482758620689655,
+          "hit@10": {
+            "estimate": 0.8103448275862069,
+            "low": 0.6914762612950077,
+            "high": 0.8906574833887974
+          },
+          "recall@10": 0.8103448275862069,
+          "precision@10": 0.0913793103448276,
+          "mrr": {
+            "estimate": 0.45535714285714285,
+            "low": 0.35406352627257803,
+            "high": 0.5569606937602627
+          },
+          "ndcg@10": {
+            "estimate": 0.5395798307697318,
+            "low": 0.44400565313338014,
+            "high": 0.6312959229698498
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.5395798307697318,
+            "low": 0.4290066090883648,
+            "high": 0.6501530524510988,
+            "se": 0.053008225923756584,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.6724137931034483,
+            "low": 0.5434078001588317,
+            "high": 0.8014197860480649,
+            "se": 0.061844800355302786,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 8.61398599226959,
+              "p95": 14.312195999082178
+            },
+            "search": {
+              "p50": 5.017090006731451,
+              "p95": 16.208425018703565
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 13.900506019126624,
+              "p95": 26.397091045510024
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/bge-base/hybrid+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.5172413793103449,
+            "low": 0.3916226178340948,
+            "high": 0.6407181457594501
+          },
+          "recall@1": 0.5172413793103449,
+          "precision@1": 0.5172413793103449,
+          "hit@3": {
+            "estimate": 0.8275862068965517,
+            "low": 0.7109174349067378,
+            "high": 0.903557073370612
+          },
+          "recall@3": 0.8275862068965517,
+          "precision@3": 0.3103448275862069,
+          "hit@5": {
+            "estimate": 0.8620689655172413,
+            "low": 0.7507409056616206,
+            "high": 0.9284151298028187
+          },
+          "recall@5": 0.8620689655172413,
+          "precision@5": 0.19655172413793104,
+          "hit@10": {
+            "estimate": 0.8793103448275862,
+            "low": 0.7712064595403911,
+            "high": 0.9402903395175928
+          },
+          "recall@10": 0.8793103448275862,
+          "precision@10": 0.1,
+          "mrr": {
+            "estimate": 0.6683908045977012,
+            "low": 0.5704022988505748,
+            "high": 0.7629310344827587
+          },
+          "ndcg@10": {
+            "estimate": 0.7215949092912695,
+            "low": 0.6307401396804991,
+            "high": 0.8068028383443152
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.7215949092912695,
+            "low": 0.6463417556775248,
+            "high": 0.7968480629050141,
+            "se": 0.03607596945784512,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8620689655172413,
+            "low": 0.749921794313268,
+            "high": 0.9742161367212147,
+            "se": 0.05376276911801503,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 8.61398599226959,
+              "p95": 14.312195999082178
+            },
+            "search": {
+              "p50": 5.017090006731451,
+              "p95": 16.208425018703565
+            },
+            "rerank": {
+              "p50": 595.8021089900285,
+              "p95": 607.4192100204527
+            },
+            "total": {
+              "p50": 612.4768759764265,
+              "p95": 627.6796459860634
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/qwen3-0.6b/hybrid": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.3275862068965517,
+            "low": 0.22083291084926077,
+            "high": 0.45575945321529193
+          },
+          "recall@1": 0.3275862068965517,
+          "precision@1": 0.3275862068965517,
+          "hit@3": {
+            "estimate": 0.5689655172413793,
+            "low": 0.4411810456996275,
+            "high": 0.6881820086745516
+          },
+          "recall@3": 0.5689655172413793,
+          "precision@3": 0.2011494252873563,
+          "hit@5": {
+            "estimate": 0.7241379310344828,
+            "low": 0.5979534481052067,
+            "high": 0.8224764786108747
+          },
+          "recall@5": 0.7241379310344828,
+          "precision@5": 0.15517241379310345,
+          "hit@10": {
+            "estimate": 0.8275862068965517,
+            "low": 0.7109174349067378,
+            "high": 0.903557073370612
+          },
+          "recall@10": 0.8275862068965517,
+          "precision@10": 0.0913793103448276,
+          "mrr": {
+            "estimate": 0.47284482758620683,
+            "low": 0.37470545977011493,
+            "high": 0.5735632183908046
+          },
+          "ndcg@10": {
+            "estimate": 0.5575452158594907,
+            "low": 0.46478835131887347,
+            "high": 0.6480528827607357
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.5575452158594907,
+            "low": 0.4696047968962149,
+            "high": 0.6454856348227664,
+            "se": 0.04215817831254041,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7241379310344828,
+            "low": 0.6108161118619866,
+            "high": 0.8374597502069789,
+            "se": 0.05432588922928184,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 42.469643987715244,
+              "p95": 84.8688010009937
+            },
+            "search": {
+              "p50": 7.759333995636553,
+              "p95": 75.89754299260676
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 52.13596601970494,
+              "p95": 119.16114197811112
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/qwen3-0.6b/hybrid+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.5344827586206896,
+            "low": 0.408001750439952,
+            "high": 0.6566797767471373
+          },
+          "recall@1": 0.5344827586206896,
+          "precision@1": 0.5344827586206896,
+          "hit@3": {
+            "estimate": 0.8448275862068966,
+            "low": 0.730660191401075,
+            "high": 0.9161550804698196
+          },
+          "recall@3": 0.8448275862068966,
+          "precision@3": 0.3160919540229885,
+          "hit@5": {
+            "estimate": 0.896551724137931,
+            "low": 0.7921189700751577,
+            "high": 0.951718592576371
+          },
+          "recall@5": 0.896551724137931,
+          "precision@5": 0.20344827586206898,
+          "hit@10": {
+            "estimate": 0.9310344827586207,
+            "low": 0.8356633368561965,
+            "high": 0.9728557529824216
+          },
+          "recall@10": 0.9310344827586207,
+          "precision@10": 0.10517241379310346,
+          "mrr": {
+            "estimate": 0.6919540229885058,
+            "low": 0.599418103448276,
+            "high": 0.7816091954022989
+          },
+          "ndcg@10": {
+            "estimate": 0.751647667814417,
+            "low": 0.6694092939271168,
+            "high": 0.8282201227513681
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.751647667814417,
+            "low": 0.6967252055581644,
+            "high": 0.8065701300706697,
+            "se": 0.026329542029243695,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.896551724137931,
+            "low": 0.8230650679569913,
+            "high": 0.9700383803188708,
+            "se": 0.03522911979941977,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 42.469643987715244,
+              "p95": 84.8688010009937
+            },
+            "search": {
+              "p50": 7.759333995636553,
+              "p95": 75.89754299260676
+            },
+            "rerank": {
+              "p50": 605.3946759784594,
+              "p95": 618.010398990009
+            },
+            "total": {
+              "p50": 659.0709339943714,
+              "p95": 727.7241309930105
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/any/bm25": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.1896551724137931,
+            "low": 0.10934251661120267,
+            "high": 0.30852373870499217
+          },
+          "recall@1": 0.1896551724137931,
+          "precision@1": 0.1896551724137931,
+          "hit@3": {
+            "estimate": 0.3793103448275862,
+            "low": 0.2656427267728758,
+            "high": 0.5079719280723111
+          },
+          "recall@3": 0.3793103448275862,
+          "precision@3": 0.13793103448275862,
+          "hit@5": {
+            "estimate": 0.4482758620689655,
+            "low": 0.32749854047781224,
+            "high": 0.5754791687415536
+          },
+          "recall@5": 0.4482758620689655,
+          "precision@5": 0.1,
+          "hit@10": {
+            "estimate": 0.5517241379310345,
+            "low": 0.4245208312584464,
+            "high": 0.6725014595221878
+          },
+          "recall@10": 0.5517241379310345,
+          "precision@10": 0.0603448275862069,
+          "mrr": {
+            "estimate": 0.291235632183908,
+            "low": 0.19856321839080462,
+            "high": 0.39181034482758625
+          },
+          "ndcg@10": {
+            "estimate": 0.35327696693234156,
+            "low": 0.2564116905058127,
+            "high": 0.45241080792788435
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.35327696693234156,
+            "low": 0.23723728208000355,
+            "high": 0.4693166517846796,
+            "se": 0.05562881986471755,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.4482758620689655,
+            "low": 0.32193561543287924,
+            "high": 0.5746161087050519,
+            "se": 0.060566855474713285,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 0.2048530150204897,
+              "p95": 0.6090230017434806
+            },
+            "search": {
+              "p50": 12.991803989280015,
+              "p95": 97.39060499123298
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 13.112040993291885,
+              "p95": 97.56277198903263
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/any/bm25+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.39655172413793105,
+            "low": 0.28088757794874375,
+            "high": 0.5250678404899879
+          },
+          "recall@1": 0.39655172413793105,
+          "precision@1": 0.39655172413793105,
+          "hit@3": {
+            "estimate": 0.603448275862069,
+            "low": 0.4749321595100121,
+            "high": 0.7191124220512563
+          },
+          "recall@3": 0.603448275862069,
+          "precision@3": 0.22413793103448276,
+          "hit@5": {
+            "estimate": 0.6379310344827587,
+            "low": 0.509275237048117,
+            "high": 0.7494508717002409
+          },
+          "recall@5": 0.6379310344827587,
+          "precision@5": 0.1413793103448276,
+          "hit@10": {
+            "estimate": 0.7241379310344828,
+            "low": 0.5979534481052067,
+            "high": 0.8224764786108747
+          },
+          "recall@10": 0.7241379310344828,
+          "precision@10": 0.07931034482758621,
+          "mrr": {
+            "estimate": 0.502483579638752,
+            "low": 0.390290948275862,
+            "high": 0.6106773399014779
+          },
+          "ndcg@10": {
+            "estimate": 0.5561005181649357,
+            "low": 0.44864500149356473,
+            "high": 0.6583165237029205
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.5561005181649357,
+            "low": 0.44601257649943915,
+            "high": 0.6661884598304322,
+            "se": 0.05277558521449269,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.6379310344827587,
+            "low": 0.5282113344633304,
+            "high": 0.747650734502187,
+            "se": 0.052599052089451204,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 0.2048530150204897,
+              "p95": 0.6090230017434806
+            },
+            "search": {
+              "p50": 12.991803989280015,
+              "p95": 97.39060499123298
+            },
+            "rerank": {
+              "p50": 568.0573770077899,
+              "p95": 618.1350869883318
+            },
+            "total": {
+              "p50": 595.9917770524044,
+              "p95": 669.69379800139
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/bge-base/dense": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.15517241379310345,
+            "low": 0.0838449195301804,
+            "high": 0.26933980859892503
+          },
+          "recall@1": 0.15517241379310345,
+          "precision@1": 0.15517241379310345,
+          "hit@3": {
+            "estimate": 0.3275862068965517,
+            "low": 0.22083291084926077,
+            "high": 0.45575945321529193
+          },
+          "recall@3": 0.3275862068965517,
+          "precision@3": 0.11494252873563217,
+          "hit@5": {
+            "estimate": 0.41379310344827586,
+            "low": 0.2962802637408331,
+            "high": 0.5420159182914432
+          },
+          "recall@5": 0.41379310344827586,
+          "precision@5": 0.0896551724137931,
+          "hit@10": {
+            "estimate": 0.5517241379310345,
+            "low": 0.4245208312584464,
+            "high": 0.6725014595221878
+          },
+          "recall@10": 0.5517241379310345,
+          "precision@10": 0.06379310344827586,
+          "mrr": {
+            "estimate": 0.26596195949644225,
+            "low": 0.17619714696223318,
+            "high": 0.36070162835249037
+          },
+          "ndcg@10": {
+            "estimate": 0.3332148825858604,
+            "low": 0.23845284503570013,
+            "high": 0.42930439327872516
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.3332148825858604,
+            "low": 0.20349856030295382,
+            "high": 0.462931204868767,
+            "se": 0.06218532853628367,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.41379310344827586,
+            "low": 0.21486605270622905,
+            "high": 0.6127201541903227,
+            "se": 0.09536459088139179,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 10.952215001452714,
+              "p95": 25.242160016205162
+            },
+            "search": {
+              "p50": 7.507435017032549,
+              "p95": 14.324212999781594
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 19.803074013907462,
+              "p95": 38.7773200054653
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/bge-base/dense+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.41379310344827586,
+            "low": 0.2962802637408331,
+            "high": 0.5420159182914432
+          },
+          "recall@1": 0.41379310344827586,
+          "precision@1": 0.41379310344827586,
+          "hit@3": {
+            "estimate": 0.6379310344827587,
+            "low": 0.509275237048117,
+            "high": 0.7494508717002409
+          },
+          "recall@3": 0.6379310344827587,
+          "precision@3": 0.24712643678160917,
+          "hit@5": {
+            "estimate": 0.7068965517241379,
+            "low": 0.5798709910321588,
+            "high": 0.8082181720903779
+          },
+          "recall@5": 0.7068965517241379,
+          "precision@5": 0.16551724137931037,
+          "hit@10": {
+            "estimate": 0.7586206896551724,
+            "low": 0.6347001974698658,
+            "high": 0.8504112564333051
+          },
+          "recall@10": 0.7586206896551724,
+          "precision@10": 0.08793103448275863,
+          "mrr": {
+            "estimate": 0.5298029556650247,
+            "low": 0.42003284072249586,
+            "high": 0.6381793924466338
+          },
+          "ndcg@10": {
+            "estimate": 0.5855848190334202,
+            "low": 0.480387499516207,
+            "high": 0.6890330948954891
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.5855848190334202,
+            "low": 0.4783216770606423,
+            "high": 0.692847961006198,
+            "se": 0.05142139097085856,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7068965517241379,
+            "low": 0.5774594024341331,
+            "high": 0.8363337010141427,
+            "se": 0.06205149445914886,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 10.952215001452714,
+              "p95": 25.242160016205162
+            },
+            "search": {
+              "p50": 7.507435017032549,
+              "p95": 14.324212999781594
+            },
+            "rerank": {
+              "p50": 585.9197540266905,
+              "p95": 624.8718679999001
+            },
+            "total": {
+              "p50": 607.4018299987074,
+              "p95": 649.5870009821374
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/qwen3-0.6b/dense": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.2413793103448276,
+            "low": 0.149588743566695,
+            "high": 0.3652998025301341
+          },
+          "recall@1": 0.2413793103448276,
+          "precision@1": 0.2413793103448276,
+          "hit@3": {
+            "estimate": 0.41379310344827586,
+            "low": 0.2962802637408331,
+            "high": 0.5420159182914432
+          },
+          "recall@3": 0.41379310344827586,
+          "precision@3": 0.13793103448275862,
+          "hit@5": {
+            "estimate": 0.5344827586206896,
+            "low": 0.408001750439952,
+            "high": 0.6566797767471373
+          },
+          "recall@5": 0.5344827586206896,
+          "precision@5": 0.10689655172413794,
+          "hit@10": {
+            "estimate": 0.7586206896551724,
+            "low": 0.6347001974698658,
+            "high": 0.8504112564333051
+          },
+          "recall@10": 0.7586206896551724,
+          "precision@10": 0.0810344827586207,
+          "mrr": {
+            "estimate": 0.37786672140120414,
+            "low": 0.2818301860974275,
+            "high": 0.4784171455938696
+          },
+          "ndcg@10": {
+            "estimate": 0.4663860889387337,
+            "low": 0.37544785277654774,
+            "high": 0.5601822141197
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.4663860889387337,
+            "low": 0.37129319996336635,
+            "high": 0.561478977914101,
+            "se": 0.04558703514196688,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.5344827586206896,
+            "low": 0.41703562428767765,
+            "high": 0.6519298929537016,
+            "se": 0.05630354380703723,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 42.88856399944052,
+              "p95": 82.54355701501481
+            },
+            "search": {
+              "p50": 11.803289991803467,
+              "p95": 34.99720600666478
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 58.607964019756764,
+              "p95": 134.15249501122162
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/qwen3-0.6b/dense+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.4482758620689655,
+            "low": 0.32749854047781224,
+            "high": 0.5754791687415536
+          },
+          "recall@1": 0.4482758620689655,
+          "precision@1": 0.4482758620689655,
+          "hit@3": {
+            "estimate": 0.7068965517241379,
+            "low": 0.5798709910321588,
+            "high": 0.8082181720903779
+          },
+          "recall@3": 0.7068965517241379,
+          "precision@3": 0.264367816091954,
+          "hit@5": {
+            "estimate": 0.7241379310344828,
+            "low": 0.5979534481052067,
+            "high": 0.8224764786108747
+          },
+          "recall@5": 0.7241379310344828,
+          "precision@5": 0.16551724137931037,
+          "hit@10": {
+            "estimate": 0.8620689655172413,
+            "low": 0.7507409056616206,
+            "high": 0.9284151298028187
+          },
+          "recall@10": 0.8620689655172413,
+          "precision@10": 0.09827586206896552,
+          "mrr": {
+            "estimate": 0.5810002736726874,
+            "low": 0.4765934592227696,
+            "high": 0.684049158456486
+          },
+          "ndcg@10": {
+            "estimate": 0.648610470165172,
+            "low": 0.5533669834512545,
+            "high": 0.7400952654114886
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.648610470165172,
+            "low": 0.5224512836721413,
+            "high": 0.7747696566582027,
+            "se": 0.060480056186215284,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7241379310344828,
+            "low": 0.5805550140571796,
+            "high": 0.867720848011786,
+            "se": 0.06883290172965481,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 42.88856399944052,
+              "p95": 82.54355701501481
+            },
+            "search": {
+              "p50": 11.803289991803467,
+              "p95": 34.99720600666478
+            },
+            "rerank": {
+              "p50": 598.7610979937017,
+              "p95": 630.7796240143944
+            },
+            "total": {
+              "p50": 661.1353300395422,
+              "p95": 760.3464589919895
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/bge-base/hybrid": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.1896551724137931,
+            "low": 0.10934251661120267,
+            "high": 0.30852373870499217
+          },
+          "recall@1": 0.1896551724137931,
+          "precision@1": 0.1896551724137931,
+          "hit@3": {
+            "estimate": 0.3448275862068966,
+            "low": 0.2356108933195017,
+            "high": 0.47332223433859577
+          },
+          "recall@3": 0.3448275862068966,
+          "precision@3": 0.1264367816091954,
+          "hit@5": {
+            "estimate": 0.4482758620689655,
+            "low": 0.32749854047781224,
+            "high": 0.5754791687415536
+          },
+          "recall@5": 0.4482758620689655,
+          "precision@5": 0.10344827586206896,
+          "hit@10": {
+            "estimate": 0.6724137931034483,
+            "low": 0.544240546784708,
+            "high": 0.7791670891507392
+          },
+          "recall@10": 0.6724137931034483,
+          "precision@10": 0.07413793103448275,
+          "mrr": {
+            "estimate": 0.3154351395730707,
+            "low": 0.2218921045429666,
+            "high": 0.41320829912424734
+          },
+          "ndcg@10": {
+            "estimate": 0.3985691325213342,
+            "low": 0.30339389573127074,
+            "high": 0.4927015850364702
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.3985691325213342,
+            "low": 0.26917168975944233,
+            "high": 0.5279665752832261,
+            "se": 0.062032459356609074,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.4482758620689655,
+            "low": 0.32082840701361937,
+            "high": 0.5757233171243117,
+            "se": 0.06109764541770635,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 11.115491011878476,
+              "p95": 19.280633016023785
+            },
+            "search": {
+              "p50": 5.114964005770162,
+              "p95": 12.132128002122045
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 16.240786004345864,
+              "p95": 30.228973017074168
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/bge-base/hybrid+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.43103448275862066,
+            "low": 0.3118179913254485,
+            "high": 0.5588189543003725
+          },
+          "recall@1": 0.43103448275862066,
+          "precision@1": 0.43103448275862066,
+          "hit@3": {
+            "estimate": 0.6896551724137931,
+            "low": 0.561969355757183,
+            "high": 0.7937790437718091
+          },
+          "recall@3": 0.6896551724137931,
+          "precision@3": 0.27011494252873564,
+          "hit@5": {
+            "estimate": 0.7413793103448276,
+            "low": 0.6162261423525959,
+            "high": 0.8365445479570304
+          },
+          "recall@5": 0.7413793103448276,
+          "precision@5": 0.17586206896551726,
+          "hit@10": {
+            "estimate": 0.8275862068965517,
+            "low": 0.7109174349067378,
+            "high": 0.903557073370612
+          },
+          "recall@10": 0.8275862068965517,
+          "precision@10": 0.09655172413793105,
+          "mrr": {
+            "estimate": 0.5630952380952381,
+            "low": 0.45705408456486046,
+            "high": 0.6668308702791461
+          },
+          "ndcg@10": {
+            "estimate": 0.6273219639895883,
+            "low": 0.529180148668699,
+            "high": 0.7216777290677655
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6273219639895883,
+            "low": 0.5220501021121777,
+            "high": 0.7325938258669988,
+            "se": 0.050466781676061286,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7413793103448276,
+            "low": 0.6455248331363383,
+            "high": 0.8372337875533169,
+            "se": 0.04595213656985631,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 11.115491011878476,
+              "p95": 19.280633016023785
+            },
+            "search": {
+              "p50": 5.114964005770162,
+              "p95": 12.132128002122045
+            },
+            "rerank": {
+              "p50": 582.925508992048,
+              "p95": 627.2170969750732
+            },
+            "total": {
+              "p50": 601.7129679967184,
+              "p95": 651.4640630048234
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/qwen3-0.6b/hybrid": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.22413793103448276,
+            "low": 0.13593660611409744,
+            "high": 0.3466111763891869
+          },
+          "recall@1": 0.22413793103448276,
+          "precision@1": 0.22413793103448276,
+          "hit@3": {
+            "estimate": 0.43103448275862066,
+            "low": 0.3118179913254485,
+            "high": 0.5588189543003725
+          },
+          "recall@3": 0.43103448275862066,
+          "precision@3": 0.15517241379310345,
+          "hit@5": {
+            "estimate": 0.5172413793103449,
+            "low": 0.3916226178340948,
+            "high": 0.6407181457594501
+          },
+          "recall@5": 0.5172413793103449,
+          "precision@5": 0.11379310344827587,
+          "hit@10": {
+            "estimate": 0.7413793103448276,
+            "low": 0.6162261423525959,
+            "high": 0.8365445479570304
+          },
+          "recall@10": 0.7413793103448276,
+          "precision@10": 0.07931034482758621,
+          "mrr": {
+            "estimate": 0.37322112753147235,
+            "low": 0.2805444376026273,
+            "high": 0.4718122263273125
+          },
+          "ndcg@10": {
+            "estimate": 0.45975367940756157,
+            "low": 0.36873997467451947,
+            "high": 0.5538196914183116
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.45975367940756157,
+            "low": 0.35520924999757086,
+            "high": 0.5642981088175523,
+            "se": 0.050118054344154644,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.5172413793103449,
+            "low": 0.35090800998910443,
+            "high": 0.6835747486315853,
+            "se": 0.07973934995805351,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 36.48484902805649,
+              "p95": 50.23728599189781
+            },
+            "search": {
+              "p50": 12.636089988518506,
+              "p95": 19.245764007791877
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 49.284062028164044,
+              "p95": 60.97821000730619
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/qwen3-0.6b/hybrid+rerank": {
+          "n": 58,
+          "hit@1": {
+            "estimate": 0.46551724137931033,
+            "low": 0.3433202232528626,
+            "high": 0.5919982495600479
+          },
+          "recall@1": 0.46551724137931033,
+          "precision@1": 0.46551724137931033,
+          "hit@3": {
+            "estimate": 0.7241379310344828,
+            "low": 0.5979534481052067,
+            "high": 0.8224764786108747
+          },
+          "recall@3": 0.7241379310344828,
+          "precision@3": 0.264367816091954,
+          "hit@5": {
+            "estimate": 0.7586206896551724,
+            "low": 0.6347001974698658,
+            "high": 0.8504112564333051
+          },
+          "recall@5": 0.7586206896551724,
+          "precision@5": 0.16896551724137931,
+          "hit@10": {
+            "estimate": 0.8620689655172413,
+            "low": 0.7507409056616206,
+            "high": 0.9284151298028187
+          },
+          "recall@10": 0.8620689655172413,
+          "precision@10": 0.09482758620689655,
+          "mrr": {
+            "estimate": 0.5910166940339354,
+            "low": 0.48721623563218397,
+            "high": 0.6940546319102353
+          },
+          "ndcg@10": {
+            "estimate": 0.6565126535000851,
+            "low": 0.563135154092773,
+            "high": 0.7469937198374581
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6565126535000851,
+            "low": 0.5423806065283712,
+            "high": 0.7706447004717991,
+            "se": 0.05471430821154148,
+            "n_clusters": 21
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7586206896551724,
+            "low": 0.6477042715537992,
+            "high": 0.8695371077565456,
+            "se": 0.053172752498014654,
+            "n_clusters": 21
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 36.48484902805649,
+              "p95": 50.23728599189781
+            },
+            "search": {
+              "p50": 12.636089988518506,
+              "p95": 19.245764007791877
+            },
+            "rerank": {
+              "p50": 598.444743984146,
+              "p95": 632.6904800080229
+            },
+            "total": {
+              "p50": 648.6475619894918,
+              "p95": 685.9058279951569
+            }
+          },
+          "n_unreachable": 0
+        }
+      },
+      "comparisons": [
+        {
+          "family": "structural vs fixed",
+          "a": "structural/any/bm25",
+          "b": "fixed/any/bm25",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": -0.018104400581935326,
+            "low": -0.05989397182599906,
+            "high": 0.02572123494290547
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.018104400581935326,
+            "low": -0.053750424214267734,
+            "high": 0.01754162305039708,
+            "se": 0.017088517864037714,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": -0.008620689655172414,
+            "low": -0.04626436781609195,
+            "high": 0.03477011494252874
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 3,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/any/bm25+rerank",
+          "b": "structural/any/bm25",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.23341561617795675,
+            "low": 0.1454417875361233,
+            "high": 0.3274841777080737
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.23341561617795675,
+            "low": 0.15771416732818896,
+            "high": 0.3091170650277245,
+            "se": 0.036290879856496046,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.25617816091954027,
+            "low": 0.15962643678160918,
+            "high": 0.35919899425287355
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 11,
+            "c": 0,
+            "p": 0.0009765625,
+            "p_holm": 0.0380859375
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/any/bm25+rerank",
+          "b": "fixed/any/bm25+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.012487664363427336,
+            "low": -0.05563886741396923,
+            "high": 0.07796040327378893
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.012487664363427336,
+            "low": -0.017090676756188306,
+            "high": 0.04206600548304298,
+            "se": 0.014179702505518435,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.03630952380952381,
+            "low": -0.03943555008210174,
+            "high": 0.11149681855500818
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 3,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/bge-base/dense",
+          "b": "fixed/bge-base/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.21819240637809867,
+            "low": 0.10496282518250206,
+            "high": 0.33028904929251857
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.21819240637809867,
+            "low": -0.022603267625190104,
+            "high": 0.45898808038138744,
+            "se": 0.11543619056168364,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.22582101806239738,
+            "low": 0.10634869321291737,
+            "high": 0.343323754789272
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 19,
+            "c": 6,
+            "p": 0.01463329792022705,
+            "p_holm": 0.4243656396865845
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/bge-base/dense+rerank",
+          "b": "structural/bge-base/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.1583321623319511,
+            "low": 0.07890948149859212,
+            "high": 0.23956620271097048
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.1583321623319511,
+            "low": 0.056982921875471076,
+            "high": 0.2596814027884311,
+            "se": 0.04858629742017847,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.16137794198139024,
+            "low": 0.07332683360700606,
+            "high": 0.2533047687465791
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 13,
+            "c": 1,
+            "p": 0.0018310546875,
+            "p_holm": 0.069580078125
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/bge-base/dense+rerank",
+          "b": "fixed/bge-base/dense+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.12415463226249006,
+            "low": 0.02893985646773563,
+            "high": 0.22027819017174877
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.12415463226249006,
+            "low": -0.03415949174397066,
+            "high": 0.2824687562689508,
+            "se": 0.0758949655680534,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.12335796387520526,
+            "low": 0.024216954022988534,
+            "high": 0.22245484400656815
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 10,
+            "c": 2,
+            "p": 0.03857421875,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/qwen3-0.6b/dense",
+          "b": "fixed/qwen3-0.6b/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.15424892128402257,
+            "low": 0.04719297201331523,
+            "high": 0.26262006836291835
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.15424892128402257,
+            "low": -0.02438458128642476,
+            "high": 0.33288242385446987,
+            "se": 0.08563596970243545,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.16354679802955666,
+            "low": 0.04571274630541875,
+            "high": 0.2807707307060755
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 12,
+            "c": 5,
+            "p": 0.143463134765625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "structural/qwen3-0.6b/dense",
+          "b": "structural/bge-base/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.06922772125879702,
+            "low": -0.02073524192894669,
+            "high": 0.15842532007128426
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.06922772125879702,
+            "low": -0.02618091404590324,
+            "high": 0.1646363565634973,
+            "se": 0.0457384022858863,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.049630541871921174,
+            "low": -0.052786843185550075,
+            "high": 0.15242302955665019
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 7,
+            "c": 6,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/qwen3-0.6b/dense+rerank",
+          "b": "structural/qwen3-0.6b/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.1341957786081415,
+            "low": 0.047945785685232625,
+            "high": 0.22176883844303064
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.1341957786081415,
+            "low": 0.018094915909986187,
+            "high": 0.2502966413062968,
+            "se": 0.05565814820500918,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.16104953475643133,
+            "low": 0.05766779556650248,
+            "high": 0.26350335249042145
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 13,
+            "c": 1,
+            "p": 0.0018310546875,
+            "p_holm": 0.069580078125
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/qwen3-0.6b/dense+rerank",
+          "b": "fixed/qwen3-0.6b/dense+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.1062203186657256,
+            "low": 0.010474169116613686,
+            "high": 0.20240317119177662
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.1062203186657256,
+            "low": -0.03343300793408513,
+            "high": 0.24587364526553632,
+            "se": 0.06694907659233368,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.12146278051450465,
+            "low": 0.018204194033935427,
+            "high": 0.22549500547345372
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 11,
+            "c": 3,
+            "p": 0.057373046875,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "structural/qwen3-0.6b/dense+rerank",
+          "b": "structural/bge-base/dense+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.04509133753498741,
+            "low": -0.011272475988726662,
+            "high": 0.11313715259089295
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.04509133753498741,
+            "low": -0.04239758313728635,
+            "high": 0.13258025820726116,
+            "se": 0.04194173238603398,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.04930213464696223,
+            "low": -0.004679802955665024,
+            "high": 0.11785714285714285
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 2,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "structural/bge-base/hybrid",
+          "b": "structural/bge-base/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": -0.011827458194227343,
+            "low": -0.06402185576129459,
+            "high": 0.04413206245778931
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.011827458194227343,
+            "low": -0.07875745306509924,
+            "high": 0.05510253667664455,
+            "se": 0.03208589055508096,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": -0.036425834701696774,
+            "low": -0.08163040503557745,
+            "high": 0.009209770114942516
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 4,
+            "p": 0.75390625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "structural/bge-base/hybrid",
+          "b": "structural/any/bm25",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.2044072644193255,
+            "low": 0.11497678933787185,
+            "high": 0.29816744407326623
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.2044072644193255,
+            "low": 0.01341953193067777,
+            "high": 0.3953949969079732,
+            "se": 0.0915585231078623,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.17274220032840726,
+            "low": 0.08164357553366179,
+            "high": 0.2693200944170771
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 16,
+            "c": 4,
+            "p": 0.01181793212890625,
+            "p_holm": 0.3545379638671875
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/bge-base/hybrid",
+          "b": "fixed/bge-base/hybrid",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.1410106982483976,
+            "low": 0.04570324707171865,
+            "high": 0.23985491084979965
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.1410106982483976,
+            "low": -0.04851941737462889,
+            "high": 0.3305408138714241,
+            "se": 0.09085974918278142,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.13992200328407225,
+            "low": 0.0413994937055282,
+            "high": 0.24511956075533653
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 16,
+            "c": 3,
+            "p": 0.004425048828125,
+            "p_holm": 0.146026611328125
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "structural/bge-base/hybrid+rerank",
+          "b": "structural/bge-base/dense+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.011855457995359127,
+            "low": -0.03931806337877127,
+            "high": 0.07025203072935111
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.011855457995359127,
+            "low": -0.0505217525872139,
+            "high": 0.07423266857793215,
+            "se": 0.02990330950637354,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.015229885057471264,
+            "low": -0.02729885057471264,
+            "high": 0.06752873563218391
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 2,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "structural/bge-base/hybrid+rerank",
+          "b": "structural/any/bm25+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.15300672676290636,
+            "low": 0.07864757616306861,
+            "high": 0.2349266822937898
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.15300672676290636,
+            "low": 0.03712107296258017,
+            "high": 0.26889238056323256,
+            "se": 0.05555497818153096,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.12959770114942532,
+            "low": 0.06206896551724138,
+            "high": 0.2054597701149425
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 12,
+            "c": 0,
+            "p": 0.00048828125,
+            "p_holm": 0.01953125
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/bge-base/hybrid+rerank",
+          "b": "structural/bge-base/hybrid",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.18201507852153756,
+            "low": 0.10313921725464695,
+            "high": 0.2651200842390368
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.18201507852153756,
+            "low": 0.09278811484154034,
+            "high": 0.2712420422015348,
+            "se": 0.04277494114144221,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.21303366174055827,
+            "low": 0.12279915845648609,
+            "high": 0.3068149630541872
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 12,
+            "c": 1,
+            "p": 0.00341796875,
+            "p_holm": 0.1162109375
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/bge-base/hybrid+rerank",
+          "b": "fixed/bge-base/hybrid+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.09427294530168108,
+            "low": 0.006585487279514174,
+            "high": 0.1831865285782385
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.09427294530168108,
+            "low": -0.032814158313521344,
+            "high": 0.2213600489168835,
+            "se": 0.06092489481624396,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.10529556650246306,
+            "low": 0.01319427339901482,
+            "high": 0.19770371510673235
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 10,
+            "c": 3,
+            "p": 0.09228515625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "structural/qwen3-0.6b/hybrid",
+          "b": "structural/qwen3-0.6b/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": -0.06308979436326542,
+            "low": -0.11655260634467321,
+            "high": -0.006367067198302101
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.06308979436326542,
+            "low": -0.14028430230553168,
+            "high": 0.014104713579000824,
+            "se": 0.03700664460033921,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": -0.06856869184455391,
+            "low": -0.13480500821018065,
+            "high": 0.000885844280240793
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 2,
+            "p": 0.2890625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "structural/qwen3-0.6b/hybrid",
+          "b": "structural/any/bm25",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.22237264950908445,
+            "low": 0.13802833811936943,
+            "high": 0.3095502441722513
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.22237264950908445,
+            "low": 0.06631733983271138,
+            "high": 0.3784279591854575,
+            "se": 0.07481210175610677,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.19022988505747127,
+            "low": 0.10459410919540232,
+            "high": 0.280607040229885
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 16,
+            "c": 1,
+            "p": 0.000274658203125,
+            "p_holm": 0.011260986328125
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/qwen3-0.6b/hybrid",
+          "b": "fixed/qwen3-0.6b/hybrid",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.09779153645192919,
+            "low": 0.0019606767786904578,
+            "high": 0.1977436701782586
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.09779153645192919,
+            "low": -0.025240486827101158,
+            "high": 0.22082355973095952,
+            "se": 0.05898091044706089,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.09962370005473455,
+            "low": 0.0016533251231527232,
+            "high": 0.20279009304871368
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 15,
+            "c": 3,
+            "p": 0.007537841796875,
+            "p_holm": 0.236328125
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "structural/qwen3-0.6b/hybrid",
+          "b": "structural/bge-base/hybrid",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.017965385089758954,
+            "low": -0.06563827813143205,
+            "high": 0.10345642389636377
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.017965385089758954,
+            "low": -0.05194226715883338,
+            "high": 0.08787303733835128,
+            "se": 0.03351336397587524,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.017487684729064038,
+            "low": -0.07760673234811166,
+            "high": 0.11591133004926103
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 9,
+            "c": 6,
+            "p": 0.60723876953125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "structural/qwen3-0.6b/dense+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": -0.0031831210164806304,
+            "low": -0.029967939532018706,
+            "high": 0.026271017487686725
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.0031831210164806304,
+            "low": -0.033058926612971135,
+            "high": 0.02669268458000987,
+            "se": 0.014322305424694586,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": -0.010509031198686371,
+            "low": -0.04211822660098523,
+            "high": 0.017816091954022985
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 0,
+            "p": 0.5,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "structural/any/bm25+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.183059485286054,
+            "low": 0.1043511474824377,
+            "high": 0.2712553431204903
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.183059485286054,
+            "low": 0.08681234933659232,
+            "high": 0.2793066212355157,
+            "se": 0.04614037512287943,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.15316091954022987,
+            "low": 0.0810344827586207,
+            "high": 0.23477011494252872
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 14,
+            "c": 0,
+            "p": 0.0001220703125,
+            "p_holm": 0.005126953125
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "structural/qwen3-0.6b/hybrid",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.19410245195492629,
+            "low": 0.10842245662887819,
+            "high": 0.2793954657524027
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.19410245195492629,
+            "low": 0.10910650810302218,
+            "high": 0.2790983958068304,
+            "se": 0.040746612297214935,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.21910919540229884,
+            "low": 0.12097701149425287,
+            "high": 0.31666666666666676
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 10,
+            "c": 0,
+            "p": 0.001953125,
+            "p_holm": 0.0703125
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/qwen3-0.6b/hybrid+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.09513501431433187,
+            "low": 0.010058608437206336,
+            "high": 0.18012649993184135
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.09513501431433187,
+            "low": -0.013570132755368502,
+            "high": 0.20384016138403224,
+            "se": 0.05211268069542807,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.10093732895457035,
+            "low": 0.00718390804597702,
+            "high": 0.19363830733442805
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 10,
+            "c": 2,
+            "p": 0.03857421875,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "structural/bge-base/hybrid+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.030052758523147653,
+            "low": -0.0019508136683699718,
+            "high": 0.07381096440586397
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.030052758523147653,
+            "low": -0.013863713575861126,
+            "high": 0.07396923062215643,
+            "se": 0.021053327735234977,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.023563218390804597,
+            "low": -0.002298850574712643,
+            "high": 0.06436781609195402
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 0,
+            "p": 0.5,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/any/bm25+rerank",
+          "b": "fixed/any/bm25",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.20282355123259405,
+            "low": 0.11063559108719556,
+            "high": 0.2971356973482971
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.20282355123259405,
+            "low": 0.12404827771481268,
+            "high": 0.2815988247503754,
+            "se": 0.0377644553748219,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.211247947454844,
+            "low": 0.11021910919540233,
+            "high": 0.3145756362889984
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 13,
+            "c": 2,
+            "p": 0.00738525390625,
+            "p_holm": 0.236328125
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/bge-base/dense+rerank",
+          "b": "fixed/bge-base/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.25236993644755973,
+            "low": 0.15640992365201004,
+            "high": 0.3518821936724844
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.25236993644755973,
+            "low": 0.1991624081725306,
+            "high": 0.30557746472258884,
+            "se": 0.025507411620644585,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.2638409961685824,
+            "low": 0.15331041324575811,
+            "high": 0.37471298576902023
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 18,
+            "c": 1,
+            "p": 7.62939453125e-05,
+            "p_holm": 0.00335693359375
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "fixed/qwen3-0.6b/dense",
+          "b": "fixed/bge-base/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.13317120635287313,
+            "low": 0.0444620018831793,
+            "high": 0.2262902189774336
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.13317120635287313,
+            "low": 0.0390605602664576,
+            "high": 0.22728185243928867,
+            "se": 0.04511615302260892,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.11190476190476191,
+            "low": 0.018150143678160927,
+            "high": 0.20907960454296662
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 12,
+            "c": 5,
+            "p": 0.143463134765625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/qwen3-0.6b/dense+rerank",
+          "b": "fixed/qwen3-0.6b/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.18222438122643847,
+            "low": 0.0774433142944707,
+            "high": 0.28523627590634765
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.18222438122643847,
+            "low": 0.08374909868619171,
+            "high": 0.2806996637666852,
+            "se": 0.047208536980511966,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.2031335522714833,
+            "low": 0.08470785440613028,
+            "high": 0.3187931034482758
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 16,
+            "c": 5,
+            "p": 0.02660369873046875,
+            "p_holm": 0.744903564453125
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "fixed/qwen3-0.6b/dense+rerank",
+          "b": "fixed/bge-base/dense+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.06302565113175189,
+            "low": 0.013062931608460494,
+            "high": 0.1256155706585738
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.06302565113175189,
+            "low": 0.008010245630318442,
+            "high": 0.11804105663318534,
+            "se": 0.026374098536359216,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.05119731800766283,
+            "low": 0.005528188286808974,
+            "high": 0.11002120963327852
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 3,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "fixed/bge-base/hybrid",
+          "b": "fixed/bge-base/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.06535424993547377,
+            "low": 0.006581346051565437,
+            "high": 0.12947070048827544
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.06535424993547377,
+            "low": 0.02166056203341435,
+            "high": 0.1090479378375332,
+            "se": 0.020946526152857605,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.049473180076628355,
+            "low": -0.005173611111111104,
+            "high": 0.11199490284619593
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 5,
+            "c": 3,
+            "p": 0.7265625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "fixed/bge-base/hybrid",
+          "b": "fixed/any/bm25",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.04529216558899261,
+            "low": -0.024673811730788333,
+            "high": 0.121524242567549
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.04529216558899261,
+            "low": -0.022241214999666185,
+            "high": 0.11282554617765139,
+            "se": 0.03237515052201747,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.024199507389162555,
+            "low": -0.0472162356321839,
+            "high": 0.10164391762452105
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 6,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "fixed/bge-base/hybrid+rerank",
+          "b": "fixed/bge-base/dense+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.04173714495616812,
+            "low": -0.007332244719187787,
+            "high": 0.09898518850211205
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.04173714495616812,
+            "low": 0.0027992669988562424,
+            "high": 0.08067502291348,
+            "se": 0.018666615663063966,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.03329228243021346,
+            "low": -0.0076785714285714105,
+            "high": 0.08339644909688011
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 4,
+            "p": 0.75390625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "fixed/bge-base/hybrid+rerank",
+          "b": "fixed/any/bm25+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.07122144582465262,
+            "low": 0.016933265449290608,
+            "high": 0.13608109249953046
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.07122144582465262,
+            "low": 0.026826074961057877,
+            "high": 0.11561681668824736,
+            "se": 0.021282909305906157,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.06061165845648605,
+            "low": 0.011186371100164204,
+            "high": 0.12096315681444983
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 0,
+            "p": 0.03125,
+            "p_holm": 0.84375
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/bge-base/hybrid+rerank",
+          "b": "fixed/bge-base/hybrid",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.22875283146825406,
+            "low": 0.1370186875860896,
+            "high": 0.324607813993779
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.22875283146825406,
+            "low": 0.17694965809668484,
+            "high": 0.2805560048398233,
+            "se": 0.024834171202505598,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.24766009852216747,
+            "low": 0.14553845101258894,
+            "high": 0.3543931308155446
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 18,
+            "c": 1,
+            "p": 7.62939453125e-05,
+            "p_holm": 0.00335693359375
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "fixed/qwen3-0.6b/hybrid",
+          "b": "fixed/qwen3-0.6b/dense",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": -0.006632409531172062,
+            "low": -0.06701128480038204,
+            "high": 0.05354487293814724
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.006632409531172062,
+            "low": -0.04904281840004151,
+            "high": 0.03577799933769738,
+            "se": 0.02033132887561288,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": -0.004645593869731803,
+            "low": -0.06926142583470168,
+            "high": 0.060133073344280245
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 5,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "fixed/qwen3-0.6b/hybrid",
+          "b": "fixed/any/bm25",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.10647671247521993,
+            "low": 0.04177044369334879,
+            "high": 0.17610389889936198
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.10647671247521993,
+            "low": 0.05700632346187026,
+            "high": 0.1559471014885696,
+            "se": 0.02371584654476665,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.0819854953475643,
+            "low": 0.016446360153256713,
+            "high": 0.1535803229337712
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 8,
+            "c": 4,
+            "p": 0.3876953125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "fixed/qwen3-0.6b/hybrid",
+          "b": "fixed/bge-base/hybrid",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.06118454688622733,
+            "low": -0.011814714491503476,
+            "high": 0.13476459551323994
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.06118454688622733,
+            "low": -0.01780946456181589,
+            "high": 0.14017855833427054,
+            "se": 0.0378693171980473,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.057785987958401744,
+            "low": -0.026097085385878464,
+            "high": 0.14246955391351943
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 10,
+            "c": 6,
+            "p": 0.454498291015625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "fixed/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/qwen3-0.6b/dense+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.007902183334913103,
+            "low": -0.013683021560375394,
+            "high": 0.03381287639411593
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.007902183334913103,
+            "low": -0.00851342392416425,
+            "high": 0.024317790593990453,
+            "se": 0.007869556525831644,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.01001642036124795,
+            "low": -0.007902298850574713,
+            "high": 0.03456486042692939
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 0,
+            "p": 0.5,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "fixed/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/any/bm25+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.10041213533514949,
+            "low": 0.0342609817358531,
+            "high": 0.17939471219757613
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.10041213533514949,
+            "low": 0.02885027797968777,
+            "high": 0.1719739926906112,
+            "se": 0.03430638127876116,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.08853311439518335,
+            "low": 0.02531472359058566,
+            "high": 0.16436781609195403
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 8,
+            "c": 1,
+            "p": 0.0390625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/qwen3-0.6b/hybrid",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.1967589740925236,
+            "low": 0.09358963939020819,
+            "high": 0.30223255735841226
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.1967589740925236,
+            "low": 0.09979114155219342,
+            "high": 0.2937268066328538,
+            "se": 0.04648587331068955,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.21779556650246307,
+            "low": 0.10113916256157639,
+            "high": 0.3332933087027914
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 17,
+            "c": 3,
+            "p": 0.0025768280029296875,
+            "p_holm": 0.09018898010253906
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "fixed/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/bge-base/hybrid+rerank",
+          "n": 58,
+          "diff_ndcg@10": {
+            "estimate": 0.02919068951049686,
+            "low": -0.005043191849473009,
+            "high": 0.07758656853352772
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.02919068951049686,
+            "low": -0.00554195072144964,
+            "high": 0.06392332974244336,
+            "se": 0.016650646624451464,
+            "n_clusters": 21
+          },
+          "diff_mrr": {
+            "estimate": 0.02792145593869732,
+            "low": -0.006321839080459771,
+            "high": 0.07619971264367811
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        }
+      ]
+    },
+    "T4": {
+      "n": 27,
+      "n_clusters": 7,
+      "configs": {
+        "structural/any/bm25": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.4074074074074074,
+            "low": 0.24514757074395566,
+            "high": 0.5927329903193531
+          },
+          "recall@1": 0.35185185185185186,
+          "precision@1": 0.4074074074074074,
+          "hit@3": {
+            "estimate": 0.5555555555555556,
+            "low": 0.3731302451322448,
+            "high": 0.72414141822977
+          },
+          "recall@3": 0.5,
+          "precision@3": 0.2716049382716049,
+          "hit@5": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@5": 0.5555555555555556,
+          "precision@5": 0.18518518518518517,
+          "hit@10": {
+            "estimate": 0.7407407407407407,
+            "low": 0.5532142868544692,
+            "high": 0.8682962543809281
+          },
+          "recall@10": 0.6666666666666666,
+          "precision@10": 0.11481481481481481,
+          "mrr": {
+            "estimate": 0.5007201646090534,
+            "low": 0.3391846707818931,
+            "high": 0.6703703703703704
+          },
+          "ndcg@10": {
+            "estimate": 0.48816065586141866,
+            "low": 0.33939274333531055,
+            "high": 0.6472900647206096
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.48816065586141866,
+            "low": 0.1510107650503138,
+            "high": 0.8253105466725235,
+            "se": 0.1377858751443551,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.5925925925925926,
+            "low": 0.2973449425387229,
+            "high": 0.8878402426464622,
+            "se": 0.12066133478233595,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 0.13513598241843283,
+              "p95": 0.2099479897879064
+            },
+            "search": {
+              "p50": 4.909465002128854,
+              "p95": 50.90700398432091
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 5.0946160044986755,
+              "p95": 51.05271999491379
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/any/bm25+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.5185185185185185,
+            "low": 0.3398561575495229,
+            "high": 0.6925677302378153
+          },
+          "recall@1": 0.4074074074074074,
+          "precision@1": 0.5185185185185185,
+          "hit@3": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@3": 0.6111111111111112,
+          "precision@3": 0.38271604938271603,
+          "hit@5": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@5": 0.7222222222222222,
+          "precision@5": 0.2962962962962963,
+          "hit@10": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6330131638145157,
+            "high": 0.9181929285702347
+          },
+          "recall@10": 0.7407407407407407,
+          "precision@10": 0.15185185185185188,
+          "mrr": {
+            "estimate": 0.6145502645502645,
+            "low": 0.45749559082892416,
+            "high": 0.771604938271605
+          },
+          "ndcg@10": {
+            "estimate": 0.574438805365513,
+            "low": 0.43165594199208157,
+            "high": 0.7221342931687312
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.574438805365513,
+            "low": 0.30360626338913455,
+            "high": 0.8452713473418914,
+            "se": 0.11068340767962209,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7777777777777778,
+            "low": 0.621671971841615,
+            "high": 0.9338835837139405,
+            "se": 0.06379706970772833,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 0.13513598241843283,
+              "p95": 0.2099479897879064
+            },
+            "search": {
+              "p50": 4.909465002128854,
+              "p95": 50.90700398432091
+            },
+            "rerank": {
+              "p50": 573.791817005258,
+              "p95": 602.5577929976862
+            },
+            "total": {
+              "p50": 606.7336570122279,
+              "p95": 645.8713540050667
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/bge-base/dense": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.3333333333333333,
+            "low": 0.1864326149871565,
+            "high": 0.5217523949267993
+          },
+          "recall@1": 0.2222222222222222,
+          "precision@1": 0.3333333333333333,
+          "hit@3": {
+            "estimate": 0.5185185185185185,
+            "low": 0.3398561575495229,
+            "high": 0.6925677302378153
+          },
+          "recall@3": 0.3888888888888889,
+          "precision@3": 0.20987654320987653,
+          "hit@5": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@5": 0.46296296296296297,
+          "precision@5": 0.14814814814814814,
+          "hit@10": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@10": 0.5555555555555556,
+          "precision@10": 0.1,
+          "mrr": {
+            "estimate": 0.4351851851851852,
+            "low": 0.2824074074074074,
+            "high": 0.5972222222222222
+          },
+          "ndcg@10": {
+            "estimate": 0.39611592990805694,
+            "low": 0.2708867365632822,
+            "high": 0.5300083434168907
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.39611592990805694,
+            "low": 0.1077812293043478,
+            "high": 0.6844506305117661,
+            "se": 0.11783616171902116,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.5925925925925926,
+            "low": 0.2973449425387229,
+            "high": 0.8878402426464622,
+            "se": 0.12066133478233595,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 8.401841012528166,
+              "p95": 9.952316991984844
+            },
+            "search": {
+              "p50": 4.160996992141008,
+              "p95": 15.76711900997907
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 12.777620024280623,
+              "p95": 24.939658993389457
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/bge-base/dense+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.6296296296296297,
+            "low": 0.4422923441210239,
+            "high": 0.784674870390344
+          },
+          "recall@1": 0.48148148148148145,
+          "precision@1": 0.6296296296296297,
+          "hit@3": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@3": 0.6851851851851852,
+          "precision@3": 0.4074074074074074,
+          "hit@5": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6330131638145157,
+            "high": 0.9181929285702347
+          },
+          "recall@5": 0.7037037037037037,
+          "precision@5": 0.26666666666666666,
+          "hit@10": {
+            "estimate": 0.8518518518518519,
+            "low": 0.6752131457218702,
+            "high": 0.9408407222375568
+          },
+          "recall@10": 0.7222222222222222,
+          "precision@10": 0.14074074074074075,
+          "mrr": {
+            "estimate": 0.7191358024691359,
+            "low": 0.5679012345679012,
+            "high": 0.8611111111111112
+          },
+          "ndcg@10": {
+            "estimate": 0.6301979089372,
+            "low": 0.48688905243615105,
+            "high": 0.7677350082590569
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6301979089372,
+            "low": 0.29782459685308127,
+            "high": 0.9625712210213186,
+            "se": 0.1358337906322992,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6316658257136284,
+            "high": 0.9979638039160011,
+            "se": 0.0748490343105273,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 8.401841012528166,
+              "p95": 9.952316991984844
+            },
+            "search": {
+              "p50": 4.160996992141008,
+              "p95": 15.76711900997907
+            },
+            "rerank": {
+              "p50": 580.7196040113922,
+              "p95": 602.5915920035914
+            },
+            "total": {
+              "p50": 594.5318510348443,
+              "p95": 616.6086859884672
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/qwen3-0.6b/dense": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.3333333333333333,
+            "low": 0.1864326149871565,
+            "high": 0.5217523949267993
+          },
+          "recall@1": 0.25925925925925924,
+          "precision@1": 0.3333333333333333,
+          "hit@3": {
+            "estimate": 0.4444444444444444,
+            "low": 0.27585858177023004,
+            "high": 0.6268697548677551
+          },
+          "recall@3": 0.3888888888888889,
+          "precision@3": 0.18518518518518517,
+          "hit@5": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@5": 0.5185185185185185,
+          "precision@5": 0.15555555555555556,
+          "hit@10": {
+            "estimate": 0.7407407407407407,
+            "low": 0.5532142868544692,
+            "high": 0.8682962543809281
+          },
+          "recall@10": 0.6296296296296297,
+          "precision@10": 0.12222222222222223,
+          "mrr": {
+            "estimate": 0.43214285714285716,
+            "low": 0.2790994268077601,
+            "high": 0.5920690035273367
+          },
+          "ndcg@10": {
+            "estimate": 0.409061461300209,
+            "low": 0.2780491555454575,
+            "high": 0.5526829700487063
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.409061461300209,
+            "low": 0.16073148045544963,
+            "high": 0.6573914421449684,
+            "se": 0.10148709718683115,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.5925925925925926,
+            "low": 0.41624417743387193,
+            "high": 0.7689410077513132,
+            "se": 0.07206978668896563,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 52.72965200128965,
+              "p95": 90.60901499469765
+            },
+            "search": {
+              "p50": 6.06169001548551,
+              "p95": 12.47449399670586
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 59.45993398199789,
+              "p95": 102.26468899054453
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/qwen3-0.6b/dense+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.5555555555555556,
+            "low": 0.3731302451322448,
+            "high": 0.72414141822977
+          },
+          "recall@1": 0.42592592592592593,
+          "precision@1": 0.5555555555555556,
+          "hit@3": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6330131638145157,
+            "high": 0.9181929285702347
+          },
+          "recall@3": 0.7037037037037037,
+          "precision@3": 0.4074074074074074,
+          "hit@5": {
+            "estimate": 0.8888888888888888,
+            "low": 0.7194219918172018,
+            "high": 0.9614796517169015
+          },
+          "recall@5": 0.7592592592592593,
+          "precision@5": 0.2814814814814815,
+          "hit@10": {
+            "estimate": 0.8888888888888888,
+            "low": 0.7194219918172018,
+            "high": 0.9614796517169015
+          },
+          "recall@10": 0.7777777777777778,
+          "precision@10": 0.15185185185185188,
+          "mrr": {
+            "estimate": 0.6876543209876543,
+            "low": 0.5444444444444445,
+            "high": 0.8234567901234568
+          },
+          "ndcg@10": {
+            "estimate": 0.6201652266748716,
+            "low": 0.490535597045242,
+            "high": 0.7500672416914231
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6201652266748716,
+            "low": 0.32719961507806467,
+            "high": 0.9131308382716785,
+            "se": 0.11972871497586647,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8888888888888888,
+            "low": 0.7658363920246213,
+            "high": 1.0119413857531563,
+            "se": 0.05028889651529041,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 52.72965200128965,
+              "p95": 90.60901499469765
+            },
+            "search": {
+              "p50": 6.06169001548551,
+              "p95": 12.47449399670586
+            },
+            "rerank": {
+              "p50": 585.7235820149072,
+              "p95": 597.5743720191531
+            },
+            "total": {
+              "p50": 647.2935670171864,
+              "p95": 687.3053080053069
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/bge-base/hybrid": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.3333333333333333,
+            "low": 0.1864326149871565,
+            "high": 0.5217523949267993
+          },
+          "recall@1": 0.25925925925925924,
+          "precision@1": 0.3333333333333333,
+          "hit@3": {
+            "estimate": 0.6296296296296297,
+            "low": 0.4422923441210239,
+            "high": 0.784674870390344
+          },
+          "recall@3": 0.5185185185185185,
+          "precision@3": 0.2839506172839506,
+          "hit@5": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@5": 0.5925925925925926,
+          "precision@5": 0.20740740740740743,
+          "hit@10": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@10": 0.6666666666666666,
+          "precision@10": 0.11851851851851852,
+          "mrr": {
+            "estimate": 0.48677248677248675,
+            "low": 0.3399360670194004,
+            "high": 0.6410934744268078
+          },
+          "ndcg@10": {
+            "estimate": 0.4691348219666099,
+            "low": 0.3378940931129381,
+            "high": 0.6091298541806699
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.4691348219666099,
+            "low": 0.18883509795492787,
+            "high": 0.7494345459782918,
+            "se": 0.11455244040790515,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7037037037037037,
+            "low": 0.43239844961336427,
+            "high": 0.9750089577940432,
+            "se": 0.11087659490610098,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 12.880223017418757,
+              "p95": 27.738344011595473
+            },
+            "search": {
+              "p50": 5.993249011225998,
+              "p95": 12.174773990409449
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 19.032893993426114,
+              "p95": 36.048934009158984
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/bge-base/hybrid+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.6296296296296297,
+            "low": 0.4422923441210239,
+            "high": 0.784674870390344
+          },
+          "recall@1": 0.48148148148148145,
+          "precision@1": 0.6296296296296297,
+          "hit@3": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@3": 0.7037037037037037,
+          "precision@3": 0.4444444444444444,
+          "hit@5": {
+            "estimate": 0.8518518518518519,
+            "low": 0.6752131457218702,
+            "high": 0.9408407222375568
+          },
+          "recall@5": 0.7777777777777778,
+          "precision@5": 0.30370370370370375,
+          "hit@10": {
+            "estimate": 0.8888888888888888,
+            "low": 0.7194219918172018,
+            "high": 0.9614796517169015
+          },
+          "recall@10": 0.7962962962962963,
+          "precision@10": 0.16296296296296298,
+          "mrr": {
+            "estimate": 0.725,
+            "low": 0.5777777777777778,
+            "high": 0.8638888888888888
+          },
+          "ndcg@10": {
+            "estimate": 0.6621659685437015,
+            "low": 0.5228007378570788,
+            "high": 0.7949486941547561
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6621659685437015,
+            "low": 0.342264482971114,
+            "high": 0.9820674541162889,
+            "se": 0.1307368246317891,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8518518518518519,
+            "low": 0.7161992248066822,
+            "high": 0.9875044788970215,
+            "se": 0.05543829745305049,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 12.880223017418757,
+              "p95": 27.738344011595473
+            },
+            "search": {
+              "p50": 5.993249011225998,
+              "p95": 12.174773990409449
+            },
+            "rerank": {
+              "p50": 602.5388370035216,
+              "p95": 612.0664739864878
+            },
+            "total": {
+              "p50": 622.8359669912606,
+              "p95": 633.9680090022739
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/qwen3-0.6b/hybrid": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.3333333333333333,
+            "low": 0.1864326149871565,
+            "high": 0.5217523949267993
+          },
+          "recall@1": 0.2962962962962963,
+          "precision@1": 0.3333333333333333,
+          "hit@3": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@3": 0.5,
+          "precision@3": 0.2716049382716049,
+          "hit@5": {
+            "estimate": 0.6666666666666666,
+            "low": 0.47824760507320074,
+            "high": 0.8135673850128435
+          },
+          "recall@5": 0.5925925925925926,
+          "precision@5": 0.2,
+          "hit@10": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6330131638145157,
+            "high": 0.9181929285702347
+          },
+          "recall@10": 0.7037037037037037,
+          "precision@10": 0.12962962962962962,
+          "mrr": {
+            "estimate": 0.4818342151675485,
+            "low": 0.3377425044091711,
+            "high": 0.6380158730158728
+          },
+          "ndcg@10": {
+            "estimate": 0.46791748930314153,
+            "low": 0.339130385694992,
+            "high": 0.6048288215602291
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.46791748930314153,
+            "low": 0.16857410558768304,
+            "high": 0.7672608730186,
+            "se": 0.1223351726280566,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.6666666666666666,
+            "low": 0.35369817704881046,
+            "high": 0.9796351562845228,
+            "se": 0.12790345899522676,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 46.471587993437424,
+              "p95": 76.58806300605647
+            },
+            "search": {
+              "p50": 5.894124013138935,
+              "p95": 11.779374995967373
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 52.762778010219336,
+              "p95": 81.72233801451512
+            }
+          },
+          "n_unreachable": 0
+        },
+        "structural/qwen3-0.6b/hybrid+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.5555555555555556,
+            "low": 0.3731302451322448,
+            "high": 0.72414141822977
+          },
+          "recall@1": 0.42592592592592593,
+          "precision@1": 0.5555555555555556,
+          "hit@3": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@3": 0.7037037037037037,
+          "precision@3": 0.4444444444444444,
+          "hit@5": {
+            "estimate": 0.8518518518518519,
+            "low": 0.6752131457218702,
+            "high": 0.9408407222375568
+          },
+          "recall@5": 0.7962962962962963,
+          "precision@5": 0.3185185185185185,
+          "hit@10": {
+            "estimate": 0.8888888888888888,
+            "low": 0.7194219918172018,
+            "high": 0.9614796517169015
+          },
+          "recall@10": 0.8333333333333334,
+          "precision@10": 0.17407407407407408,
+          "mrr": {
+            "estimate": 0.6895061728395062,
+            "low": 0.5475308641975308,
+            "high": 0.8253086419753086
+          },
+          "ndcg@10": {
+            "estimate": 0.6420031963062,
+            "low": 0.5109579877993736,
+            "high": 0.7703562116471397
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6420031963062,
+            "low": 0.36835322268058057,
+            "high": 0.9156531699318193,
+            "se": 0.11183483111480738,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8518518518518519,
+            "low": 0.65803331840419,
+            "high": 1.0456703852995137,
+            "se": 0.07920944653440161,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 46.471587993437424,
+              "p95": 76.58806300605647
+            },
+            "search": {
+              "p50": 5.894124013138935,
+              "p95": 11.779374995967373
+            },
+            "rerank": {
+              "p50": 611.2077489960939,
+              "p95": 622.8671630087774
+            },
+            "total": {
+              "p50": 668.9700839924626,
+              "p95": 696.045225020498
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/any/bm25": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.2962962962962963,
+            "low": 0.15853040469779772,
+            "high": 0.48480682964148153
+          },
+          "recall@1": 0.18518518518518517,
+          "precision@1": 0.2962962962962963,
+          "hit@3": {
+            "estimate": 0.5555555555555556,
+            "low": 0.3731302451322448,
+            "high": 0.72414141822977
+          },
+          "recall@3": 0.4074074074074074,
+          "precision@3": 0.2839506172839506,
+          "hit@5": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@5": 0.5,
+          "precision@5": 0.2222222222222222,
+          "hit@10": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@10": 0.5925925925925926,
+          "precision@10": 0.12962962962962962,
+          "mrr": {
+            "estimate": 0.4293650793650794,
+            "low": 0.2818342151675485,
+            "high": 0.5855379188712523
+          },
+          "ndcg@10": {
+            "estimate": 0.42843032145061505,
+            "low": 0.29982610022859896,
+            "high": 0.5639241270883251
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.42843032145061505,
+            "low": 0.1525453352071729,
+            "high": 0.7043153076940571,
+            "se": 0.11274823247692713,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.5925925925925926,
+            "low": 0.21318072726110093,
+            "high": 0.9720044579240842,
+            "se": 0.15505743092214547,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 0.1600880059413612,
+              "p95": 0.37363101728260517
+            },
+            "search": {
+              "p50": 5.151538993231952,
+              "p95": 51.07826998573728
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 5.324589990777895,
+              "p95": 51.22218097676523
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/any/bm25+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@1": 0.42592592592592593,
+          "precision@1": 0.5925925925925926,
+          "hit@3": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@3": 0.6111111111111112,
+          "precision@3": 0.4444444444444444,
+          "hit@5": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6330131638145157,
+            "high": 0.9181929285702347
+          },
+          "recall@5": 0.7222222222222222,
+          "precision@5": 0.32592592592592595,
+          "hit@10": {
+            "estimate": 0.8888888888888888,
+            "low": 0.7194219918172018,
+            "high": 0.9614796517169015
+          },
+          "recall@10": 0.8148148148148148,
+          "precision@10": 0.1888888888888889,
+          "mrr": {
+            "estimate": 0.7006172839506173,
+            "low": 0.5524691358024691,
+            "high": 0.8395061728395062
+          },
+          "ndcg@10": {
+            "estimate": 0.6566015037363935,
+            "low": 0.5286994851350821,
+            "high": 0.7785702141458261
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6566015037363935,
+            "low": 0.4548244867961573,
+            "high": 0.8583785206766297,
+            "se": 0.08246190676865581,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6316658257136284,
+            "high": 0.9979638039160011,
+            "se": 0.0748490343105273,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 0.1600880059413612,
+              "p95": 0.37363101728260517
+            },
+            "search": {
+              "p50": 5.151538993231952,
+              "p95": 51.07826998573728
+            },
+            "rerank": {
+              "p50": 616.195644979598,
+              "p95": 641.3467219972517
+            },
+            "total": {
+              "p50": 627.9795469599776,
+              "p95": 671.8304689857177
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/bge-base/dense": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.25925925925925924,
+            "low": 0.13170374561907194,
+            "high": 0.4467857131455307
+          },
+          "recall@1": 0.14814814814814814,
+          "precision@1": 0.25925925925925924,
+          "hit@3": {
+            "estimate": 0.4444444444444444,
+            "low": 0.27585858177023004,
+            "high": 0.6268697548677551
+          },
+          "recall@3": 0.35185185185185186,
+          "precision@3": 0.24691358024691357,
+          "hit@5": {
+            "estimate": 0.48148148148148145,
+            "low": 0.30743226976218474,
+            "high": 0.6601438424504771
+          },
+          "recall@5": 0.37037037037037035,
+          "precision@5": 0.17777777777777778,
+          "hit@10": {
+            "estimate": 0.6296296296296297,
+            "low": 0.4422923441210239,
+            "high": 0.784674870390344
+          },
+          "recall@10": 0.48148148148148145,
+          "precision@10": 0.10740740740740741,
+          "mrr": {
+            "estimate": 0.38064373897707227,
+            "low": 0.23214065255731922,
+            "high": 0.5368650793650793
+          },
+          "ndcg@10": {
+            "estimate": 0.36053492592307507,
+            "low": 0.2365591617396854,
+            "high": 0.49075324598133124
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.36053492592307507,
+            "low": 0.06711226779643248,
+            "high": 0.6539575840497176,
+            "se": 0.11991550001661969,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.48148148148148145,
+            "low": 0.14386485542597283,
+            "high": 0.8190981075369901,
+            "se": 0.13797661975339584,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 11.179415014339611,
+              "p95": 20.08627899340354
+            },
+            "search": {
+              "p50": 4.988398985005915,
+              "p95": 11.688127997331321
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 16.257581999525428,
+              "p95": 30.27912200195715
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/bge-base/dense+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.5185185185185185,
+            "low": 0.3398561575495229,
+            "high": 0.6925677302378153
+          },
+          "recall@1": 0.37037037037037035,
+          "precision@1": 0.5185185185185185,
+          "hit@3": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@3": 0.5925925925925926,
+          "precision@3": 0.4074074074074074,
+          "hit@5": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@5": 0.6111111111111112,
+          "precision@5": 0.2518518518518518,
+          "hit@10": {
+            "estimate": 0.7407407407407407,
+            "low": 0.5532142868544692,
+            "high": 0.8682962543809281
+          },
+          "recall@10": 0.6296296296296297,
+          "precision@10": 0.13703703703703704,
+          "mrr": {
+            "estimate": 0.6049382716049384,
+            "low": 0.4382716049382716,
+            "high": 0.7654320987654321
+          },
+          "ndcg@10": {
+            "estimate": 0.5508358400150658,
+            "low": 0.4003379419943092,
+            "high": 0.7021613257761955
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.5508358400150658,
+            "low": 0.2286938919095593,
+            "high": 0.8729777881205723,
+            "se": 0.13165245325644537,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7037037037037037,
+            "low": 0.43239844961336427,
+            "high": 0.9750089577940432,
+            "se": 0.11087659490610098,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 11.179415014339611,
+              "p95": 20.08627899340354
+            },
+            "search": {
+              "p50": 4.988398985005915,
+              "p95": 11.688127997331321
+            },
+            "rerank": {
+              "p50": 618.350789998658,
+              "p95": 631.5403430198785
+            },
+            "total": {
+              "p50": 633.4746640059166,
+              "p95": 653.7498670222703
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/qwen3-0.6b/dense": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.2962962962962963,
+            "low": 0.15853040469779772,
+            "high": 0.48480682964148153
+          },
+          "recall@1": 0.18518518518518517,
+          "precision@1": 0.2962962962962963,
+          "hit@3": {
+            "estimate": 0.48148148148148145,
+            "low": 0.30743226976218474,
+            "high": 0.6601438424504771
+          },
+          "recall@3": 0.37037037037037035,
+          "precision@3": 0.2716049382716049,
+          "hit@5": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@5": 0.48148148148148145,
+          "precision@5": 0.21481481481481482,
+          "hit@10": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@10": 0.48148148148148145,
+          "precision@10": 0.1111111111111111,
+          "mrr": {
+            "estimate": 0.4166666666666667,
+            "low": 0.2672685185185186,
+            "high": 0.5703703703703703
+          },
+          "ndcg@10": {
+            "estimate": 0.3829684743494478,
+            "low": 0.25619450950756734,
+            "high": 0.512667858899565
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.3829684743494478,
+            "low": 0.10942268093845015,
+            "high": 0.6565142677604454,
+            "se": 0.11179225491224701,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5177768735492563,
+            "high": 0.8896305338581512,
+            "se": 0.07598427792462041,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 35.15703199082054,
+              "p95": 39.93191197514534
+            },
+            "search": {
+              "p50": 4.401800018968061,
+              "p95": 16.756802011514083
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 40.894499979913235,
+              "p95": 54.86927001038566
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/qwen3-0.6b/dense+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.5555555555555556,
+            "low": 0.3731302451322448,
+            "high": 0.72414141822977
+          },
+          "recall@1": 0.3888888888888889,
+          "precision@1": 0.5555555555555556,
+          "hit@3": {
+            "estimate": 0.7407407407407407,
+            "low": 0.5532142868544692,
+            "high": 0.8682962543809281
+          },
+          "recall@3": 0.5925925925925926,
+          "precision@3": 0.4444444444444444,
+          "hit@5": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@5": 0.6666666666666666,
+          "precision@5": 0.30370370370370375,
+          "hit@10": {
+            "estimate": 0.8888888888888888,
+            "low": 0.7194219918172018,
+            "high": 0.9614796517169015
+          },
+          "recall@10": 0.7407407407407407,
+          "precision@10": 0.1814814814814815,
+          "mrr": {
+            "estimate": 0.6596707818930041,
+            "low": 0.5065843621399176,
+            "high": 0.8078189300411522
+          },
+          "ndcg@10": {
+            "estimate": 0.599543953024329,
+            "low": 0.47116275007080843,
+            "high": 0.7310267837953928
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.599543953024329,
+            "low": 0.3652496125093033,
+            "high": 0.8338382935393546,
+            "se": 0.09575103427015269,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5742988372100232,
+            "high": 0.9812567183455324,
+            "se": 0.08315744617957574,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 35.15703199082054,
+              "p95": 39.93191197514534
+            },
+            "search": {
+              "p50": 4.401800018968061,
+              "p95": 16.756802011514083
+            },
+            "rerank": {
+              "p50": 624.4366540049668,
+              "p95": 634.0254429960623
+            },
+            "total": {
+              "p50": 662.2807210369501,
+              "p95": 689.5876999769825
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/bge-base/hybrid": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.3333333333333333,
+            "low": 0.1864326149871565,
+            "high": 0.5217523949267993
+          },
+          "recall@1": 0.2037037037037037,
+          "precision@1": 0.3333333333333333,
+          "hit@3": {
+            "estimate": 0.48148148148148145,
+            "low": 0.30743226976218474,
+            "high": 0.6601438424504771
+          },
+          "recall@3": 0.37037037037037035,
+          "precision@3": 0.25925925925925924,
+          "hit@5": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@5": 0.48148148148148145,
+          "precision@5": 0.21481481481481482,
+          "hit@10": {
+            "estimate": 0.7037037037037037,
+            "low": 0.5151931703585185,
+            "high": 0.8414695953022023
+          },
+          "recall@10": 0.5740740740740741,
+          "precision@10": 0.13703703703703704,
+          "mrr": {
+            "estimate": 0.4494268077601411,
+            "low": 0.2944389329805997,
+            "high": 0.6092614638447972
+          },
+          "ndcg@10": {
+            "estimate": 0.4350825996622174,
+            "low": 0.30117007063363627,
+            "high": 0.5727217159333344
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.4350825996622174,
+            "low": 0.14232883299482485,
+            "high": 0.7278363663296099,
+            "se": 0.11964213853081994,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.5925925925925926,
+            "low": 0.21318072726110093,
+            "high": 0.9720044579240842,
+            "se": 0.15505743092214547,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 13.441998016787693,
+              "p95": 23.74207301181741
+            },
+            "search": {
+              "p50": 5.420181027147919,
+              "p95": 10.467928979778662
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 21.793672029161826,
+              "p95": 31.765428982907906
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/bge-base/hybrid+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.5555555555555556,
+            "low": 0.3731302451322448,
+            "high": 0.72414141822977
+          },
+          "recall@1": 0.4074074074074074,
+          "precision@1": 0.5555555555555556,
+          "hit@3": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@3": 0.6111111111111112,
+          "precision@3": 0.4567901234567901,
+          "hit@5": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6330131638145157,
+            "high": 0.9181929285702347
+          },
+          "recall@5": 0.6851851851851852,
+          "precision@5": 0.3185185185185185,
+          "hit@10": {
+            "estimate": 0.8888888888888888,
+            "low": 0.7194219918172018,
+            "high": 0.9614796517169015
+          },
+          "recall@10": 0.7592592592592593,
+          "precision@10": 0.1814814814814815,
+          "mrr": {
+            "estimate": 0.6812169312169313,
+            "low": 0.5352733686067019,
+            "high": 0.8231922398589064
+          },
+          "ndcg@10": {
+            "estimate": 0.6235661653259034,
+            "low": 0.49326180991772567,
+            "high": 0.751139191810644
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6235661653259034,
+            "low": 0.3965791149547268,
+            "high": 0.8505532156970799,
+            "se": 0.09276470268635258,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6316658257136284,
+            "high": 0.9979638039160011,
+            "se": 0.07484903431052731,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 13.441998016787693,
+              "p95": 23.74207301181741
+            },
+            "search": {
+              "p50": 5.420181027147919,
+              "p95": 10.467928979778662
+            },
+            "rerank": {
+              "p50": 626.3299760175869,
+              "p95": 637.7525930001866
+            },
+            "total": {
+              "p50": 645.0127249700017,
+              "p95": 666.5109760069754
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/qwen3-0.6b/hybrid": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.2222222222222222,
+            "low": 0.10607239452360043,
+            "high": 0.4075692886663258
+          },
+          "recall@1": 0.12962962962962962,
+          "precision@1": 0.2222222222222222,
+          "hit@3": {
+            "estimate": 0.5185185185185185,
+            "low": 0.3398561575495229,
+            "high": 0.6925677302378153
+          },
+          "recall@3": 0.3888888888888889,
+          "precision@3": 0.2962962962962963,
+          "hit@5": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@5": 0.46296296296296297,
+          "precision@5": 0.22962962962962963,
+          "hit@10": {
+            "estimate": 0.7407407407407407,
+            "low": 0.5532142868544692,
+            "high": 0.8682962543809281
+          },
+          "recall@10": 0.5925925925925926,
+          "precision@10": 0.14074074074074075,
+          "mrr": {
+            "estimate": 0.3991181657848324,
+            "low": 0.2638888888888889,
+            "high": 0.5429023368606701
+          },
+          "ndcg@10": {
+            "estimate": 0.4100659363588779,
+            "low": 0.29133649456166927,
+            "high": 0.532400392820854
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.4100659363588779,
+            "low": 0.16253126578230281,
+            "high": 0.657600606935453,
+            "se": 0.10116207106551332,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.5925925925925926,
+            "low": 0.2973449425387229,
+            "high": 0.8878402426464622,
+            "se": 0.12066133478233595,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 36.8843000032939,
+              "p95": 48.76071598846465
+            },
+            "search": {
+              "p50": 5.266389984171838,
+              "p95": 16.92565600387752
+            },
+            "rerank": {
+              "p50": 0.0,
+              "p95": 0.0
+            },
+            "total": {
+              "p50": 48.639453045325354,
+              "p95": 59.246117976726964
+            }
+          },
+          "n_unreachable": 0
+        },
+        "fixed/qwen3-0.6b/hybrid+rerank": {
+          "n": 27,
+          "hit@1": {
+            "estimate": 0.5925925925925926,
+            "low": 0.40726700968064694,
+            "high": 0.7548524292560443
+          },
+          "recall@1": 0.42592592592592593,
+          "precision@1": 0.5925925925925926,
+          "hit@3": {
+            "estimate": 0.7777777777777778,
+            "low": 0.5924307113336743,
+            "high": 0.8939276054763997
+          },
+          "recall@3": 0.6111111111111112,
+          "precision@3": 0.4444444444444444,
+          "hit@5": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6330131638145157,
+            "high": 0.9181929285702347
+          },
+          "recall@5": 0.7037037037037037,
+          "precision@5": 0.32592592592592595,
+          "hit@10": {
+            "estimate": 0.9259259259259259,
+            "low": 0.7663040731697686,
+            "high": 0.9794453459390113
+          },
+          "recall@10": 0.8148148148148148,
+          "precision@10": 0.1962962962962963,
+          "mrr": {
+            "estimate": 0.6963403880070547,
+            "low": 0.5466490299823634,
+            "high": 0.837742504409171
+          },
+          "ndcg@10": {
+            "estimate": 0.6504923937720671,
+            "low": 0.5233520001067967,
+            "high": 0.7725112829295795
+          },
+          "ndcg@10_cluster": {
+            "estimate": 0.6504923937720671,
+            "low": 0.43979126856454936,
+            "high": 0.861193518979585,
+            "se": 0.08610899698283975,
+            "n_clusters": 7
+          },
+          "hit@5_cluster": {
+            "estimate": 0.8148148148148148,
+            "low": 0.6316658257136284,
+            "high": 0.9979638039160011,
+            "se": 0.07484903431052731,
+            "n_clusters": 7
+          },
+          "latency_ms": {
+            "encode": {
+              "p50": 36.8843000032939,
+              "p95": 48.76071598846465
+            },
+            "search": {
+              "p50": 5.266389984171838,
+              "p95": 16.92565600387752
+            },
+            "rerank": {
+              "p50": 628.1077780004125,
+              "p95": 656.1558129906189
+            },
+            "total": {
+              "p50": 672.9527120187413,
+              "p95": 713.2380459515844
+            }
+          },
+          "n_unreachable": 0
+        }
+      },
+      "comparisons": [
+        {
+          "family": "structural vs fixed",
+          "a": "structural/any/bm25",
+          "b": "fixed/any/bm25",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.05973033441080363,
+            "low": -0.05316683451896405,
+            "high": 0.16712392517886968
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.05973033441080363,
+            "low": -0.13168932928082885,
+            "high": 0.2511499981024361,
+            "se": 0.07822908030056819,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.07135508524397415,
+            "low": -0.08179894179894172,
+            "high": 0.22178975602586679
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 3,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/any/bm25+rerank",
+          "b": "structural/any/bm25",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.08627814950409424,
+            "low": 0.01938859866594216,
+            "high": 0.16722583265213958
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.08627814950409424,
+            "low": 0.004447708246002047,
+            "high": 0.16810859076218643,
+            "se": 0.03344233312687641,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.11383009994121107,
+            "low": 0.02905533509700177,
+            "high": 0.21208259847148733
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 5,
+            "c": 0,
+            "p": 0.0625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/any/bm25+rerank",
+          "b": "fixed/any/bm25+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.08216269837088055,
+            "low": -0.20394598750215595,
+            "high": 0.030155721223831495
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.08216269837088055,
+            "low": -0.18403993807464689,
+            "high": 0.019714541332885777,
+            "se": 0.04163502647473595,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.08606701940035275,
+            "low": -0.24956128747795417,
+            "high": 0.06701940035273368
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 3,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/bge-base/dense",
+          "b": "fixed/bge-base/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.03558100398498178,
+            "low": -0.05193748329913052,
+            "high": 0.12944590286955224
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.03558100398498178,
+            "low": -0.03357728437582706,
+            "high": 0.10473929234579062,
+            "se": 0.028263498061218566,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.05454144620811286,
+            "low": -0.06671075837742504,
+            "high": 0.19008377425044082
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 3,
+            "p": 0.5078125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/bge-base/dense+rerank",
+          "b": "structural/bge-base/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.2340819790291432,
+            "low": 0.13488155910361121,
+            "high": 0.3454685889640226
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.2340819790291432,
+            "low": 0.07705463015331518,
+            "high": 0.3911093279049712,
+            "se": 0.06417368439420919,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.28395061728395066,
+            "low": 0.15895061728395063,
+            "high": 0.42283950617283955
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 0,
+            "p": 0.03125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/bge-base/dense+rerank",
+          "b": "fixed/bge-base/dense+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.07936206892213428,
+            "low": -0.023469684488037188,
+            "high": 0.18213791366235454
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.07936206892213428,
+            "low": 0.008342942313375692,
+            "high": 0.15038119553089285,
+            "se": 0.02902398244363676,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.11419753086419752,
+            "low": -0.03402777777777711,
+            "high": 0.271604938271605
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 1,
+            "p": 0.375,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/qwen3-0.6b/dense",
+          "b": "fixed/qwen3-0.6b/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.026092986950761184,
+            "low": -0.08959016934787264,
+            "high": 0.15380063010971795
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.026092986950761184,
+            "low": -0.15662679790632578,
+            "high": 0.20881277180784813,
+            "se": 0.0746736278103305,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.01547619047619047,
+            "low": -0.14188822751322752,
+            "high": 0.18241512345679
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 5,
+            "p": 0.453125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "structural/qwen3-0.6b/dense",
+          "b": "structural/bge-base/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.012945531392152198,
+            "low": -0.0907607545294259,
+            "high": 0.11891221228550661
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.012945531392152198,
+            "low": -0.10477291850016804,
+            "high": 0.13066398128447243,
+            "se": 0.04810898677745031,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.00304232804232804,
+            "low": -0.14286155202821865,
+            "high": 0.13703703703703704
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 3,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/qwen3-0.6b/dense+rerank",
+          "b": "structural/qwen3-0.6b/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.2111037653746626,
+            "low": 0.12690928842973198,
+            "high": 0.30645389656447214
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.2111037653746626,
+            "low": 0.09796437352090766,
+            "high": 0.32424315722841757,
+            "se": 0.04623762470266914,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.2555114638447971,
+            "low": 0.14135692239858907,
+            "high": 0.37958664021164024
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 8,
+            "c": 0,
+            "p": 0.0078125,
+            "p_holm": 0.34375
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/qwen3-0.6b/dense+rerank",
+          "b": "fixed/qwen3-0.6b/dense+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.020621273650542775,
+            "low": -0.07737705616918163,
+            "high": 0.11608662975320987
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.020621273650542775,
+            "low": -0.06973901710306993,
+            "high": 0.11098156440415549,
+            "se": 0.0369282983002966,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.027983539094650206,
+            "low": -0.10290123456790107,
+            "high": 0.1609053497942387
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 0,
+            "p": 0.25,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "structural/qwen3-0.6b/dense+rerank",
+          "b": "structural/bge-base/dense+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.010032682262328382,
+            "low": -0.11327694022235328,
+            "high": 0.07125441370323692
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.010032682262328382,
+            "low": -0.0953930996192151,
+            "high": 0.07532773509455834,
+            "se": 0.034884958081732365,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.031481481481481485,
+            "low": -0.13333333333333333,
+            "high": 0.05185185185185184
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 1,
+            "p": 0.625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "structural/bge-base/hybrid",
+          "b": "structural/bge-base/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.07301889205855307,
+            "low": -0.0010760709310949198,
+            "high": 0.15677307810598057
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.07301889205855307,
+            "low": -0.030611931205066487,
+            "high": 0.1766497153221726,
+            "se": 0.04235167818371871,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.05158730158730159,
+            "low": -0.05026455026455027,
+            "high": 0.167989417989418
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 1,
+            "p": 0.375,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "structural/bge-base/hybrid",
+          "b": "structural/any/bm25",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.019025833894808743,
+            "low": -0.08953132566794791,
+            "high": 0.048765419798311054
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.019025833894808743,
+            "low": -0.13379689092307212,
+            "high": 0.09574522313345463,
+            "se": 0.04690445100200842,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.01394767783656673,
+            "low": -0.11014109347442681,
+            "high": 0.07874779541446207
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 1,
+            "p": 0.375,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/bge-base/hybrid",
+          "b": "fixed/bge-base/hybrid",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.034052222304392504,
+            "low": -0.06103932419412951,
+            "high": 0.12643842408047873
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.034052222304392504,
+            "low": -0.04500340411204655,
+            "high": 0.11310784872083156,
+            "se": 0.03230832626007623,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.03734567901234568,
+            "low": -0.08112874779541447,
+            "high": 0.1602303791887125
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 3,
+            "p": 0.5078125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "structural/bge-base/hybrid+rerank",
+          "b": "structural/bge-base/dense+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.031968059606501315,
+            "low": 0.0020480806537377435,
+            "high": 0.07034265930474527
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.031968059606501315,
+            "low": -0.030358727842608617,
+            "high": 0.09429484705561125,
+            "se": 0.025471611255609997,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.005864197530864198,
+            "low": -0.007098765432098764,
+            "high": 0.02623456790123457
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 1,
+            "c": 0,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "structural/bge-base/hybrid+rerank",
+          "b": "structural/any/bm25+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.08772716317818843,
+            "low": -0.03330547856555543,
+            "high": 0.22191373164154352
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.08772716317818843,
+            "low": -0.09779480731712317,
+            "high": 0.2732491336735,
+            "se": 0.07581882053025354,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.11044973544973546,
+            "low": -0.01917989417989418,
+            "high": 0.2585978835978836
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 1,
+            "p": 0.625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/bge-base/hybrid+rerank",
+          "b": "structural/bge-base/hybrid",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.19303114657709142,
+            "low": 0.10589621663098593,
+            "high": 0.2962054483689507
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.19303114657709142,
+            "low": 0.06256797346843657,
+            "high": 0.32349431968574627,
+            "se": 0.05331747976438443,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.23822751322751326,
+            "low": 0.13483245149911818,
+            "high": 0.35339506172839513
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 0,
+            "p": 0.125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/bge-base/hybrid+rerank",
+          "b": "fixed/bge-base/hybrid+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.03859980321779809,
+            "low": -0.07035159866718302,
+            "high": 0.14606795138502598
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.03859980321779809,
+            "low": -0.11868554750646783,
+            "high": 0.19588515394206402,
+            "se": 0.06427912417468888,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.043783068783068785,
+            "low": -0.09726631393298059,
+            "high": 0.18628858024691355
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 2,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "structural/qwen3-0.6b/hybrid",
+          "b": "structural/qwen3-0.6b/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.0588560280029325,
+            "low": -0.027011183431911813,
+            "high": 0.14454676786737344
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.0588560280029325,
+            "low": -0.037574078270046,
+            "high": 0.155286134275911,
+            "se": 0.03940890074477189,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.049691358024691365,
+            "low": -0.048368606701940035,
+            "high": 0.14448853615520282
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 2,
+            "p": 0.6875,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "structural/qwen3-0.6b/hybrid",
+          "b": "structural/any/bm25",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.020243166558277112,
+            "low": -0.08090508340419238,
+            "high": 0.03987174072841086
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.020243166558277112,
+            "low": -0.11229240867770382,
+            "high": 0.0718060755611496,
+            "se": 0.037618536228166244,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.018885949441505,
+            "low": -0.09172839506172836,
+            "high": 0.05144290123456787
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 1,
+            "p": 0.625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/qwen3-0.6b/hybrid",
+          "b": "fixed/qwen3-0.6b/hybrid",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.0578515529442637,
+            "low": -0.0356257525897439,
+            "high": 0.15354408529535918
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.0578515529442637,
+            "low": -0.09557221992488668,
+            "high": 0.21127532581341407,
+            "se": 0.06270098074736902,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.08271604938271605,
+            "low": -0.06600749559082891,
+            "high": 0.2321494708994708
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 2,
+            "p": 0.6875,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "structural/qwen3-0.6b/hybrid",
+          "b": "structural/bge-base/hybrid",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.0012173326634683677,
+            "low": -0.04714361272620567,
+            "high": 0.044594563706219364
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.0012173326634683677,
+            "low": -0.06673771577045363,
+            "high": 0.0643030504435169,
+            "se": 0.02677676479286593,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.004938271604938271,
+            "low": -0.0740299823633157,
+            "high": 0.058333333333333334
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 0,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "structural/qwen3-0.6b/dense+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.02183796963132823,
+            "low": -0.00208780843901467,
+            "high": 0.05370655942885443
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.02183796963132823,
+            "low": 0.0017757451955950042,
+            "high": 0.041900194067061455,
+            "se": 0.008198997616667536,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.0018518518518518526,
+            "low": -0.009876543209876545,
+            "high": 0.017283950617283956
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 0,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "structural/any/bm25+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.06756439094068699,
+            "low": -0.01070031990247815,
+            "high": 0.17435005343877588
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.06756439094068699,
+            "low": -0.035388351622634026,
+            "high": 0.170517133504008,
+            "se": 0.04207456125366615,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.07495590828924162,
+            "low": -0.018518518518518517,
+            "high": 0.19312169312169308
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 0,
+            "p": 0.5,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "structural/qwen3-0.6b/hybrid",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.17408570700305834,
+            "low": 0.09918761184384987,
+            "high": 0.25658903673779376
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.17408570700305834,
+            "low": 0.09398314318322654,
+            "high": 0.25418827082289014,
+            "se": 0.032736186954323496,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.2076719576719577,
+            "low": 0.11419753086419754,
+            "high": 0.3079805996472664
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 5,
+            "c": 0,
+            "p": 0.0625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "structural vs fixed",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/qwen3-0.6b/hybrid+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.008489197465867244,
+            "low": -0.13566853038717408,
+            "high": 0.11171873553227303
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.008489197465867244,
+            "low": -0.14500043164916782,
+            "high": 0.12802203671743334,
+            "se": 0.055789191637378825,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.006834215167548493,
+            "low": -0.1623963844797178,
+            "high": 0.14807539682539658
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 2,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "structural/qwen3-0.6b/hybrid+rerank",
+          "b": "structural/bge-base/hybrid+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.020162772237501462,
+            "low": -0.12124893344446652,
+            "high": 0.06037930656494813
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.020162772237501462,
+            "low": -0.15290549479557367,
+            "high": 0.11257995032057075,
+            "se": 0.054249082367212445,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.035493827160493825,
+            "low": -0.12962962962962962,
+            "high": 0.03858024691358025
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 1,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/any/bm25+rerank",
+          "b": "fixed/any/bm25",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.2281711822857784,
+            "low": 0.10951698512337243,
+            "high": 0.3510883039862991
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.2281711822857784,
+            "low": 0.06194124958669728,
+            "high": 0.3944011149848595,
+            "se": 0.06793458155074017,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.27125220458553795,
+            "low": 0.12063492063492064,
+            "high": 0.4270723104056437
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 7,
+            "c": 1,
+            "p": 0.0703125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/bge-base/dense+rerank",
+          "b": "fixed/bge-base/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.1903009140919907,
+            "low": 0.10511417783599564,
+            "high": 0.289317869116698
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.1903009140919907,
+            "low": 0.07752815959451483,
+            "high": 0.3030736685894666,
+            "se": 0.046087787937561527,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.22429453262786594,
+            "low": 0.12222222222222222,
+            "high": 0.33783068783068776
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 0,
+            "p": 0.03125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "fixed/qwen3-0.6b/dense",
+          "b": "fixed/bge-base/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.022433548426372775,
+            "low": -0.05117070150887465,
+            "high": 0.08848474969170708
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.022433548426372775,
+            "low": -0.07811353302989318,
+            "high": 0.12298062988263872,
+            "se": 0.041091419541417956,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.03602292768959435,
+            "low": -0.03240961199294531,
+            "high": 0.10247244268077596
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 7,
+            "c": 1,
+            "p": 0.0703125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/qwen3-0.6b/dense+rerank",
+          "b": "fixed/qwen3-0.6b/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.21657547867488103,
+            "low": 0.12384088450976218,
+            "high": 0.3234152592346129
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.21657547867488103,
+            "low": 0.036080339077486256,
+            "high": 0.3970706182722758,
+            "se": 0.07376446336345792,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.24300411522633747,
+            "low": 0.11234053497942391,
+            "high": 0.3821090534979422
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 2,
+            "p": 0.6875,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "fixed/qwen3-0.6b/dense+rerank",
+          "b": "fixed/bge-base/dense+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.048708113009263136,
+            "low": -0.06907663999768415,
+            "high": 0.15426591563518435
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.048708113009263136,
+            "low": -0.09529190771426829,
+            "high": 0.19270813373279458,
+            "se": 0.058849696876554745,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.05473251028806584,
+            "low": -0.07366255144032922,
+            "high": 0.1814814814814815
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 1,
+            "p": 0.625,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "fixed/bge-base/hybrid",
+          "b": "fixed/bge-base/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.07454767373914234,
+            "low": 0.001471402546297307,
+            "high": 0.1685691311861141
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.07454767373914234,
+            "low": 0.004051763297757013,
+            "high": 0.14504358418052765,
+            "se": 0.028810155301834155,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.06878306878306878,
+            "low": -0.010493827160493827,
+            "high": 0.17804343033509698
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 4,
+            "c": 1,
+            "p": 0.375,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "fixed/bge-base/hybrid",
+          "b": "fixed/any/bm25",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.006652278211602387,
+            "low": -0.041801343301127315,
+            "high": 0.05659420704785911
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.006652278211602387,
+            "low": -0.0325771083500258,
+            "high": 0.04588166477323057,
+            "se": 0.01603220260806357,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.02006172839506173,
+            "low": -0.03214285714285713,
+            "high": 0.07787147266313925
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 1,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "fixed/bge-base/hybrid+rerank",
+          "b": "fixed/bge-base/dense+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.07273032531083752,
+            "low": -0.0010526992587967892,
+            "high": 0.1561836535543542
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.07273032531083752,
+            "low": -0.05820373677628997,
+            "high": 0.203664387397965,
+            "se": 0.05350992191478405,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.07627865961199295,
+            "low": -0.007054673721340388,
+            "high": 0.17901234567901234
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 3,
+            "c": 0,
+            "p": 0.25,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "fixed/bge-base/hybrid+rerank",
+          "b": "fixed/any/bm25+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.03303533841049019,
+            "low": -0.0676281825252435,
+            "high": -0.004873281519615598
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.03303533841049019,
+            "low": -0.06368956385378151,
+            "high": -0.0023811129671988673,
+            "se": 0.012527719553504697,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.01940035273368607,
+            "low": -0.06040564373897708,
+            "high": 0.00617283950617284
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 1,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/bge-base/hybrid+rerank",
+          "b": "fixed/bge-base/hybrid",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.18848356566368588,
+            "low": 0.08175497457783382,
+            "high": 0.2997072955825095
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.18848356566368588,
+            "low": 0.01805451132661695,
+            "high": 0.3589126200007548,
+            "se": 0.06965067182837845,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.23179012345679015,
+            "low": 0.09523809523809526,
+            "high": 0.3758895502645501
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 0,
+            "p": 0.03125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "fixed/qwen3-0.6b/hybrid",
+          "b": "fixed/qwen3-0.6b/dense",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.027097462009429994,
+            "low": -0.048225468128984365,
+            "high": 0.10934366047728432
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.027097462009429994,
+            "low": -0.07195802602603957,
+            "high": 0.12615295004489957,
+            "se": 0.04048183754111074,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.01754850088183421,
+            "low": -0.09198082010582005,
+            "high": 0.054674823633156955
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 1,
+            "c": 4,
+            "p": 0.375,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "fixed/qwen3-0.6b/hybrid",
+          "b": "fixed/any/bm25",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.01836438509173718,
+            "low": -0.07249390229884208,
+            "high": 0.03462180906754969
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.01836438509173718,
+            "low": -0.08222885457669267,
+            "high": 0.0455000843932183,
+            "se": 0.026100028676991988,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.030246913580246913,
+            "low": -0.09612323633156962,
+            "high": 0.026015211640211623
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 1,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "fixed/qwen3-0.6b/hybrid",
+          "b": "fixed/bge-base/hybrid",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.025016663303339563,
+            "low": -0.07730301123699657,
+            "high": 0.02212910197389434
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.025016663303339563,
+            "low": -0.09708795940856746,
+            "high": 0.047054632801888326,
+            "se": 0.029453981381267865,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.05030864197530865,
+            "low": -0.12839506172839504,
+            "high": 0.018827160493827162
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 2,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs dense",
+          "a": "fixed/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/qwen3-0.6b/dense+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.05094844074773826,
+            "low": -0.0010699826018882102,
+            "high": 0.136116143097188
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.05094844074773826,
+            "low": -0.044841699549349176,
+            "high": 0.14673858104482568,
+            "se": 0.039147360478990915,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.03666960611405056,
+            "low": -0.0033656672545561437,
+            "high": 0.11286008230452677
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 2,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "hybrid vs bm25",
+          "a": "fixed/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/any/bm25+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": -0.006109109964326319,
+            "low": -0.0364817492620196,
+            "high": 0.01887741328256771
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": -0.006109109964326319,
+            "low": -0.021202264715266546,
+            "high": 0.008984044786613906,
+            "se": 0.0061682462095550014,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": -0.00427689594356261,
+            "low": -0.02345679012345679,
+            "high": 0.013051146384479718
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 1,
+            "c": 1,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "rerank vs none",
+          "a": "fixed/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/qwen3-0.6b/hybrid",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.24042645741318924,
+            "low": 0.13669328551238724,
+            "high": 0.35086620870191393
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.24042645741318924,
+            "low": 0.08762032719336996,
+            "high": 0.3932325876330085,
+            "se": 0.06244856354278436,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.2972222222222222,
+            "low": 0.15066137566137566,
+            "high": 0.4457286155202821
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 6,
+            "c": 0,
+            "p": 0.03125,
+            "p_holm": 1.0
+          }
+        },
+        {
+          "family": "qwen3-0.6b vs bge-base",
+          "a": "fixed/qwen3-0.6b/hybrid+rerank",
+          "b": "fixed/bge-base/hybrid+rerank",
+          "n": 27,
+          "diff_ndcg@10": {
+            "estimate": 0.026926228446163866,
+            "low": -0.00015596792013810687,
+            "high": 0.058285827332719434
+          },
+          "diff_ndcg@10_cluster": {
+            "estimate": 0.026926228446163866,
+            "low": 0.007903568511747203,
+            "high": 0.04594888838058053,
+            "se": 0.007774150068183056,
+            "n_clusters": 7
+          },
+          "diff_mrr": {
+            "estimate": 0.015123456790123455,
+            "low": -0.016049382716049384,
+            "high": 0.05970458553791881
+          },
+          "mcnemar": {
+            "metric": "hit@5",
+            "b": 0,
+            "c": 0,
+            "p": 1.0,
+            "p_holm": 1.0
+          }
+        }
+      ]
+    }
+  }
+}
